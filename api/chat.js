@@ -13,8 +13,8 @@ const BUSINESS = {
   currency: 'INR',
   // Base prices are in INR. The AI converts them to the visitor's local currency automatically.
   prices: [
-    { name: 'Reels', amount: 1000-3000 },
-    { name: 'Websites', amount: 5000-15000 }
+    { name: 'Reels', amount: Starting from 2000 },
+    { name: 'Websites', amount: Starting from 5000 }
   ],
   priceNote: 'The final quote can vary with the scope of the project, and Sisirey confirms it after seeing the brief.',
   availability: 'Typical turnaround: reels 1-2 days, websites 4-5 days. Exact dates depend on the brief, so Sisirey confirms them.',
