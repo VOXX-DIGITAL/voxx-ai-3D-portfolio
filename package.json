@@ -1,0 +1,10 @@
+{
+  "name": "sisirey-vox-ai-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sisirey portfolio with a secure Vercel-hosted VOX AI chat assistant",
+  "engines": { "node": ">=20.x" },
+  "dependencies": {
+    "openai": "^5.20.0"
+  }
+}
