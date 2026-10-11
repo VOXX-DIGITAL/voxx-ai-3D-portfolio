@@ -409,7 +409,8 @@ module.exports = async function handler(req, res) {
     const priceRule = await localPriceRule(getRegion(req, body));
 
     const response = await client.chat.completions.create({
-      model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+      
+model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
 
       messages: [
         {
