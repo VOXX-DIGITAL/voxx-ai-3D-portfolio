@@ -1,10 +1,10 @@
 {
-  "name": "sisirey-vox-ai-portfolio",
+  "name": "vox-nexus-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "Sisirey portfolio with a secure Vercel-hosted VOX AI chat assistant",
-  "engines": { "node": ">=20.x" },
-  "dependencies": {
-    "openai": "^5.20.0"
-  }
+  "description": "VOX NEXUS portfolio, client portal, admin dashboard and Supabase-backed project workflow",
+  "engines": { "node": ">=20" },
+  "scripts": { "dev": "vercel dev", "check": "node --check api/chat.js && node --check api/portal/health.js" },
+  "dependencies": { "openai": "^4.104.0" },
+  "devDependencies": { "vercel": "^41.7.8" }
 }
