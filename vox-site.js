@@ -5,7 +5,6 @@ const get=()=>{let s={f:0,h:24,d:0};try{Object.assign(s,JSON.parse(localStorage.
 const apply=()=>{const s=get(),dark=s.d===2?MQ.matches:s.d===1,m=mk(Number.isFinite(Number(s.h))?Number(s.h):24,dark);for(const k in m)H.style.setProperty(k,m[k]);H.dataset.mode=dark?'dark':'light';const t=document.querySelector('meta[name=theme-color]');t&&(t.content=m['--bg'])};
 window.voxTheme={apply,cycle(){const s=get();s.d=((s.d||0)+1)%3;try{localStorage.setItem('th3',JSON.stringify(s))}catch(e){}apply()}};
 apply();MQ.addEventListener('change',apply);addEventListener('storage',e=>e.key==='th3'&&apply());
-document.addEventListener('click',e=>{if(e.target.closest('[data-theme-toggle]'))voxTheme.cycle()});
 document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('year');y&&(y.textContent=new Date().getFullYear())});
 })();
 /* Custom dropdowns: replaces the phone's native select popup with a themed one. The real <select> stays in the page, so forms and scripts keep working. */
@@ -31,4 +30,26 @@ sel.form&&sel.form.addEventListener('reset',()=>setTimeout(lab));
 sel.addEventListener('invalid',()=>b.focus());lab()};
 const run=()=>document.querySelectorAll('select').forEach(enh);
 document.addEventListener('DOMContentLoaded',()=>{run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true})});
+})();
+
+/* Theme picker (same colour families and modes as index.html) + contact footer */
+(()=>{const FAM=[["Ember",24],["Amber",42],["Lime",92],["Forest",148],["Teal",178],["Ocean",212],["Indigo",242],["Violet",268],["Pink",320],["Rose",350]];
+const get=()=>{let s={f:0,h:24,d:0};try{Object.assign(s,JSON.parse(localStorage.getItem('th3')||'{}'))}catch(e){}return s};
+const save=s=>{try{localStorage.setItem('th3',JSON.stringify(s))}catch(e){}voxTheme.apply();sync()};
+let P;const sync=()=>{if(!P)return;const s=get();P.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===s.f));P.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',+b.dataset.m===s.d));P.querySelector('#vx-hue').value=s.h};
+const build=()=>{P=document.createElement('div');P.className='vx-tp';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-label','Theme');
+P.innerHTML='<b>Color family</b><div class="sw">'+FAM.map((f,i)=>`<button type="button" data-f="${i}"><i style="background:linear-gradient(135deg,hsl(${f[1]} 95% 68%),hsl(${f[1]} 85% 42%))"></i>${f[0]}</button>`).join('')+'</div><label><b>Fine-tune hue</b><input type="range" id="vx-hue" min="0" max="360" aria-label="Hue"></label><b>Mode</b><div class="md"><button type="button" data-m="0">Light</button><button type="button" data-m="1">Dark</button><button type="button" data-m="2">Auto</button></div>';
+document.body.appendChild(P);
+P.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),m=e.target.closest('[data-m]'),s=get();if(f){s.f=+f.dataset.f;s.h=FAM[s.f][1]}else if(m)s.d=+m.dataset.m;else return;save(s)});
+P.querySelector('#vx-hue').addEventListener('input',e=>{const s=get();s.h=+e.target.value;s.f=-1;save(s)});sync()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-theme-toggle]');
+if(t){e.preventDefault();e.stopPropagation();if(!P)build();P.hidden=!P.hidden;return}
+if(P&&!P.hidden&&!P.contains(e.target))P.hidden=true},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&P)P.hidden=true});
+addEventListener('storage',e=>e.key==='th3'&&sync());
+const IC={ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor"/>',ml:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/>',wa:'<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>',tg:'<path d="M21 4 3 11.2l5.5 2L10.5 20l3-3.6 4.5 3.4z"/><path d="M8.5 13.2 21 4"/>'};
+const LK=[['Instagram','https://www.instagram.com/sisirey.vox','ig'],['Email','mailto:sisirey12@gmail.com','ml'],['WhatsApp','https://wa.me/918485800930','wa'],['Telegram','https://t.me/yor_forg3r','tg']];
+document.addEventListener('DOMContentLoaded',()=>{let f=document.querySelector('footer');if(!f){f=document.createElement('footer');(document.querySelector('.shell,.wrap')||document.body).appendChild(f)}
+f.className='vx-foot';
+f.innerHTML='<div class="vf-top"><div><b>Let\'s talk</b><span>AI chatbots, websites and automation. Message me anywhere.</span></div><div class="vf-ic">'+LK.map(l=>`<a href="${l[1]}" aria-label="${l[0]}" title="${l[0]}"${l[1].startsWith('http')?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[l[2]]}</svg></a>`).join('')+'</div></div><div class="vf-bot"><span>© '+new Date().getFullYear()+' VOX NEXUS · Digital services</span><span><a href="/">Home</a> · <a href="/services.html">Services</a> · <a href="/custom-request.html">Custom quote</a> · <a href="/portal.html">Private client</a> · <a href="/admin.html">Admin</a></span></div>'});
 })();
