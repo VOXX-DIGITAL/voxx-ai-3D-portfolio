@@ -1,6 +1,21 @@
 (()=>{
  if(window.__voxNexusChatInitialized)return;
  window.__voxNexusChatInitialized=true;
+
+ // Reuse the homepage's assistant UI on any page that does not already include it.
+ if(!document.getElementById('vox-ai-launch')){
+  const shell=document.createElement('div');
+  shell.innerHTML=`
+   <button id="vox-ai-launch" type="button" aria-label="Open VOX NEXUS AI assistant" aria-controls="vox-ai-panel" aria-expanded="false"><span class="vxai-lmark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 22h32L32 45 16 22Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><i></i></span><span class="vxai-llabel">Ask VOX NEXUS AI</span></button>
+   <section id="vox-ai-panel" role="dialog" aria-modal="false" aria-label="VOX NEXUS AI assistant" aria-hidden="true">
+    <button id="vox-ai-resize" type="button" aria-label="Resize VOX NEXUS AI chat window" title="Drag to resize"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M7 13 13 7M11 13 13 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    <div class="vxai-head"><span class="vxai-av"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 22h32L32 45 16 22Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span><div class="vxai-title"><strong>VOX NEXUS AI<em class="vxai-on"><i></i>Online</em></strong><span>Developed by Sisirey VOX</span></div><button id="vox-ai-reset" type="button" aria-label="Start a new chat" title="New chat">↻</button><button id="vox-ai-close" type="button" aria-label="Close chat">×</button></div>
+    <div id="vox-ai-messages" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+    <div id="vox-ai-suggestions"><button type="button" data-prompt="What services does Sisirey offer?">Services</button><button type="button" data-prompt="Help me plan a website project.">Plan a project</button><button type="button" data-prompt="How does pricing and quoting work?">Pricing</button><button type="button" data-prompt="How can I contact Sisirey?">Contact</button></div>
+    <form class="vxai-compose" id="vox-ai-form" autocomplete="off"><div class="vxai-inputrow"><textarea id="vox-ai-input" rows="1" maxlength="1600" placeholder="Ask about a project…" aria-label="Your message" enterkeyhint="send"></textarea><button id="vox-ai-send" type="submit" aria-label="Send message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div><div class="vxai-foot"><span>AI can make mistakes.</span><span class="vxai-contact"><a href="mailto:sisirey12@gmail.com" aria-label="Email">Email</a><a href="https://ig.me/m/sisirey.vox" target="_blank" rel="noopener noreferrer" aria-label="Instagram DM">IG</a><a href="https://wa.me/918485800930" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a><a href="https://t.me/yor_forg3r" target="_blank" rel="noopener noreferrer" aria-label="Telegram">TG</a></span></div></form>
+   </section>`;
+  while(shell.firstElementChild)document.body.appendChild(shell.firstElementChild);
+ }
  const $=id=>document.getElementById(id);
  const launch=$('vox-ai-launch'),panel=$('vox-ai-panel'),closeBtn=$('vox-ai-close'),resetBtn=$('vox-ai-reset'),form=$('vox-ai-form'),input=$('vox-ai-input'),send=$('vox-ai-send'),list=$('vox-ai-messages'),chips=$('vox-ai-suggestions'),label=launch&&launch.querySelector('.vxai-llabel');
  if(!launch||!panel||!form||!input||!list)return;
@@ -135,7 +150,7 @@
    const res=await fetch('/api/chat',{
     method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({messages:history,region}),
+    body:JSON.stringify({messages:history,region,page:location.pathname}),
     signal:ctl.signal
    });
    let data={};
