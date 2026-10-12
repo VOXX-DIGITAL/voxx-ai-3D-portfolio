@@ -45,3 +45,9 @@ a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--a);o
 .vx-app .eyebrow{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500;color:var(--muted)}
 .vx-app .pill{background:var(--sf);color:var(--muted)}
 .vx-app input,.vx-app select,.vx-app textarea{background:var(--bg);color:var(--fg);border-color:var(--ln)}
+.vx .form{display:grid;gap:1rem;max-width:40rem}
+.vx .form label{display:grid;gap:.4rem;font-size:.875rem;font-weight:500}
+.vx .form input,.vx .form select,.vx .form textarea{font:inherit;font-weight:400;color:var(--fg);background:var(--sf);border:1px solid var(--ln);border-radius:.875rem;padding:.75rem 1rem;width:100%}
+.vx .form textarea{min-height:9rem;resize:vertical}
+.vx .form .btn{justify-self:start;border:0;cursor:pointer}
+.vx .status{margin:0;font-size:.875rem;color:var(--muted)}
