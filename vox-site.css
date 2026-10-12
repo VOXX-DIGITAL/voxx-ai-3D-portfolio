@@ -63,3 +63,30 @@ a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--a);o
 .vs-list li{display:flex;justify-content:space-between;gap:.5rem;padding:.625rem .75rem;border-radius:.625rem;cursor:pointer;font-size:.9375rem}
 .vs-list li.on,.vs-list li:hover{background:var(--sf)}
 .vs-list li[aria-selected=true]:after{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--a);align-self:center}
+/* theme picker */
+.vx-tp{position:fixed;right:1rem;top:4.5rem;z-index:100;width:min(20rem,calc(100vw - 2rem));display:grid;gap:.75rem;padding:1.25rem;border-radius:1.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--ln);box-shadow:0 16px 40px rgba(0,0,0,.22);font-size:.875rem}
+.vx-tp[hidden]{display:none}.vx-tp b{font-weight:600}.vx-tp label{display:grid;gap:.5rem}.vx-tp input[type=range]{width:100%;accent-color:var(--a)}
+.vx-tp .sw{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.vx-tp .sw button,.vx-tp .md button{display:flex;align-items:center;gap:.5rem;font:inherit;color:inherit;cursor:pointer;background:var(--sf);border:1px solid var(--ln);border-radius:9999px;padding:.4rem .75rem}
+.vx-tp .sw i{width:1rem;height:1rem;border-radius:9999px;flex:none}
+.vx-tp .md{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.vx-tp .md button{justify-content:center}
+.vx-tp .on{border-color:var(--a);box-shadow:0 0 0 1px var(--a)}
+/* contact footer */
+.vx-foot{max-width:76rem;margin:3rem auto 0;padding:2rem 1.25rem;border-top:1px solid var(--ln);display:grid;gap:1.5rem;font-size:.875rem;color:var(--muted)}
+.vx-foot .vf-top{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.vx-foot b{display:block;font-size:1.25rem;font-weight:600;color:var(--fg);margin-bottom:.25rem}
+.vx-foot .vf-ic{display:flex;gap:.75rem}
+.vx-foot .vf-ic a{width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:9999px;border:1px solid var(--ln);background:var(--sf);color:var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.vx-foot .vf-ic a:hover{transform:scale(1.08);background:var(--btn);color:var(--btnfg)}
+.vx-foot svg{width:1.25rem;height:1.25rem}
+.vx-foot .vf-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.vx-foot .vf-bot a:hover{color:var(--fg)}
+/* services page extras */
+.vx .steps .card .num{align-self:flex-start}
+.vx .faq{display:grid;gap:.75rem;max-width:48rem}
+.vx .faq details{border-radius:1rem;background:var(--sf);box-shadow:0 0 0 1px var(--ln);padding:1rem 1.25rem}
+.vx .faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}.vx .faq summary::-webkit-details-marker{display:none}
+.vx .faq summary:after{content:"+";font-weight:500;color:var(--muted)}.vx .faq details[open] summary:after{content:"–"}
+.vx .faq p{margin:.75rem 0 0;color:var(--muted);line-height:1.6}
+.vx .cta{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:2rem;border-radius:1.25rem;background:var(--ink);color:#fff}
+.vx .cta h2{margin:0 0 .5rem;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;letter-spacing:-.02em}.vx .cta p{margin:0;opacity:.7;max-width:44ch;line-height:1.55}
+.vx .cta .btn{background:#fff;color:#0a0a0a}.vx .cta .btn:after{background:#0a0a0a;color:#fff}
