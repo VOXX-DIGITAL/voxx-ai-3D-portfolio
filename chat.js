@@ -59,7 +59,21 @@
  const trim=()=>{history=history.slice(-MAX);while(history.length&&history[0].role!=='user')history.shift()};
  const load=()=>{try{const v=JSON.parse(sessionStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(m=>m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string').slice(-MAX):[]}catch(_){return[]}};
  const toBottom=(smooth=false)=>requestAnimationFrame(()=>{if(smooth)list.scrollTo({top:list.scrollHeight,behavior:'smooth'});else list.scrollTop=list.scrollHeight});
- const resize=()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,96)+'px'};
+ const resize=()=>{input.style.height='24px';input.style.height=Math.min(Math.max(input.scrollHeight,24),72)+'px'};
+
+ // Android/iOS keyboards shrink the visual viewport without reliably updating 100vh.
+ const syncVisualViewport=()=>{
+  const vv=window.visualViewport;
+  const h=vv&&vv.height?vv.height:window.innerHeight;
+  document.documentElement.style.setProperty('--vxai-vh',Math.max(240,h)+'px');
+  const keyboardLikely=!!(vv&&window.innerHeight-vv.height>140&&document.activeElement===input);
+  document.body.classList.toggle('vxai-keyboard-open',keyboardLikely&&panel.classList.contains('vxai-open'));
+  if(keyboardLikely)requestAnimationFrame(()=>{panel.style.height='';panel.style.top='';panel.style.bottom='';});
+ };
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',syncVisualViewport);window.visualViewport.addEventListener('scroll',syncVisualViewport);}
+ window.addEventListener('resize',syncVisualViewport);
+ input.addEventListener('focus',()=>setTimeout(syncVisualViewport,80));
+ input.addEventListener('blur',()=>{document.body.classList.remove('vxai-keyboard-open');syncVisualViewport();});
 
  /* ---- messages ---- */
  function addMsg(role,text,cls,row){
@@ -214,6 +228,7 @@
  /* ---- open / close ---- */
  function openChat(){
   panel.classList.add('vxai-open');
+  syncVisualViewport();
   panel.setAttribute('aria-hidden','false');
   launch.setAttribute('aria-expanded','true');
   launch.setAttribute('aria-label','Close VOX NEXUS AI assistant');
@@ -224,6 +239,7 @@
 
  function closeChat(refocus=true){
   panel.classList.remove('vxai-open');
+  document.body.classList.remove('vxai-keyboard-open');
   panel.setAttribute('aria-hidden','true');
   launch.setAttribute('aria-expanded','false');
   launch.setAttribute('aria-label','Open VOX NEXUS AI assistant');
@@ -284,6 +300,8 @@
   }
  });
  input.addEventListener('input',resize);
+ resize();
+ syncVisualViewport();
  if(chips)chips.addEventListener('click',e=>{
   const b=e.target.closest('[data-prompt]');
   if(b)sendMessage(b.getAttribute('data-prompt'));
