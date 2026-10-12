@@ -5,7 +5,12 @@ const get=()=>{let s={f:0,h:24,d:0};try{Object.assign(s,JSON.parse(localStorage.
 const apply=()=>{const s=get(),dark=s.d===2?MQ.matches:s.d===1,m=mk(Number.isFinite(Number(s.h))?Number(s.h):24,dark);for(const k in m)H.style.setProperty(k,m[k]);H.dataset.mode=dark?'dark':'light';const t=document.querySelector('meta[name=theme-color]');t&&(t.content=m['--bg'])};
 window.voxTheme={apply,cycle(){const s=get();s.d=((s.d||0)+1)%3;try{localStorage.setItem('th3',JSON.stringify(s))}catch(e){}apply()}};
 apply();MQ.addEventListener('change',apply);addEventListener('storage',e=>e.key==='th3'&&apply());
-document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('year');y&&(y.textContent=new Date().getFullYear())});
+document.addEventListener('DOMContentLoaded',()=>{const y=document.getElementById('year');y&&(y.textContent=new Date().getFullYear());
+/* Add the same VOX AI assistant shell on subpages. This is a placeholder UI until the chat engine is connected. */
+if(!document.getElementById('vox-ai-launch')){const launch=document.createElement('button');launch.id='vox-ai-launch';launch.type='button';launch.setAttribute('aria-controls','vox-ai-panel');launch.setAttribute('aria-expanded','false');launch.innerHTML='<span class=\"vxai-orb\" aria-hidden=\"true\">✦</span><span>VOX AI Assistant</span>';
+const panel=document.createElement('section');panel.id='vox-ai-panel';panel.setAttribute('aria-label','VOX AI Assistant');panel.innerHTML='<div class=\"vxai-head\"><div><strong>VOX AI Assistant</strong><small>VOX NEXUS · Assistant</small></div><button type=\"button\" class=\"vxai-close\" aria-label=\"Close assistant\">×</button></div><div class=\"vxai-body\"><div class=\"vxai-message\">Hi! I’m the VOX NEXUS assistant. Chat is being connected, but you can explore the site or send a project request in the meantime.</div><p class=\"vxai-note\">The chat interface is ready for your future chat JavaScript integration.</p></div>';
+const close=panel.querySelector('.vxai-close');const toggle=open=>{panel.classList.toggle('vxai-open',open);launch.setAttribute('aria-expanded',String(open));};launch.addEventListener('click',()=>toggle(!panel.classList.contains('vxai-open')));close.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});document.body.append(launch,panel);}
+});
 })();
 /* Custom dropdowns: replaces the phone's native select popup with a themed one. The real <select> stays in the page, so forms and scripts keep working. */
 (()=>{const D=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
