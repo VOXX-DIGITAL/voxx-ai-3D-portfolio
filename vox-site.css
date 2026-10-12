@@ -1,0 +1,47 @@
+/* Design tokens + components copied from index.html (Onest, pill buttons, soft cards, theme colours) */
+:root{--a:#b15f2c;--a2:#cf8047;--a3:#97501f;--sf:#f1f0ee;--bg:#fff;--fg:#111;--ln:#e6e5e2;--ink:#0a0a0a;--btn:#0a0a0a;--btnfg:#fff}
+html{--panel:var(--sf);--panel2:color-mix(in srgb,var(--sf) 88%,var(--fg) 5%);--muted:color-mix(in srgb,var(--fg) 62%,transparent);--line:var(--ln);--accent:var(--a);--accent2:var(--a3);--good:#1a7f54;--warn:#9a6200;--bad:#b83247;color-scheme:light;-webkit-font-smoothing:antialiased}
+html[data-mode=dark]{--good:#7ee0b2;--warn:#f6ce7a;--bad:#ff9caa;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Onest,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+.logo{width:2.25rem;height:2.25rem;display:block;flex:none}
+.brand span:not([style]){font-weight:600}
+/* pricing + services */
+.vx .shell{max-width:76rem;margin:auto;padding:0 1.25rem}
+.vx .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0}
+.vx .nav{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;font-size:.875rem;font-weight:500}
+.vx .nav a,.vx .theme{padding:.5rem 1rem;border-radius:9999px;opacity:.8;transition:opacity .3s,background .3s}
+.vx .nav a:hover,.vx .nav a[aria-current]{opacity:1;background:var(--sf)}
+.vx .theme{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(4px);opacity:1}
+.vx .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:var(--muted)}
+.vx .eyebrow:before{content:"";width:.375rem;height:.375rem;border-radius:9999px;background:var(--a)}
+.vx .hero{padding:4.5rem 0 3rem}
+.vx .hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:600;letter-spacing:-.03em;line-height:1.03;max-width:16ch;margin:1.25rem 0 0}
+.vx .hero p{max-width:52ch;color:var(--muted);line-height:1.6;margin:1.25rem 0 0}
+.vx .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.vx .section{padding:1.5rem 0 3rem}
+.vx .section-head{margin-bottom:1.5rem}.vx .section-head h2{font-size:clamp(1.75rem,4vw,3rem);font-weight:600;letter-spacing:-.02em;margin:0 0 .5rem}
+.vx .muted{color:var(--muted);margin:0}
+.vx .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.vx .card{display:flex;flex-direction:column;gap:.9rem;padding:1.5rem;border-radius:1.25rem;background:var(--sf);box-shadow:0 0 0 1px var(--ln)}
+.vx .card h3{font-size:1.375rem;font-weight:600;letter-spacing:-.01em;margin:0}.vx .card p{margin:0;color:var(--muted);line-height:1.55}
+.vx .card ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.875rem}
+.vx .card li:before{content:"";display:inline-block;width:.375rem;height:.375rem;border-radius:9999px;background:var(--a);margin-right:.5rem;vertical-align:middle}
+.vx .tag,.vx .num{align-self:flex-start;border:1px solid var(--ln);border-radius:9999px;padding:.25rem .75rem;font-size:.75rem;font-weight:500}
+.vx .price{font-size:2rem;font-weight:600;letter-spacing:-.02em}.vx .price small{font-size:.875rem;font-weight:500;color:var(--muted)}
+.vx .btn{display:inline-flex;align-items:center;gap:.75rem;border-radius:9999px;background:var(--btn);color:var(--btnfg);font-size:.875rem;font-weight:500;padding:.375rem .375rem .375rem 1.5rem;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vx .btn:after{content:"→";width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;background:var(--btnfg);color:var(--btn);font-size:1rem}
+.vx .btn:hover{transform:scale(1.04)}
+.vx .btn.alt{background:none;color:var(--fg);border:1px solid var(--ln)}.vx .btn.alt:after{background:var(--btn);color:var(--btnfg)}
+.vx .card .btn{margin-top:auto;align-self:flex-start}
+.vx .notice,.vx .note{border:1px solid var(--ln);border-radius:1rem;background:var(--sf);padding:1rem 1.25rem;font-size:.875rem;line-height:1.55;color:var(--muted)}.vx .note strong{color:var(--fg)}
+.vx .footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:2rem 0;border-top:1px solid var(--ln);font-size:.875rem;color:var(--muted)}
+/* portal + admin */
+.vx-app .mark{display:none}
+.vx-app .btn{border-radius:9999px;background:var(--sf);color:var(--fg);border-color:var(--ln)}
+.vx-app .btn.primary,.vx-app .primary{background:var(--btn);color:var(--btnfg);border-color:transparent}
+.vx-app .panel,.vx-app .stat{background:var(--sf);border:1px solid var(--ln);border-radius:1.25rem}
+.vx-app .eyebrow{text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500;color:var(--muted)}
+.vx-app .pill{background:var(--sf);color:var(--muted)}
+.vx-app input,.vx-app select,.vx-app textarea{background:var(--bg);color:var(--fg);border-color:var(--ln)}
