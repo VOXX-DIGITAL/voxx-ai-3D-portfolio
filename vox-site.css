@@ -90,3 +90,91 @@ a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--a);o
 .vx .cta{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:2rem;border-radius:1.25rem;background:var(--ink);color:#fff}
 .vx .cta h2{margin:0 0 .5rem;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:600;letter-spacing:-.02em}.vx .cta p{margin:0;opacity:.7;max-width:44ch;line-height:1.55}
 .vx .cta .btn{background:#fff;color:#0a0a0a}.vx .cta .btn:after{background:#0a0a0a;color:#fff}
+
+
+/* Shared application layout — used by the client portal and admin console. */
+.vx-app{min-height:100vh;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--a) 8%,transparent),transparent 42%),var(--bg)}
+.vx-app *{box-sizing:border-box}
+.vx-app .wrap{width:min(76rem,calc(100% - 2.5rem));margin-inline:auto}
+.vx-app .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;border-bottom:1px solid var(--ln)}
+.vx-app .brand{font-size:1.125rem;font-weight:600;letter-spacing:-.01em;gap:.5rem}
+.vx-app .toplinks{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.vx-app .link{color:var(--muted);font-size:.875rem;padding:.6rem .75rem}
+.vx-app .link:hover{color:var(--fg)}
+.vx-app .hero{padding:2.75rem 0 1.5rem}
+.vx-app .hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:600;letter-spacing:-.04em;line-height:1.06;margin:.75rem 0}
+.vx-app .hero p{max-width:50rem;color:var(--muted);line-height:1.65}
+.vx-app .eyebrow{display:inline-flex;align-items:center;gap:.5rem;text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:500;color:var(--muted)}
+.vx-app .panel{padding:clamp(1rem,3vw,1.5rem);border-radius:1.25rem;box-shadow:0 12px 42px #0000000a}
+.vx-app .panel h2,.vx-app .panel h3{letter-spacing:-.025em}
+.vx-app .authbox,.vx-app .auth{width:min(100%,31rem);margin:2.75rem auto 5rem}
+.vx-app .authbox .panel,.vx-app .auth .panel{padding:clamp(1.4rem,5vw,2.25rem);background:color-mix(in srgb,var(--sf) 92%,var(--bg));box-shadow:0 24px 70px #00000010}
+.vx-app .authbox h1,.vx-app .auth h1{font-size:clamp(1.75rem,5vw,2.15rem);font-weight:600;letter-spacing:-.04em;line-height:1.12;margin:.6rem 0}
+.vx-app .field{display:grid;gap:.45rem;margin:1rem 0}
+.vx-app .field label{font-size:.8125rem;color:var(--muted);font-weight:500}
+.vx-app input,.vx-app select,.vx-app textarea,.vx-app .toolbar input,.vx-app .toolbar select{width:100%;min-height:2.8rem;padding:.75rem .9rem;border:1px solid var(--ln);border-radius:.875rem;background:var(--bg);color:var(--fg);font:inherit;outline:none}
+.vx-app textarea{min-height:6rem;resize:vertical}
+.vx-app input:focus,.vx-app select:focus,.vx-app textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 13%,transparent)}
+.vx-app .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1rem;border-radius:9999px;background:var(--sf);color:var(--fg);border:1px solid var(--ln);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:transform .2s,border-color .2s}
+.vx-app .btn:hover{border-color:var(--a);transform:translateY(-1px)}
+.vx-app .btn.primary,.vx-app .primary{background:var(--btn);color:var(--btnfg);border-color:transparent;font-weight:600}
+.vx-app .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.vx-app .layout{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;padding:1.25rem 0 3.5rem}
+.vx-app .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1.25rem 0}
+.vx-app .stat{padding:1rem;border-radius:1rem}
+.vx-app .stat strong{font-size:clamp(1.35rem,3vw,1.8rem);display:block;letter-spacing:-.04em}
+.vx-app .stat span{font-size:.75rem;color:var(--muted)}
+.vx-app .project{border:1px solid var(--ln);border-radius:1rem;padding:1rem;margin-top:.75rem;background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.vx-app .projecthead{display:flex;justify-content:space-between;gap:.75rem;align-items:flex-start}
+.vx-app .project h3{margin:0;font-size:1.05rem}
+.vx-app .project p{color:var(--muted);font-size:.8125rem;line-height:1.6}
+.vx-app .pill{font-size:.6875rem;font-weight:600;border-radius:999px;padding:.35rem .65rem;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.vx-app .pill[data-status="completed"]{color:var(--good);background:color-mix(in srgb,var(--good) 10%,transparent)}
+.vx-app .pill[data-status="in_progress"]{color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent)}
+.vx-app .pill[data-status="needs_info"]{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.vx-app .meta{font-size:.6875rem;color:var(--muted);display:flex;gap:.75rem;flex-wrap:wrap}
+.vx-app .toolbar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.vx-app .toolbar input{flex:1;min-width:12rem;width:auto}
+.vx-app .tablewrap{overflow:auto;border:1px solid var(--ln);border-radius:1rem;background:var(--sf)}
+.vx-app table{border-collapse:collapse;width:100%;min-width:48rem}
+.vx-app th,.vx-app td{text-align:left;padding:.8rem .9rem;border-bottom:1px solid var(--ln);font-size:.8125rem;vertical-align:top}
+.vx-app th{font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--panel2)}
+.vx-app tr:last-child td{border-bottom:0}.vx-app .customer{font-weight:600}.vx-app .small{font-size:.6875rem;color:var(--muted);margin-top:.25rem}
+.vx-app .status{background:var(--bg);color:var(--fg);border:1px solid var(--ln);border-radius:.75rem;padding:.5rem;max-width:9rem}
+.vx-app .action{display:flex;gap:.35rem;flex-wrap:wrap}.vx-app .action button{padding:.4rem .55rem;font-size:.6875rem}
+.vx-app .detail{margin-top:1rem}.vx-app .detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.vx-app .detailbox{border:1px solid var(--ln);border-radius:1rem;padding:.9rem;background:var(--sf)}
+.vx-app .detailbox h3{font-size:.75rem;color:var(--muted);margin:0 0 .5rem}.vx-app .detailbox p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8125rem;line-height:1.65;margin:0}
+.vx-app .notice{padding:.8rem 1rem;border:1px solid var(--ln);border-radius:.9rem;color:var(--muted);font-size:.8125rem;margin:.9rem 0;line-height:1.55;background:var(--sf)}
+.vx-app .notice.error,.vx-app .error{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,var(--ln))}
+.vx-app .notice.success{color:var(--good);border-color:color-mix(in srgb,var(--good) 30%,var(--ln))}
+.vx-app .empty{padding:1.6rem;text-align:center;color:var(--muted);border:1px dashed var(--ln);border-radius:1rem;margin-top:.9rem}
+.vx-app .footer{border-top:1px solid var(--ln);padding:1.4rem 0;margin-top:2rem;color:var(--muted);font-size:.75rem;display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.vx-app .toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:.75rem 1rem;border-radius:.9rem;box-shadow:0 12px 40px #0003;z-index:70;max-width:calc(100% - 1.5rem);font-size:.8125rem}
+@media(max-width:780px){.vx-app .layout{grid-template-columns:1fr}.vx-app .hero{padding-top:2rem}.vx-app .stats{gap:.5rem}.vx-app .stat{padding:.75rem}.vx-app .detailgrid{grid-template-columns:1fr}.vx-app .top{padding:1rem 0}.vx-app .link{display:none}.vx-app .wrap{width:calc(100% - 1.5rem)}}
+@media(max-width:420px){.vx-app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-app .projecthead{flex-direction:column}}
+
+/* Shared utility and message styles used by both authenticated workspaces. */
+.vx-app .hidden{display:none!important}
+.vx-app .muted,.vx-app .sub{color:var(--muted);font-size:.8125rem;line-height:1.65}
+.vx-app .danger{color:var(--bad)}
+.vx-app .row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+.vx-app .sectionhead{display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap}
+.vx-app .sectionhead h2{margin:0;letter-spacing:-.025em}
+.vx-app .mutedline{height:1px;background:var(--ln);margin:1.25rem 0}
+.vx-app .project-message-form{display:grid;gap:.65rem;margin-top:1rem}
+.vx-app .project-message-form textarea{min-height:5rem}
+.vx-app .project-message-form button{justify-self:start}
+.vx-app .field input::placeholder,.vx-app textarea::placeholder,.vx-app .toolbar input::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+
+/* Shared VOX AI assistant shell. Intentionally UI-only; connect the chat engine later. */
+#vox-ai-launch,#vox-ai-panel,#vox-ai-panel *{box-sizing:border-box}
+#vox-ai-launch{position:fixed;z-index:60;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.65rem;height:3.25rem;padding:0 1rem 0 .35rem;border:1px solid color-mix(in srgb,var(--a2) 45%,var(--ln));border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 10px 34px #0003;cursor:pointer;font:500 .8125rem/1 Onest,system-ui,sans-serif}
+#vox-ai-launch .vxai-orb{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a2),var(--a3));color:#fff;font-size:1.1rem}
+#vox-ai-panel{position:fixed;z-index:59;right:max(1rem,env(safe-area-inset-right));bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 4rem);width:min(22rem,calc(100vw - 2rem));border:1px solid var(--ln);border-radius:1.25rem;background:var(--bg);color:var(--fg);box-shadow:0 22px 70px #0003;overflow:hidden;display:none}
+#vox-ai-panel.vxai-open{display:block}
+#vox-ai-panel .vxai-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem;border-bottom:1px solid var(--ln);background:var(--sf)}
+#vox-ai-panel .vxai-head strong{font-size:.9rem;font-weight:600}#vox-ai-panel .vxai-head small{display:block;color:var(--muted);font-size:.7rem;margin-top:.2rem}
+#vox-ai-panel .vxai-close{width:2rem;height:2rem;border:1px solid var(--ln);border-radius:50%;background:var(--bg);color:var(--fg);cursor:pointer;font-size:1rem}
+#vox-ai-panel .vxai-body{padding:1rem;font-size:.8125rem;line-height:1.6;color:var(--muted)}#vox-ai-panel .vxai-message{border:1px solid var(--ln);background:var(--sf);border-radius:1rem;padding:.85rem;color:var(--fg)}#vox-ai-panel .vxai-note{font-size:.7rem;margin:.75rem 0 0}
+@media(max-width:480px){#vox-ai-launch{right:.75rem;bottom:max(.75rem,env(safe-area-inset-bottom))}#vox-ai-panel{right:.75rem;bottom:calc(max(.75rem,env(safe-area-inset-bottom)) + 4rem)}}
