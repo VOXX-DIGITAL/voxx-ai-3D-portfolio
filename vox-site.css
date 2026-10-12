@@ -227,7 +227,7 @@ body.thopen #vox-ai-launch,body.thopen #vox-ai-panel{opacity:0;pointer-events:no
 .vxai-compose{flex:none;padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.28)}
 .vxai-inputrow{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border:1px solid rgba(255,255,255,.14);border-radius:20px;background:rgba(255,255,255,.06);transition:border-color .2s,box-shadow .2s}
 .vxai-inputrow:focus-within{border-color:var(--a2);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
-#vox-ai-input{flex:1;min-width:0;max-height:96px;padding:8px 0;border:0;outline:0;resize:none;background:transparent;color:#fff;font:400 13.5px/1.5 'Onest',sans-serif}
+#vox-ai-input{display:block;flex:1;min-width:0;width:100%;height:24px;min-height:24px;max-height:72px;overflow-y:auto;padding:3px 0;border:0;outline:0;resize:none;background:transparent;color:#fff;font:400 16px/1.45 'Onest',sans-serif;box-sizing:border-box;appearance:none;-webkit-appearance:none}
 #vox-ai-input::placeholder{color:rgba(255,255,255,.4)}
 #vox-ai-send{width:38px;height:38px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a3));color:#fff;font-size:18px;cursor:pointer;box-shadow:0 4px 14px color-mix(in srgb,var(--a) 35%,transparent);transition:transform .2s,opacity .2s,filter .2s}
 #vox-ai-send:hover{transform:translateY(-1px);filter:brightness(1.1)}#vox-ai-send:disabled{opacity:.45;cursor:default;transform:none}
@@ -262,3 +262,13 @@ body.thopen #vox-ai-launch,body.thopen #vox-ai-panel{opacity:0;pointer-events:no
  .vxai-msg{max-width:92%}
 }
 @media(prefers-reduced-motion:reduce){#vox-ai-panel,#vox-ai-launch,.vxai-msg{transition:none;animation:none}.vxai-typing i,.vxai-lmark i,.vxai-av i{animation:none}}
+
+/* Mobile keyboard fix: keep chat controls inside the visible viewport. */
+@media(max-width:520px){
+ #vox-ai-panel{height:min(640px,calc(var(--vxai-vh, 100dvh) - 96px));max-height:calc(var(--vxai-vh, 100dvh) - 16px);}
+ body.vxai-keyboard-open #vox-ai-panel{top:8px;bottom:auto;height:calc(var(--vxai-vh, 100dvh) - 16px);max-height:calc(var(--vxai-vh, 100dvh) - 16px);}
+ body.vxai-keyboard-open #vox-ai-launch{opacity:0;pointer-events:none;}
+ .vxai-inputrow{align-items:flex-end;min-height:48px;padding:5px 6px 5px 12px;}
+ #vox-ai-input{height:24px;min-height:24px;max-height:72px;line-height:1.45;}
+ .vxai-compose{padding-bottom:max(8px,env(safe-area-inset-bottom));}
+}
