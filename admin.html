@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vox-site.css">
 <script src="/vox-site.js" defer></script>
-<link rel="icon" type="image/svg+xml" href="/sv-logo-ring.svg">
+<link rel="icon" type="image/svg+xml" href="/sv-logo-ring.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 .vx-app{min-height:100vh;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--a) 10%,transparent),transparent 48%),var(--bg);color:var(--fg);font-family:Onest,system-ui,sans-serif}
 .admin-wrap{width:min(1320px,calc(100% - 32px));margin:auto}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--ln)}
@@ -28,12 +28,45 @@
 footer.admin-footer{margin-top:30px;border-top:1px solid var(--ln);padding:22px 0;color:var(--muted);font-size:12px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-panel{padding:14px}.analytics-grid,.detail-grid{grid-template-columns:1fr}.admin-wrap{width:calc(100% - 22px)}.tabs{gap:6px}.tab{padding:9px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* VOX NEXUS owner-console visual refinement */
+.admin-wrap{width:min(1440px,calc(100% - 40px));}
+.admin-top{position:relative;padding:22px 0 20px;border-bottom:1px solid color-mix(in srgb,var(--ln) 75%,transparent)}
+.admin-brand{gap:12px;font-size:15px;letter-spacing:-.035em}
+.admin-logo{width:42px;height:42px;display:block;flex:none;filter:drop-shadow(0 5px 16px color-mix(in srgb,var(--a) 22%,transparent))}
+.admin-brand span,.admin-brand strong{display:block}
+.admin-actions{gap:10px}
+.admin-btn{transition:transform .18s ease,border-color .18s ease,background .18s ease;min-height:42px}
+.admin-btn:hover,.tab:hover{transform:translateY(-1px);border-color:var(--a)}
+.admin-btn.primary{box-shadow:0 7px 20px color-mix(in srgb,var(--a) 18%,transparent)}
+.admin-hero{padding:42px 0 20px}
+.admin-hero h1{font-weight:700;line-height:1.04;max-width:15ch}
+.admin-panel{border-radius:22px;padding:clamp(16px,2.2vw,26px);box-shadow:0 12px 34px rgba(0,0,0,.035);background:color-mix(in srgb,var(--sf) 88%,var(--bg))}
+.auth-panel{margin:clamp(28px,7vh,72px) auto;box-shadow:0 24px 70px rgba(0,0,0,.09);padding:clamp(22px,4vw,34px)}
+.stats{gap:14px;margin:22px 0}
+.stat{position:relative;overflow:hidden;border-radius:18px;padding:20px;transition:transform .2s ease,border-color .2s ease}
+.stat:after{content:"";position:absolute;right:-24px;top:-28px;width:90px;height:90px;border-radius:50%;background:color-mix(in srgb,var(--a) 8%,transparent)}
+.stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 45%,var(--ln))}
+.stat strong{position:relative;z-index:1;font-size:clamp(25px,3vw,34px);font-weight:700}
+.stat span{position:relative;z-index:1;display:block;margin-top:6px}
+.tabs{gap:8px;padding:5px;border:1px solid var(--ln);border-radius:18px;background:color-mix(in srgb,var(--sf) 65%,transparent)}
+.tab{padding:11px 15px;border-radius:13px;transition:transform .18s ease,border-color .18s ease}
+.tab[aria-selected=true]{box-shadow:0 5px 16px rgba(0,0,0,.08)}
+.tablewrap{border-radius:16px}
+th{background:color-mix(in srgb,var(--sf) 80%,var(--bg));position:sticky;top:0;z-index:1}
+tbody tr:hover{background:color-mix(in srgb,var(--a) 4%,transparent)}
+.field input,.field textarea,.field select,.toolbar input,.toolbar select{border-radius:13px;min-height:44px}
+.notice{border-radius:14px}
+.analytics-grid{gap:16px}
+@media(max-width:760px){.admin-wrap{width:calc(100% - 24px)}.admin-top{align-items:flex-start}.admin-hero{padding-top:28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:14px}.tabs{border-radius:15px}.tab{padding:9px 11px;font-size:12px}.analytics-grid,.detail-grid{grid-template-columns:1fr}.admin-panel{padding:15px;border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.admin-btn,.tab,.stat{transition:none}}
+
 </style>
 </head>
 <body class="vx-app">
 <div class="admin-wrap">
 <header class="admin-top">
-  <a class="admin-brand" href="/" aria-label="VOX NEXUS home"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ff6af5'/%3E%3Cstop offset='1' stop-color='%2300b8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='20' cy='20' r='16' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cpath d='M12 11l8 18 8-18' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3C/svg%3E" alt=""> <span>VOX NEXUS <span style="color:var(--muted);font-weight:500">/ Owner</span></span></a>
+  <a class="admin-brand" href="/" aria-label="VOX NEXUS home"><svg class="admin-logo" viewBox="150 150 954 954" aria-hidden="true"><use href="/index.html#logo"></use></svg><!-- root site logo --> <span>VOX NEXUS <span style="color:var(--muted);font-weight:500">/ Owner</span></span></a>
   <div class="admin-actions"><button class="admin-btn" type="button" data-theme-toggle>◐ Theme</button><a class="admin-btn" href="/portal.html">Client portal</a><button id="signout" class="admin-btn hidden" type="button">Sign out</button></div>
 </header>
 
