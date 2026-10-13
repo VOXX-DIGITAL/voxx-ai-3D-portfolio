@@ -8,48 +8,38 @@
 <title>Owner Console — VOX NEXUS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- First visit only: default this console to the dark Ocean theme. Your saved theme (th3) is never overwritten. -->
-<script>try{if(!localStorage.getItem('th3'))localStorage.setItem('th3',JSON.stringify({f:5,h:212,d:1}))}catch(e){}</script>
+<!-- First visit only: default to a dark Indigo theme. A theme you already saved (th3) is never overwritten. -->
+<script>try{if(!localStorage.getItem('th3'))localStorage.setItem('th3',JSON.stringify({f:6,h:244,d:1}))}catch(e){}</script>
 <link rel="stylesheet" href="/vox-site.css">
 <script src="/vox-site.js" defer></script>
 <link rel="icon" type="image/svg+xml" href="/sv-logo-ring.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-/* ===== VOX NEXUS · Owner Console (glass dashboard) =====
-   Uses only the design tokens from vox-site.css/js: --a --a2 --a3 --bg --sf --fg --ln --muted --good --bad --warn --btn --btnfg */
+/* ===== VOX NEXUS · Owner Console =====
+   Colours come only from the vox-site theme tokens: --a --a2 --a3 --bg --sf --fg --ln --muted --good --bad --warn */
 *{box-sizing:border-box}
 body.nx{margin:0;min-height:100vh;font-family:Onest,system-ui,sans-serif;color:var(--fg);
-  background:
-   radial-gradient(60rem 38rem at 88% -8%,color-mix(in srgb,var(--a) 24%,transparent),transparent 62%),
-   radial-gradient(46rem 34rem at -6% 38%,color-mix(in srgb,var(--a3) 22%,transparent),transparent 62%),
-   var(--bg);background-attachment:fixed}
+  background:radial-gradient(55rem 32rem at 90% -10%,color-mix(in srgb,var(--a) 16%,transparent),transparent 65%),radial-gradient(44rem 30rem at -8% 40%,color-mix(in srgb,var(--a3) 14%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
 .hidden{display:none!important}
 button,input,select,textarea{font:inherit}
 .mut{color:var(--muted);font-size:13px;line-height:1.55}
 .small{font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
-
-/* Things injected by vox-site.js that this console does not use */
+/* vox-site.js injects an AI launcher and a contact footer on every page; this console doesn't use them */
 #vox-ai-launch,#vox-ai-panel,footer.vx-foot{display:none!important}
 
-/* Glass surface */
-.gc{background:linear-gradient(127deg,color-mix(in srgb,var(--sf) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 100%);
-  border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  box-shadow:0 22px 44px -28px rgba(0,0,0,.55)}
-.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.isq{width:44px;height:44px;border-radius:13px;background:var(--a);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 20px -6px color-mix(in srgb,var(--a) 70%,transparent)}
-.isq.sm{width:30px;height:30px;border-radius:9px}.isq.sm .ic{width:16px;height:16px}
-
-/* Buttons */
+.gc{background:linear-gradient(180deg,color-mix(in srgb,var(--fg) 4%,transparent),transparent 55%),color-mix(in srgb,var(--sf) 74%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:18px;box-shadow:0 18px 40px -30px rgba(0,0,0,.7)}
+.ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .nb{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--fg);border-radius:12px;padding:9px 14px;min-height:40px;font-size:13px;font-weight:500;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
 .nb:hover{transform:translateY(-1px);border-color:var(--a)}
-.nb.pri{background:linear-gradient(135deg,var(--a),var(--a3));color:#fff;border-color:transparent;font-weight:700;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--a) 80%,transparent)}
+.nb.pri{background:linear-gradient(135deg,var(--a2),var(--a3));color:#fff;border-color:transparent;font-weight:700;border-radius:99px;padding:9px 18px;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--a) 85%,transparent)}
 .nb.sm{min-height:32px;padding:5px 11px;font-size:12px;border-radius:10px}
+.nb.ico{width:40px;padding:0;border-radius:50%}
 .nb.dng:hover{border-color:var(--bad);color:var(--bad)}
 .nb:disabled{opacity:.55;cursor:wait;transform:none}
 
 /* Auth */
 .auth-top{width:min(1100px,calc(100% - 32px));margin:auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center}
-.nx-brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em;font-size:13px;text-decoration:none;color:var(--fg)}
-.nx-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;display:block;flex:none;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--a) 70%,transparent)}
+.nx-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.06em;font-size:14px;text-decoration:none;color:var(--fg);white-space:nowrap}
+.nx-logo{width:38px;height:38px;border-radius:11px;object-fit:cover;display:block;flex:none;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--a) 70%,transparent)}
 .nx-brand small{display:block;font-weight:500;letter-spacing:.02em;color:var(--muted);font-size:11px;margin-top:2px}
 .authcard{max-width:460px;margin:clamp(24px,9vh,90px) auto;padding:clamp(24px,4vw,36px)}
 .authcard h1{font-size:clamp(28px,5vw,36px);letter-spacing:-.04em;margin:10px 0 8px;line-height:1.08}
@@ -61,89 +51,77 @@ button,input,select,textarea{font:inherit}
 .dbox h3{font-size:11px;color:var(--muted);margin:0 0 7px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 .dbox p{white-space:pre-wrap;line-height:1.6;font-size:13px;margin:0}
 
-/* Frame */
-.frame{display:grid;grid-template-columns:268px minmax(0,1fr);gap:20px;padding:16px;min-height:100vh;align-items:start}
-.side{position:sticky;top:16px;height:calc(100vh - 32px);display:flex;flex-direction:column;gap:14px;padding:20px 14px 14px;overflow:auto}
-.side .nx-brand{padding:2px 8px 14px;border-bottom:1px solid color-mix(in srgb,var(--fg) 9%,transparent);margin-bottom:4px}
-.nav{display:grid;gap:4px}
-.nav-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);padding:12px 12px 4px;font-weight:600}
-.nav button,.nav a{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--fg);border-radius:15px;padding:9px 10px;cursor:pointer;font-size:13.5px;font-weight:500;text-align:left;text-decoration:none;transition:background .15s}
-.nav button:hover,.nav a:hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}
-.nav .ni{width:32px;height:32px;border-radius:11px;background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--a);display:grid;place-items:center;flex:none;transition:background .15s,color .15s}
-.nav .ni .ic{width:17px;height:17px}
-.nav button[aria-selected=true]{background:color-mix(in srgb,var(--fg) 8%,transparent);box-shadow:0 10px 24px -16px rgba(0,0,0,.6)}
-.nav button[aria-selected=true] .ni{background:var(--a);color:#fff;box-shadow:0 6px 16px -4px color-mix(in srgb,var(--a) 70%,transparent)}
-.nav .count{margin-left:auto;font-size:10.5px;font-weight:800;min-width:20px;text-align:center;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a)}
-.nav .count.warn{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
-.sidecard{margin-top:auto;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(150deg,var(--a) 0%,var(--a3) 100%);position:relative;overflow:hidden}
-.sidecard:before{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
-.sidecard b{display:block;font-size:14px;position:relative}.sidecard span{display:block;font-size:12px;opacity:.85;margin:3px 0 12px;position:relative}
-.sidecard a{position:relative;display:block;text-align:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;border-radius:12px;padding:9px;font-size:12px;font-weight:700;letter-spacing:.04em}
-.sidecard a:hover{background:rgba(255,255,255,.26)}
-.ownerline{font-size:11.5px;color:var(--muted);padding:0 6px;display:flex;align-items:center;gap:7px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 22%,transparent);flex:none}
+/* App frame + top navigation */
+.app{width:min(1480px,calc(100% - 32px));margin:0 auto;padding:0 0 30px}
+.tnav{display:flex;align-items:center;gap:26px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 9%,transparent);flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:500;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .15s,background .15s}
+.tabs button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:700}
+.tabs button[aria-selected=true]:after{content:"";position:absolute;left:50%;bottom:-17px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.tabs .count{font-size:10.5px;font-weight:800;min-width:19px;text-align:center;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a)}
+.tabs .count.warn{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.bellwrap{position:relative}
+.bdot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+.pop{position:absolute;right:0;top:48px;width:290px;z-index:80;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--sf) 96%,#000);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pop b{display:block;font-size:12px;color:var(--muted);padding:8px 10px 6px;font-weight:600}
+.pop button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;color:var(--fg);padding:10px;border-radius:11px;cursor:pointer;font-size:13px;text-align:left}
+.pop button:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.pop button i{font-style:normal;font-weight:800;min-width:26px;color:var(--a)}.pop button.bad i{color:var(--bad)}
+.me{display:flex;align-items:center;gap:10px;padding-left:6px}
+.me .av2{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a3));display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.me div{line-height:1.2}.me b{display:block;font-size:13px}.me span{font-size:11px;color:var(--muted)}
 
-.main{min-width:0;padding-bottom:30px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 2px 18px}
-.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--fg);font-weight:600}
-.topbar h1{margin:2px 0 0;font-size:clamp(22px,3vw,28px);letter-spacing:-.04em;font-weight:700;line-height:1.1}
-.tacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tacts .vs{width:auto;min-width:150px}
-.tacts .vs-btn{min-height:40px;border-radius:12px;padding:.55rem 2.2rem .55rem .9rem;font-size:13px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
-.only-m{display:none}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
+.phead h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.045em;font-weight:600;line-height:1.1}
+.pacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pacts .vs{width:auto;min-width:160px}
+.pacts .vs-btn{min-height:40px;border-radius:12px;padding:.55rem 2.2rem .55rem .9rem;font-size:13px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
 
-/* KPI strip */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.kpi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;min-width:0;transition:transform .2s}
-.kpi:hover{transform:translateY(-2px)}
-.kpi .kl{font-size:12px;color:var(--muted);font-weight:500}
-.kpi .kv{font-size:clamp(18px,1.9vw,22px);font-weight:700;letter-spacing:-.03em;margin-top:3px;overflow-wrap:anywhere;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.dl{font-size:12px;font-weight:700}.dl.up{color:var(--good)}.dl.down{color:var(--bad)}.dl.flat{color:var(--muted)}
-
-/* Grids */
-.row{display:grid;gap:16px;margin-bottom:16px}
-.r-hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.15fr)}
-.r-chart{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
-.r-low{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
-.card{padding:20px;min-width:0}
+/* Dashboard grid */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.statgrid{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.span2{grid-column:1/3}
+.stat{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px}
+.stat .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stat .sl{font-size:13px;font-weight:500;color:var(--fg)}
+.ibox{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none}
+.ibox .ic{width:16px;height:16px}
+.stat .sv{font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.1}
+.stat .st{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tr-up{color:var(--good);font-weight:700}.tr-down{color:var(--bad);font-weight:700}.tr-flat{color:var(--muted);font-weight:700}
+.card{padding:20px;min-width:0;position:relative}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.ch h2,.ch h3{margin:0;font-size:16px;letter-spacing:-.02em;font-weight:600}
+.ch h2,.ch h3{margin:0;font-size:15px;letter-spacing:-.01em;font-weight:600}
 .ch p{margin:3px 0 0}
-.good-t{color:var(--good);font-weight:600}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;padding:24px;
-  background:radial-gradient(70% 90% at 82% 40%,color-mix(in srgb,var(--a) 42%,transparent),transparent 70%),linear-gradient(127deg,color-mix(in srgb,var(--sf) 94%,transparent),color-mix(in srgb,var(--bg) 60%,transparent))}
-.hero .orb{position:absolute;right:-18px;top:6px;width:min(300px,58%);height:auto;pointer-events:none;filter:drop-shadow(0 0 40px color-mix(in srgb,var(--a) 55%,transparent));animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.hero .wb{position:relative;font-size:13px;color:var(--muted)}
-.hero h2{position:relative;margin:4px 0 8px;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.04em;font-weight:700}
-.hero p{position:relative;margin:0;max-width:30ch;color:var(--muted);font-size:13px;line-height:1.6}
-.hero p b{color:var(--fg)}
-.chips{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{cursor:pointer;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(6px);color:var(--fg);border-radius:99px;padding:7px 13px;font-size:12px;font-weight:600;transition:border-color .15s,transform .15s}
-.chip:hover{border-color:var(--a);transform:translateY(-1px)}.chip.bad{color:var(--bad)}
-
-/* Gauges */
-.gauge{width:100%;max-width:230px;display:block;margin:0 auto}
-.gbox{margin-top:-10px;background:color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:11px;color:var(--muted);text-align:center}
-.gbox b{display:block;font-size:26px;color:var(--fg);letter-spacing:-.04em}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
-.cbox{background:color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:14px;padding:11px 14px;margin-bottom:10px}
-.cbox span{font-size:11px;color:var(--muted);display:block}.cbox b{font-size:16px;letter-spacing:-.02em}
-.cring{width:132px;height:132px;display:block}
+.arrow{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:50%;display:grid;place-items:center;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .15s,color .15s}
+.arrow:hover{border-color:var(--a);color:var(--fg)}.arrow .ic{width:15px;height:15px}
 
 /* Charts */
 .chart{width:100%;height:auto;display:block;overflow:visible}
 .chart text{fill:var(--muted);font-size:10px;font-family:Onest,system-ui,sans-serif}
-.chart .gl{stroke:color-mix(in srgb,var(--fg) 14%,transparent);stroke-width:1;stroke-dasharray:3 4}
+.chart .gl{stroke:color-mix(in srgb,var(--fg) 12%,transparent);stroke-width:1;stroke-dasharray:3 4}
+.chart .bar{transition:filter .15s}.chart .bar:hover{filter:brightness(1.25)}
+.col .hp,.col .vl{opacity:0;transition:opacity .12s}.col:hover .hp,.col:hover .vl{opacity:1}
+.col .hit{fill:transparent;cursor:crosshair}
+.col .vl{stroke:color-mix(in srgb,var(--fg) 55%,transparent);stroke-width:1;stroke-dasharray:3 3}
 .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.barbox{background:color-mix(in srgb,var(--bg) 78%,#000);border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:16px;padding:14px 10px 6px;margin-bottom:16px}
-.vstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:14px}
-.vs-item .vh{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.vs-item b{display:block;font-size:17px;letter-spacing:-.02em;margin:7px 0 7px}
-.track{height:5px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
-.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a3),var(--a2));transition:width .6s ease}
+.lc{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}
+.lleg{display:grid;gap:18px}
+.lleg div{font-size:12px;color:var(--muted);line-height:1.3}
+.lleg b{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--fg);letter-spacing:-.02em;margin-bottom:2px}
+.lleg b i{width:9px;height:9px;border-radius:50%;flex:none}
+.dn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center}
+.dn .ls{display:grid;gap:16px}.dn .ls b{display:block;font-size:19px;letter-spacing:-.03em}.dn .ls span{font-size:12px;color:var(--muted)}
+.dn svg{width:100%;max-width:210px;margin:0 auto;display:block}
+.dleg{display:grid;gap:10px}
+.dleg div{display:grid;grid-template-columns:4px 1fr;gap:9px;align-items:stretch;font-size:12px;color:var(--muted)}
+.dleg div i{border-radius:3px;display:block}
+.dleg b{display:block;color:var(--fg);font-size:12px;margin-top:1px}
+.tip{position:fixed;z-index:200;pointer-events:none;background:color-mix(in srgb,var(--sf) 96%,#000);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;box-shadow:0 18px 44px rgba(0,0,0,.5);min-width:130px}
+.tip b{font-size:12px}.tip .r{display:flex;align-items:center;gap:7px}.tip .r i{width:8px;height:8px;border-radius:50%;flex:none}.tip .m{color:var(--muted);font-size:11px}
 
 /* Lists and tables */
 .list{display:grid}
@@ -151,19 +129,18 @@ button,input,select,textarea{font:inherit}
 .li:last-child{border-bottom:0;padding-bottom:0}.li:first-child{padding-top:0}
 .li .g{flex:1;min-width:0}.li .g b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .av{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
-.tl{position:relative;display:grid;gap:0}
+.tl{display:grid}
 .tl .ti{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px;position:relative}
 .tl .ti:last-child{padding-bottom:0}
 .tl .ti:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:1.5px;background:color-mix(in srgb,var(--fg) 12%,transparent)}
 .tl .td{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a);z-index:1}
 .tl .tt{font-size:13px;line-height:1.45}.tl .tt b{font-weight:600}
-
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .toolbar input{flex:1;min-width:180px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:12px;padding:10px 13px;min-height:42px;outline:none}
 .toolbar .vs{width:auto;min-width:170px}.toolbar .vs-btn{min-height:42px;border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
 .toolbar input:focus,.fld input:focus,.fld textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
-.tw{overflow:auto;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:16px;background:color-mix(in srgb,var(--bg) 45%,transparent);max-height:68vh}
-table{border-collapse:collapse;width:100%;min-width:700px}
+.tw{overflow:auto;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:14px;background:color-mix(in srgb,var(--bg) 45%,transparent);max-height:68vh}
+table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent);font-size:13px;vertical-align:middle}
 th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:color-mix(in srgb,var(--sf) 92%,var(--bg));position:sticky;top:0;z-index:1;font-weight:600}
 tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var(--a) 6%,transparent)}
@@ -173,6 +150,8 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
 .pill.ok:before{background:var(--good)}.pill.bad:before{background:var(--bad)}.pill.acc:before{background:var(--a)}.pill.warn:before{background:var(--warn)}
 .inl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .prog{display:flex;align-items:center;gap:10px;min-width:120px}.prog .track{flex:1}.prog b{font-size:12px;min-width:32px}
+.track{height:5px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a3),var(--a2));transition:width .6s ease}
 .sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .sum{padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent)}
 .sum span{font-size:12px;color:var(--muted)}.sum b{display:block;font-size:clamp(18px,2vw,24px);letter-spacing:-.03em;margin-top:4px;overflow-wrap:anywhere}
@@ -180,6 +159,7 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
 .bars{display:grid;gap:12px}
 .br{display:grid;grid-template-columns:minmax(80px,1fr) 2fr 34px;gap:10px;align-items:center;font-size:12px}
 .br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br b{text-align:right}
+.dl{font-size:12px;font-weight:700}.dl.up{color:var(--good)}.dl.down{color:var(--bad)}.dl.flat{color:var(--muted)}
 
 /* Drawers */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;backdrop-filter:blur(3px)}
@@ -193,20 +173,23 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
 .fld textarea{min-height:90px;resize:vertical}
 .fld .vs-btn{border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:100;max-width:calc(100% - 30px);font-size:13px;box-shadow:0 10px 34px #0004}
-.foot{margin-top:26px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 4px}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .foot a{color:var(--a);text-decoration:none}
 
 /* Responsive */
-@media(max-width:1280px){.r-hero{grid-template-columns:1fr 1fr}.r-hero .hero{grid-column:1/-1}.kpis,.sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1060px){.r-chart,.r-low{grid-template-columns:1fr}}
-@media(max-width:980px){
-  .frame{grid-template-columns:1fr;gap:12px;padding:10px}
-  .side{position:sticky;top:8px;z-index:30;height:auto;flex-direction:row;align-items:center;padding:8px;gap:6px;overflow-x:auto;border-radius:18px}
-  .side .nx-brand{padding:0 6px 0 4px;border:0;margin:0}.side .nx-brand span,.side .nav-label,.sidecard,.ownerline,.side .nav a{display:none}
-  .nav{display:flex;gap:4px}.nav button{width:auto;white-space:nowrap;padding:7px 12px 7px 8px}.nav .count{margin-left:2px}
-  .only-m{display:inline-flex}
+@media(max-width:1180px){
+  .dash{grid-template-columns:1fr 1fr}.statgrid,.span2,.c3{grid-column:1/-1}
+  .sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:700px){.r-hero,.g2{grid-template-columns:1fr}.kpis,.sumrow{gap:10px}.dgrid{grid-template-columns:1fr}.tacts .lbl{display:none}.tacts .vs{min-width:130px}.cgrid{grid-template-columns:1fr}.cring{margin:0 auto}.hero .orb{opacity:.55}}
+@media(max-width:820px){
+  .app{width:calc(100% - 20px)}
+  .tnav{gap:10px}.tr{margin-left:auto}.me div{display:none}
+  .tabs{order:3;flex:1 0 100%;padding-bottom:6px}
+  .tabs button[aria-selected=true]:after{bottom:-4px}
+  .lc{grid-template-columns:1fr}.lleg{grid-template-columns:repeat(3,1fr);gap:8px}
+  .dn{grid-template-columns:1fr 1fr}.dn svg{grid-column:1/-1;grid-row:1}
+}
+@media(max-width:560px){.statgrid{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px;min-height:130px}.g2,.dgrid{grid-template-columns:1fr}.pacts .lbl{display:none}.pacts .vs{min-width:140px}.lleg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -217,7 +200,7 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
 <!-- ===== AUTH ===== -->
 <div id="authWrap">
   <div class="auth-top">
-    <a class="nx-brand" href="/" aria-label="VOX NEXUS home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOX NEXUS" width="42" height="42" decoding="async"><span>VOX NEXUS<small>Owner console</small></span></a>
+    <a class="nx-brand" href="/" aria-label="VOX NEXUS home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOX NEXUS" width="38" height="38" decoding="async"><span>VOX NEXUS<small>Owner console</small></span></a>
     <button class="nb" type="button" data-theme-toggle>◐ Theme</button>
   </div>
   <section id="auth" class="gc authcard">
@@ -233,126 +216,111 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
 </div>
 
 <!-- ===== APP ===== -->
-<div id="app" class="frame hidden">
-  <aside class="side gc">
-    <a class="nx-brand" href="/" aria-label="VOX NEXUS home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOX NEXUS" width="42" height="42" decoding="async"><span>VOX NEXUS<small>Owner console</small></span></a>
-    <nav class="nav" id="nav" aria-label="Dashboard sections">
-      <button data-view="overview" aria-selected="true"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Dashboard</button>
-      <button data-view="requests" aria-selected="false"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span>Requests<span class="count hidden" id="navReq"></span></button>
-      <button data-view="projects" aria-selected="false"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Projects<span class="count hidden" id="navPrj"></span></button>
-      <button data-view="analytics" aria-selected="false"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Analytics</button>
-      <button data-view="payments" aria-selected="false"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></svg></span>Payments<span class="count warn hidden" id="navPay"></span></button>
-      <button data-view="clients" aria-selected="false"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.3-2.4-1.4-4-3.2-4.9"/></svg></span>Clients</button>
-      <div class="nav-label">Account</div>
-      <a href="/portal.html"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></span>Client portal</a>
-      <button id="signout" type="button"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>Sign out</button>
+<div id="app" class="app hidden">
+  <header class="tnav">
+    <a class="nx-brand" href="/" aria-label="VOX NEXUS home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOX NEXUS" width="38" height="38" decoding="async"><span>VOX NEXUS</span></a>
+    <nav class="tabs" id="nav" aria-label="Dashboard sections">
+      <button data-view="overview" aria-selected="true">Dashboard</button>
+      <button data-view="requests" aria-selected="false">Requests<span class="count hidden" id="navReq"></span></button>
+      <button data-view="projects" aria-selected="false">Projects<span class="count hidden" id="navPrj"></span></button>
+      <button data-view="analytics" aria-selected="false">Analytics</button>
+      <button data-view="payments" aria-selected="false">Payments<span class="count warn hidden" id="navPay"></span></button>
+      <button data-view="clients" aria-selected="false">Clients</button>
     </nav>
-    <div class="sidecard"><b>Public site</b><span>See your portfolio the way clients do.</span><a href="/">OPEN PORTFOLIO</a></div>
-    <div class="ownerline"><span class="dot"></span><span id="ownerIdentity"></span></div>
-  </aside>
-
-  <div class="main">
-    <header class="topbar">
-      <div>
-        <div class="crumb">Pages / <b id="crumb">Dashboard</b></div>
-        <h1 id="pageTitle">Dashboard</h1>
+    <div class="tr">
+      <button class="nb ico" id="searchBtn" type="button" aria-label="Search requests"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <div class="bellwrap">
+        <button class="nb ico" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg><span class="bdot hidden" id="bellDot"></span></button>
+        <div class="pop hidden" id="bellPop"></div>
       </div>
-      <div class="tacts">
-        <select id="rangeSel" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
-        <button class="nb" id="refreshAll" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="lbl">Refresh</span></button>
-        <button class="nb" type="button" data-theme-toggle>◐ <span class="lbl">Theme</span></button>
-        <button class="nb only-m" id="signoutTop" type="button" aria-label="Sign out"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
-      </div>
-    </header>
+      <a class="nb ico" href="/portal.html" aria-label="Client portal" title="Client portal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></a>
+      <div class="me"><span class="av2">O</span><div><b>Owner</b><span id="ownerIdentity">Admin</span></div></div>
+      <button class="nb ico" id="signout" type="button" aria-label="Sign out" title="Sign out"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </header>
 
-    <div id="globalNotice" class="notice hidden" role="status"></div>
-
-    <!-- DASHBOARD -->
-    <section id="view-overview">
-      <div class="kpis" id="kpiRow"></div>
-
-      <div class="row r-hero">
-        <div class="gc hero">
-          <svg class="orb" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="orbg" cx="40%" cy="30%" r="75%"><stop offset="0" style="stop-color:#fff;stop-opacity:.9"/><stop offset=".3" style="stop-color:var(--a2)"/><stop offset=".78" style="stop-color:var(--a3)"/><stop offset="1" style="stop-color:var(--a3);stop-opacity:0"/></radialGradient></defs>
-            <path d="M40 150C40 80 95 30 160 30s120 50 120 120c0 12-6 18-20 14-30-8-60-8-100-8s-70 0-100 8c-14 4-20-2-20-14z" fill="url(#orbg)" opacity=".95"/>
-            <g fill="none" style="stroke:var(--a2)" stroke-width="2" opacity=".55" stroke-linecap="round"><path d="M80 172c-10 30 10 50 0 80M120 174c-8 34 12 52 2 96M165 174c4 36-10 56 4 100M205 174c10 32-8 52 2 84M245 170c8 24-6 40 0 66"/><path d="M70 120c40-30 120-34 170 0M95 90c30-18 80-20 115 0"/></g></svg>
-          <div><div class="wb">Welcome back,</div><h2>Owner</h2><p id="heroText">Loading your workspace…</p></div>
-          <div class="chips" id="heroChips"></div>
-        </div>
-        <div class="gc card"><div class="ch"><div><h3>Request win rate</h3><p class="mut" id="winSub">From decided requests</p></div></div><div id="winGauge"></div></div>
-        <div class="gc card"><div class="ch"><div><h3>Collection rate</h3><p class="mut">Invoices paid vs billed</p></div></div><div id="collectGauge"></div></div>
-      </div>
-
-      <div class="row r-chart">
-        <div class="gc card"><div class="ch"><div><h2>Traffic overview</h2><p class="mut" id="trafficSub">Page views and tracked events</p></div><div class="legend"><span><i style="background:var(--a)"></i>Page views</span><span><i style="background:color-mix(in srgb,var(--a2) 55%,#22d3ee)"></i>All events</span></div></div><div id="trafficChart"></div></div>
-        <div class="gc card"><div class="barbox" id="barBox"></div><div class="ch" style="margin-bottom:0"><div><h3>Visitors</h3><p class="mut" id="visSub">Compared with the previous period</p></div></div><div class="vstats" id="visStats"></div></div>
-      </div>
-
-      <div class="row r-low">
-        <div class="gc card"><div class="ch"><div><h3>Projects</h3><p class="mut" id="projSub"></p></div><button class="nb sm" data-jump="projects">View all</button></div><div class="tw" style="max-height:none" id="dashProjects"></div></div>
-        <div class="gc card"><div class="ch"><div><h3>Recent activity</h3><p class="mut">Requests, projects and invoices</p></div></div><div class="tl" id="activityFeed"></div></div>
-      </div>
-      <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <div class="gc card"><div class="ch"><h3>Recent requests</h3><button class="nb sm" data-jump="requests">View all</button></div><div id="recentRequests" class="list"></div></div>
-        <div class="gc card"><div class="ch"><h3>Request pipeline</h3><span class="mut" id="pipeSub"></span></div><div id="pipeline" class="bars"></div></div>
-      </div>
-    </section>
-
-    <!-- REQUESTS -->
-    <section id="view-requests" class="hidden">
-      <div class="gc card">
-        <div class="ch"><div><h2>Requests inbox</h2><p class="mut">Review and update incoming custom quote requests.</p></div><button class="nb" id="exportRequests" type="button">Export CSV</button></div>
-        <div class="toolbar"><input id="requestSearch" placeholder="Search name, email, service…" aria-label="Search requests"><select id="requestFilter" aria-label="Filter request status"><option value="all">All statuses</option><option>new</option><option>reviewing</option><option>quoted</option><option>accepted</option><option>declined</option><option>converted</option><option>spam</option><option>closed</option></select></div>
-        <div id="requestsTable" class="tw"><div class="empty">Loading requests…</div></div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="view-projects" class="hidden">
-      <div class="gc card">
-        <div class="ch"><div><h2>Project management</h2><p class="mut">Update status and add a customer-visible project update.</p></div><button class="nb" id="exportProjects" type="button">Export CSV</button></div>
-        <div class="sumrow" id="projectSummary"></div>
-        <div class="toolbar"><input id="projectSearch" placeholder="Search project title, service, client…" aria-label="Search projects"><select id="projectFilter" aria-label="Filter project status"><option value="all">All statuses</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="needs_info">Needs input</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
-        <div id="projectsTable" class="tw"><div class="empty">Loading projects…</div></div>
-      </div>
-    </section>
-
-    <!-- ANALYTICS -->
-    <section id="view-analytics" class="hidden">
-      <div class="gc card">
-        <div class="ch"><div><h2>Website analytics</h2><p class="mut">Based on events in public.site_events. Tracking must be implemented on the site pages to collect future events.</p></div><button class="nb" id="exportEvents" type="button">Export CSV</button></div>
-        <div class="sumrow" id="analyticsSummary"></div>
-        <div class="g2">
-          <div class="dbox"><h3>Events by type</h3><div id="eventBars" class="bars" style="margin-top:12px"></div></div>
-          <div class="dbox"><h3>Most visited paths</h3><div id="pathBars" class="bars" style="margin-top:12px"></div></div>
-          <div class="dbox"><h3>Devices</h3><div id="deviceBars" class="bars" style="margin-top:12px"></div></div>
-          <div class="dbox"><h3>Top referrers</h3><div id="refBars" class="bars" style="margin-top:12px"></div></div>
-        </div>
-        <p class="mut" id="analyticsNote" style="margin-bottom:0"></p>
-      </div>
-    </section>
-
-    <!-- PAYMENTS -->
-    <section id="view-payments" class="hidden">
-      <div class="gc card">
-        <div class="ch"><div><h2>Payments & invoices</h2><p class="mut">Owner-maintained invoice records. This is not a payment gateway and does not collect card details.</p></div><div class="inl"><button class="nb" id="exportPayments" type="button">Export CSV</button><button class="nb pri" id="newPayment" type="button">+ Add invoice</button></div></div>
-        <div class="sumrow" id="paymentSummary"></div>
-        <div class="toolbar"><input id="paymentSearch" placeholder="Search client or project…" aria-label="Search invoices"><select id="paymentFilter" aria-label="Filter invoice status"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partially paid</option><option value="overdue">Overdue</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></div>
-        <div id="paymentsTable" class="tw"><div class="empty">Loading invoices…</div></div>
-      </div>
-    </section>
-
-    <!-- CLIENTS -->
-    <section id="view-clients" class="hidden">
-      <div class="gc card">
-        <div class="ch"><div><h2>Client directory</h2><p class="mut">Profiles available under your current Supabase access policies.</p></div><button class="nb" id="exportClients" type="button">Export CSV</button></div>
-        <div class="toolbar"><input id="clientSearch" placeholder="Search name or email…" aria-label="Search clients"></div>
-        <div id="clientsTable" class="tw"><div class="empty">Loading clients…</div></div>
-      </div>
-    </section>
-
-    <div class="foot"><span>VOX NEXUS · Private owner console · <span id="lastSync">Not synced yet</span></span><a href="/">Open portfolio</a></div>
+  <div class="phead">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="pacts">
+      <select id="rangeSel" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+      <button class="nb ico" id="refreshAll" type="button" aria-label="Refresh data" title="Refresh"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button>
+      <button class="nb" type="button" data-theme-toggle>◐ <span class="lbl">Theme</span></button>
+      <button class="nb pri" id="quickInvoice" type="button">+ <span class="lbl">Add invoice</span></button>
+    </div>
   </div>
+
+  <div id="globalNotice" class="notice hidden" role="status"></div>
+
+  <!-- DASHBOARD -->
+  <section id="view-overview" class="dash">
+    <div class="statgrid" id="statGrid"></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Revenue analytics</h3><p class="mut">Paid invoices · last 12 months</p></div><button class="arrow" data-jump="payments" aria-label="Open payments"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div id="revChart"></div></div>
+
+    <div class="gc card span2"><div class="ch"><div><h3>Request analysis</h3><p class="mut">Received, won and lost by month</p></div><button class="arrow" data-jump="requests" aria-label="Open requests"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div class="lc"><div class="lleg" id="reqLegend"></div><div id="reqChart"></div></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Invoice analytics</h3><p class="mut">Billed amount by status</p></div><button class="arrow" data-jump="payments" aria-label="Open payments"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div class="dn" id="invDonut"></div></div>
+
+    <div class="gc card span2"><div class="ch"><div><h3>Projects</h3><p class="mut" id="projSub"></p></div><button class="nb sm" data-jump="projects">View all</button></div><div class="tw" style="max-height:none" id="dashProjects"></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Recent activity</h3><p class="mut">Requests, projects and invoices</p></div></div><div class="tl" id="activityFeed"></div></div>
+
+    <div class="gc card span2"><div class="ch"><h3>Recent requests</h3><button class="nb sm" data-jump="requests">View all</button></div><div id="recentRequests" class="list"></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Request pipeline</h3><p class="mut" id="pipeSub"></p></div></div><div id="pipeline" class="bars"></div></div>
+  </section>
+
+  <!-- REQUESTS -->
+  <section id="view-requests" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Requests inbox</h2><p class="mut">Review and update incoming custom quote requests.</p></div><button class="nb" id="exportRequests" type="button">Export CSV</button></div>
+      <div class="toolbar"><input id="requestSearch" placeholder="Search name, email, service…" aria-label="Search requests"><select id="requestFilter" aria-label="Filter request status"><option value="all">All statuses</option><option>new</option><option>reviewing</option><option>quoted</option><option>accepted</option><option>declined</option><option>converted</option><option>spam</option><option>closed</option></select></div>
+      <div id="requestsTable" class="tw"><div class="empty">Loading requests…</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="view-projects" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Project management</h2><p class="mut">Update status and add a customer-visible project update.</p></div><button class="nb" id="exportProjects" type="button">Export CSV</button></div>
+      <div class="sumrow" id="projectSummary"></div>
+      <div class="toolbar"><input id="projectSearch" placeholder="Search project title, service, client…" aria-label="Search projects"><select id="projectFilter" aria-label="Filter project status"><option value="all">All statuses</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="needs_info">Needs input</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+      <div id="projectsTable" class="tw"><div class="empty">Loading projects…</div></div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="view-analytics" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Website analytics</h2><p class="mut">Based on events in public.site_events. Tracking must be implemented on the site pages to collect future events.</p></div><button class="nb" id="exportEvents" type="button">Export CSV</button></div>
+      <div class="sumrow" id="analyticsSummary"></div>
+      <div class="dbox" style="margin-bottom:14px"><div class="ch" style="margin-bottom:6px"><h3 style="margin:0">Traffic</h3><div class="legend"><span><i style="background:var(--a)"></i>Page views</span><span><i style="background:color-mix(in srgb,var(--a2) 55%,#22d3ee)"></i>All events</span></div></div><div id="trafficChart"></div></div>
+      <div class="g2">
+        <div class="dbox"><h3>Events by type</h3><div id="eventBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Most visited paths</h3><div id="pathBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Devices</h3><div id="deviceBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Top referrers</h3><div id="refBars" class="bars" style="margin-top:12px"></div></div>
+      </div>
+      <p class="mut" id="analyticsNote" style="margin-bottom:0"></p>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section id="view-payments" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Payments & invoices</h2><p class="mut">Owner-maintained invoice records. This is not a payment gateway and does not collect card details.</p></div><div class="inl"><button class="nb" id="exportPayments" type="button">Export CSV</button><button class="nb pri" id="newPayment" type="button">+ Add invoice</button></div></div>
+      <div class="sumrow" id="paymentSummary"></div>
+      <div class="toolbar"><input id="paymentSearch" placeholder="Search client or project…" aria-label="Search invoices"><select id="paymentFilter" aria-label="Filter invoice status"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partially paid</option><option value="overdue">Overdue</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></div>
+      <div id="paymentsTable" class="tw"><div class="empty">Loading invoices…</div></div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="view-clients" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Client directory</h2><p class="mut">Profiles available under your current Supabase access policies.</p></div><button class="nb" id="exportClients" type="button">Export CSV</button></div>
+      <div class="toolbar"><input id="clientSearch" placeholder="Search name or email…" aria-label="Search clients"></div>
+      <div id="clientsTable" class="tw"><div class="empty">Loading clients…</div></div>
+    </div>
+  </section>
+
+  <div class="foot"><span>VOX NEXUS · Private owner console · <span id="lastSync">Not synced yet</span></span><a href="/">Open portfolio</a></div>
 </div>
 
 <!-- ===== DRAWERS ===== -->
@@ -394,6 +362,7 @@ tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var
   </form>
 </aside>
 
+<div id="tip" class="tip hidden" role="tooltip"></div>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -406,22 +375,20 @@ let sb=null, requests=[], projects=[], events=[], clients=[], payments=[];
 let selectedRequest=null, selectedProject=null, editingPayment=null, range=30;
 const statusLabels={submitted:'Submitted',reviewing:'Under review',needs_info:'Needs input',approved:'Approved',in_progress:'In progress',completed:'Completed',cancelled:'Cancelled'};
 const progressOf={submitted:10,reviewing:25,needs_info:40,approved:55,in_progress:75,completed:100,cancelled:0};
-const titles={overview:['Dashboard','Dashboard'],requests:['Requests','Requests'],projects:['Projects','Projects'],analytics:['Analytics','Analytics'],payments:['Payments','Payments'],clients:['Clients','Clients']};
-const ICON={
- inbox:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>',
+const titles={overview:'Dashboard',requests:'Requests',projects:'Projects',analytics:'Analytics',payments:'Payments',clients:'Clients'};
+const IC={
  wallet:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v3"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"/><circle cx="16.5" cy="14" r="1.2"/></svg>',
- folder:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
- eye:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
- phone:'<svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>',
- bolt:'<svg class="ic" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
- link:'<svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
- send:'<svg class="ic" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>'};
-const PAL=['var(--a)','color-mix(in srgb,var(--a2) 55%,#22d3ee)','var(--good)','var(--warn)','var(--bad)','#a78bfa','#f472b6','var(--muted)'];
+ hourglass:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>',
+ inbox:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>',
+ target:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>'};
+const C_RECV='var(--a2)',C_WON='#fbbf24',C_LOST='#f87171';
+const C_VIEWS='var(--a)',C_EVT='color-mix(in srgb,var(--a2) 55%,#22d3ee)';
 
 /* ---------- helpers ---------- */
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function date(v){return v?new Date(v).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—'}
 function money(v){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(v)||0)}
+function moneyShort(v){v=Number(v)||0;if(v>=1e7)return '₹'+(v/1e7).toFixed(1).replace('.0','')+'Cr';if(v>=1e5)return '₹'+(v/1e5).toFixed(1).replace('.0','')+'L';if(v>=1e3)return '₹'+(v/1e3).toFixed(1).replace('.0','')+'k';return '₹'+Math.round(v)}
 function num(v){return new Intl.NumberFormat('en-IN').format(v)}
 function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?'}
 function ago(v){const s=(Date.now()-new Date(v).getTime())/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<604800)return Math.floor(s/86400)+'d ago';return date(v)}
@@ -432,37 +399,62 @@ function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidd
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.label=btn.textContent;btn.disabled=true;btn.textContent=label||'Working…'}else{btn.disabled=false;btn.textContent=btn.dataset.label||btn.textContent}}
 function csv(rows,fields,name){const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const out=[fields.map(f=>cell(f[1])).join(','),...rows.map(r=>fields.map(f=>cell(r[f[0]]??'')).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
 function inRange(rows,days,back=0){const end=Date.now()-back*days*DAY,start=end-days*DAY;return rows.filter(r=>{const t=new Date(r.created_at).getTime();return t>start&&t<=end})}
+function trend(cur,prev,suffix){let t;if(!prev&&!cur)t='<span class="tr-flat">→ 0%</span>';else if(!prev)t='<span class="tr-up">↗ new</span>';else{const p=Math.round((cur-prev)/prev*100);t=p>0?`<span class="tr-up">↗ +${p}%</span>`:p<0?`<span class="tr-down">↘ ${p}%</span>`:'<span class="tr-flat">→ 0%</span>'}return t+' '+suffix}
 function delta(cur,prev){if(!prev&&!cur)return '<span class="dl flat">0%</span>';if(!prev)return '<span class="dl up">new</span>';const p=Math.round((cur-prev)/prev*100);if(p===0)return '<span class="dl flat">0%</span>';return p>0?`<span class="dl up">+${p}%</span>`:`<span class="dl down">${p}%</span>`}
-function todayStr(){return dkey(new Date())}
-function isOverdue(p){return p.status==='overdue'||(!['paid','cancelled'].includes(p.status)&&p.due_date&&p.due_date<todayStr())}
+function isOverdue(p){return p.status==='overdue'||(!['paid','cancelled'].includes(p.status)&&p.due_date&&p.due_date<dkey(new Date()))}
 function pillClass(s){return ({paid:'ok',completed:'ok',accepted:'ok',converted:'ok',approved:'ok',overdue:'bad',declined:'bad',spam:'bad',cancelled:'bad',needs_info:'warn',partial:'warn',reviewing:'warn',unpaid:'warn',quoted:'acc',in_progress:'acc',new:'acc',submitted:'acc'})[s]||''}
 function pill(s,label){return `<span class="pill ${pillClass(s)}">${esc(label||statusLabels[s]||String(s||'—').replace('_',' '))}</span>`}
 const countBy=(arr,key)=>arr.reduce((o,x)=>{const k=x[key]||'unknown';o[k]=(o[k]||0)+1;return o},{});
+function monthList(n){const out=[],now=new Date();for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);out.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),short:d.toLocaleDateString(undefined,{month:'short'}),long:d.toLocaleDateString(undefined,{month:'long',year:'numeric'})})}return out}
+function monthKey(v){if(!v)return '';if(/^\d{4}-\d{2}/.test(String(v))&&String(v).length===10)return String(v).slice(0,7);const d=new Date(v);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function niceTop(max,min=4){return Math.max(min,Math.ceil(max/4)*4)}
+
+/* ---------- tooltips (event delegation) ---------- */
+const tipEl=()=>$('tip');
+function showTip(e){const el=e.target.closest&&e.target.closest('[data-tip]');const t=tipEl();if(!el){t.classList.add('hidden');return}
+  t.innerHTML=el.getAttribute('data-tip');t.classList.remove('hidden');const r=t.getBoundingClientRect();let l=e.clientX+14,y=e.clientY-r.height-12;if(l+r.width>innerWidth-8)l=e.clientX-r.width-14;if(y<8)y=e.clientY+18;t.style.left=Math.max(8,l)+'px';t.style.top=y+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);
+document.addEventListener('scroll',()=>tipEl().classList.add('hidden'),true);
+const trow=(c,label,val)=>`<div class="r"><i style="background:${c}"></i><span>${label}</span><b style="margin-left:auto;padding-left:12px">${val}</b></div>`;
 
 /* ---------- charts (pure SVG, theme tokens only) ---------- */
-function slices(rows,days,nb,pred){const end=Date.now(),start=end-days*DAY,step=(end-start)/nb;const out=Array.from({length:nb},(_,i)=>({t0:start+i*step,n:0}));rows.forEach(r=>{if(pred&&!pred(r))return;const t=new Date(r.created_at).getTime();if(t<=start||t>end)return;out[Math.min(nb-1,Math.floor((t-start)/step))].n++});return out}
 function smooth(pts){if(pts.length<2)return '';let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function revenueChart(months,vals){
+  const W=520,H=300,pl=44,pr=6,pt=14,pb=26,n=vals.length,bw=(W-pl-pr)/n,max=Math.max(0,...vals),top=max?niceTop(max):1000,hi=max?vals.indexOf(max):-1;
+  const y=v=>pt+(H-pt-pb)*(1-v/top);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+3}" text-anchor="end">${v?moneyShort(v):'0'}</text>`}
+  const bars=vals.map((v,i)=>{const w=Math.min(26,bw*.62),x=pl+i*bw+(bw-w)/2,h=Math.max((H-pt-pb)*v/top,v?4:0),yy=H-pb-Math.max(h,3);const prev=i?vals[i-1]:0,d=prev?Math.round((v-prev)/prev*100):null;
+    const tip=`<b>Revenue</b><div class="m">${esc(months[i].long)}</div>${trow('var(--a2)','Paid',money(v))}${d!==null?`<div class="m">${d>=0?'+':''}${d}% vs previous month</div>`:''}`;
+    const fill=i===hi?'url(#rbg)':'url(#hatch)';
+    return `<rect class="bar" x="${x}" y="${yy}" width="${w}" height="${Math.max(h,3)}" rx="5" fill="${fill}" data-tip="${esc(tip)}"/><rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-tip="${esc(tip)}"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(months[i].short)}</text>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue analytics"><defs><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:color-mix(in srgb,var(--fg) 6%,transparent)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:color-mix(in srgb,var(--fg) 15%,transparent)" stroke-width="2.4"/></pattern></defs>${g}${bars}${max?'':`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:12px">No paid invoices yet</text>`}</svg>`;
+}
+function requestChart(months,series){
+  const W=560,H=240,pl=26,pr=8,pt=12,pb=24,n=months.length,max=Math.max(0,...series.flatMap(s=>s.data)),top=niceTop(max);
+  const x=i=>pl+i*(W-pl-pr)/Math.max(1,n-1),y=v=>pt+(H-pt-pb)*(1-v/top),cw=(W-pl-pr)/Math.max(1,n-1);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-7}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const xl=months.map((m,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(m.short)}</text>`).join('');
+  const lines=series.map(s=>`<path d="${smooth(s.data.map((v,i)=>[x(i),y(v)]))}" fill="none" style="stroke:${s.color}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  const cols=months.map((m,i)=>{const tip=`<b>Requests</b><div class="m">${esc(m.long)}</div>${series.map(s=>trow(s.color,s.name,s.data[i])).join('')}`;
+    return `<g class="col"><line class="vl" x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}"/>${series.map(s=>`<circle class="hp" cx="${x(i)}" cy="${y(s.data[i])}" r="4.5" style="fill:${s.color};stroke:var(--bg)" stroke-width="2"/>`).join('')}<rect class="hit" x="${x(i)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" data-tip="${esc(tip)}"/></g>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Request analysis">${g}${lines}${xl}${cols}</svg>`;
+}
+function donut(entries,centerTop,centerSub){
+  const total=entries.reduce((a,e)=>a+e.v,0),r=62,C=2*Math.PI*r,sw=26,gap=9;let off=0,arcs='';
+  if(total){entries.filter(e=>e.v>0).forEach(e=>{const len=e.v/total*C,dash=Math.max(1,len-gap-sw);const tip=`<b>${esc(e.n)}</b>${trow(e.c,'Amount',money(e.v))}<div class="m">${Math.round(e.v/total*100)}% of billed</div>`;arcs+=`<circle r="${r}" cx="100" cy="100" fill="none" style="stroke:${e.c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-(off+sw/2+gap/2)}" transform="rotate(-90 100 100)" data-tip="${esc(tip)}"/>`;off+=len})}
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Invoices by status"><circle r="${r}" cx="100" cy="100" fill="none" style="stroke:color-mix(in srgb,var(--fg) 8%,transparent)" stroke-width="${sw}"/>${arcs}<text x="100" y="${total?102:104}" text-anchor="middle" font-size="${total?19:14}" font-weight="700" style="fill:var(--fg)">${esc(centerTop)}</text><text x="100" y="122" text-anchor="middle" font-size="10" style="fill:var(--muted)">${esc(centerSub)}</text></svg>`;
+}
+function slices(rows,days,nb,pred){const end=Date.now(),start=end-days*DAY,step=(end-start)/nb;const out=Array.from({length:nb},(_,i)=>({t0:start+i*step,n:0}));rows.forEach(r=>{if(pred&&!pred(r))return;const t=new Date(r.created_at).getTime();if(t<=start||t>end)return;out[Math.min(nb-1,Math.floor((t-start)/step))].n++});return out}
 function areaChart(a,b,labels){
-  const W=720,H=290,pl=36,pr=8,pt=12,pb=26,n=labels.length,max=Math.max(1,...a,...b),top=Math.max(4,Math.ceil(max/4)*4);
-  const x=i=>pl+i*(W-pl-pr)/Math.max(1,n-1),y=v=>pt+(H-pt-pb)*(1-v/top);
-  let g='';for(let i=0;i<=4;i++){const v=top/4*i,yy=y(v);g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}"/><text x="${pl-8}" y="${yy+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const W=720,H=270,pl=36,pr=8,pt=12,pb=26,n=labels.length,max=Math.max(1,...a,...b),top=niceTop(max);
+  const x=i=>pl+i*(W-pl-pr)/Math.max(1,n-1),y=v=>pt+(H-pt-pb)*(1-v/top),cw=(W-pl-pr)/Math.max(1,n-1);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
   const idx=[0,Math.floor((n-1)/3),Math.floor((n-1)*2/3),n-1].filter((v,i,s)=>s.indexOf(v)===i);
   const xl=idx.map(i=>`<text x="${x(i)}" y="${H-7}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(labels[i])}</text>`).join('');
-  const mk=(data,id,col,w)=>{const pts=data.map((v,i)=>[x(i),y(v)]),l=smooth(pts);return `<path d="${l}L${x(n-1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id})"/><path d="${l}" fill="none" style="stroke:${col}" stroke-width="${w}" stroke-linecap="round"/>`};
-  const c2='color-mix(in srgb,var(--a2) 55%,#22d3ee)';
-  const dots=n<=31?a.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="8" fill="transparent"><title>${esc(labels[i])}: ${v} views · ${b[i]} events</title></circle>`).join(''):'';
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Traffic chart"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c2};stop-opacity:.3"/><stop offset="1" style="stop-color:${c2};stop-opacity:0"/></linearGradient></defs>${g}${mk(b,'gb',c2,2)}${mk(a,'ga','var(--a)',2.6)}${dots}${xl}</svg>`;
+  const mk=(data,id,col,w)=>{const l=smooth(data.map((v,i)=>[x(i),y(v)]));return `<path d="${l}L${x(n-1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id})"/><path d="${l}" fill="none" style="stroke:${col}" stroke-width="${w}" stroke-linecap="round"/>`};
+  const cols=labels.map((lb,i)=>{const tip=`<b>${esc(lb)}</b>${trow(C_VIEWS,'Page views',a[i])}${trow(C_EVT,'All events',b[i])}`;return `<g class="col"><line class="vl" x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}"/><circle class="hp" cx="${x(i)}" cy="${y(a[i])}" r="4.5" style="fill:${C_VIEWS};stroke:var(--bg)" stroke-width="2"/><rect class="hit" x="${x(i)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" data-tip="${esc(tip)}"/></g>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Traffic chart"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${C_EVT};stop-opacity:.28"/><stop offset="1" style="stop-color:${C_EVT};stop-opacity:0"/></linearGradient></defs>${g}${mk(b,'gb',C_EVT,2)}${mk(a,'ga',C_VIEWS,2.6)}${xl}${cols}</svg>`;
 }
-function barChart(vals,labels){
-  const W=300,H=170,pl=28,pt=10,pb=18,n=vals.length,max=Math.max(1,...vals),top=Math.max(4,Math.ceil(max/4)*4),bw=(W-pl)/n;
-  let g='';for(let i=0;i<=4;i++){const v=top/4*i,yy=pt+(H-pt-pb)*(1-v/top);g+=`<text x="${pl-8}" y="${yy+3}" text-anchor="end">${Math.round(v)}</text>`}
-  const bars=vals.map((v,i)=>{const h=(H-pt-pb)*v/top,xx=pl+i*bw+bw/2-3;return `<rect x="${xx}" y="${H-pb-Math.max(h,v?3:2)}" width="6" height="${Math.max(h,v?3:2)}" rx="3" style="fill:${v?'#fff':'color-mix(in srgb,#fff 25%,transparent)'}"><title>${esc(labels[i])}: ${v}</title></rect>`}).join('');
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visitors chart">${g}${bars}</svg>`;
-}
-function semiGauge(pct){const L=Math.PI*80,d=L*Math.max(0,Math.min(100,pct))/100;
-  return `<svg class="gauge" viewBox="0 0 200 118"><defs><linearGradient id="gg1" x1="0" x2="1"><stop offset="0" style="stop-color:var(--a3)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><path d="M20 102A80 80 0 0 1 180 102" fill="none" style="stroke:color-mix(in srgb,var(--fg) 14%,transparent)" stroke-width="12" stroke-linecap="round"/><path d="M20 102A80 80 0 0 1 180 102" fill="none" stroke="url(#gg1)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${d} ${L}" ${pct<=0?'stroke-opacity="0"':''}/><circle cx="100" cy="76" r="21" style="fill:var(--a)"/><path d="M90 76l7 7 13-14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
-function ring(pct){const r=50,C=2*Math.PI*r,d=C*Math.max(0,Math.min(100,pct))/100;
-  return `<svg class="cring" viewBox="0 0 140 140"><defs><linearGradient id="gg2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" style="stop-color:var(--good)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><circle cx="70" cy="70" r="${r}" fill="none" style="stroke:color-mix(in srgb,var(--fg) 14%,transparent)" stroke-width="11"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="url(#gg2)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${d} ${C}" transform="rotate(-90 70 70)" ${pct<=0?'stroke-opacity="0"':''}/><text x="70" y="72" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--fg)">${Math.round(pct)}%</text><text x="70" y="90" text-anchor="middle" font-size="10" style="fill:var(--muted)">collected</text></svg>`}
 function drawBars(id,obj,fmt){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,8),max=Math.max(1,...e.map(x=>x[1]));$(id).innerHTML=e.length?e.map(([name,n])=>`<div class="br"><span title="${esc(name)}">${esc(fmt?fmt(name):name)}</span><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div><b>${n}</b></div>`).join(''):'<p class="mut" style="margin:0">No data yet.</p>'}
 
 /* ---------- auth & init ---------- */
@@ -496,21 +488,23 @@ async function verifyOwner(user){
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const btn=$('loginBtn');
   busy(btn,true,'Sending secure link…');try{const {error}=await sb.auth.signInWithOtp({email:OWNER_EMAIL,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/admin.html'}});if(error)throw error;showNotice('If this email is registered in Supabase Auth, a magic link has been sent. Open it on this device/browser.','authNotice','good')}catch(err){showNotice(err.message||'Could not send sign-in link.','authNotice','error')}finally{busy(btn,false)}
 });
-const doSignOut=async()=>{if(sb)await sb.auth.signOut()};
-$('signout').addEventListener('click',doSignOut);$('signoutTop').addEventListener('click',doSignOut);
+$('signout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut()});
 
 /* ---------- navigation ---------- */
 function setView(v){
   if(!titles[v])v='overview';
   document.querySelectorAll('#nav [data-view]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.view===v)));
   Object.keys(titles).forEach(k=>$('view-'+k).classList.toggle('hidden',k!==v));
-  $('pageTitle').textContent=titles[v][0];$('crumb').textContent=titles[v][1];
+  $('pageTitle').textContent=titles[v];
   const rs=$('rangeSel'),box=rs.closest('.vs')||rs;box.style.display=(v==='overview'||v==='analytics')?'':'none';
-  history.replaceState(null,'','#'+v);window.scrollTo({top:0});
+  $('bellPop').classList.add('hidden');history.replaceState(null,'','#'+v);window.scrollTo({top:0});
 }
 document.querySelectorAll('#nav [data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j)setView(j.dataset.jump)});
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){setView(j.dataset.jump);return}if(!e.target.closest('.bellwrap'))$('bellPop').classList.add('hidden')});
 $('rangeSel').addEventListener('change',e=>{range=Number(e.target.value)||30;renderOverview();renderAnalytics()});
+$('searchBtn').onclick=()=>{setView('requests');setTimeout(()=>$('requestSearch').focus(),50)};
+$('bellBtn').onclick=e=>{e.stopPropagation();$('bellPop').classList.toggle('hidden')};
+$('quickInvoice').onclick=()=>openPayment(null);
 
 /* ---------- data ---------- */
 async function safeQuery(label,query){const {data,error}=await query;if(error){console.warn(label,error.message);showNotice(label+': '+error.message);return null}return data||[]}
@@ -530,61 +524,53 @@ async function loadAll(){
 }
 function renderAll(){renderNav();renderOverview();renderRequests();renderProjects();renderAnalytics();renderPayments();renderClients()}
 function setBadge(id,n){const el=$(id);el.textContent=n;el.classList.toggle('hidden',!n)}
-function renderNav(){setBadge('navReq',requests.filter(r=>r.status==='new').length);setBadge('navPrj',projects.filter(p=>['submitted','needs_info'].includes(p.status)).length);setBadge('navPay',payments.filter(isOverdue).length)}
+function renderNav(){
+  const newReq=requests.filter(r=>r.status==='new').length,need=projects.filter(p=>['submitted','needs_info'].includes(p.status)).length,od=payments.filter(isOverdue).length;
+  setBadge('navReq',newReq);setBadge('navPrj',need);setBadge('navPay',od);
+  const items=[[newReq,'new quote requests','requests',false],[projects.filter(p=>p.status==='needs_info').length,'projects waiting on customers','projects',false],[od,'overdue invoices','payments',true],[projects.filter(p=>p.status==='submitted').length,'projects awaiting review','projects',false]].filter(i=>i[0]);
+  $('bellDot').classList.toggle('hidden',!items.length);
+  $('bellPop').innerHTML='<b>Needs attention</b>'+(items.length?items.map(i=>`<button class="${i[3]?'bad':''}" data-jump="${i[2]}"><i>${i[0]}</i>${esc(i[1])}</button>`).join(''):'<div class="empty" style="padding:18px">You are all caught up.</div>');
+}
 
 /* ---------- dashboard ---------- */
 function renderOverview(){
   const rCur=inRange(requests,range),rPrev=inRange(requests,range,1);
-  const eCur=inRange(events,range),ePrev=inRange(events,range,1);
-  const views=eCur.filter(e=>e.event_name==='page_view').length,viewsPrev=ePrev.filter(e=>e.event_name==='page_view').length;
-  const quotes=eCur.filter(e=>e.event_name==='quote_submit').length;
   const paidSum=rows=>rows.filter(p=>p.status==='paid').reduce((n,p)=>n+Number(p.amount||0),0);
   const pCur=paidSum(inRange(payments,range)),pPrev=paidSum(inRange(payments,range,1));
+  const active=payments.filter(p=>!['paid','cancelled'].includes(p.status)),outstanding=active.reduce((n,p)=>n+Number(p.amount||0),0),overdue=payments.filter(isOverdue).length;
+  const won=requests.filter(r=>['accepted','converted'].includes(r.status)).length,lost=requests.filter(r=>r.status==='declined').length,decided=won+lost,winRate=decided?Math.round(won/decided*100):0;
+  const label=range===365?'previous year':'previous '+range+' days';
+  const stats=[
+   ['Revenue collected',money(pCur),trend(pCur,pPrev,'to '+label),IC.wallet],
+   ['Outstanding',money(outstanding),overdue?`<span class="tr-down">${overdue} overdue invoice${overdue===1?'':'s'}</span>`:'<span class="tr-up">No overdue invoices</span>',IC.hourglass],
+   ['Quote requests',num(rCur.length),trend(rCur.length,rPrev.length,'to '+label),IC.inbox],
+   ['Win rate',winRate+'%',decided?`<span class="tr-flat">${won} won · ${lost} lost</span>`:'<span class="tr-flat">No decided requests yet</span>',IC.target]];
+  $('statGrid').innerHTML=stats.map(s=>`<div class="gc stat"><div class="sh"><span class="sl">${esc(s[0])}</span><span class="ibox">${s[3]}</span></div><div><div class="sv">${esc(s[1])}</div><div class="st">${s[2]}</div></div></div>`).join('');
+
+  // revenue bars: paid per month, last 12 months
+  const m12=monthList(12),rev=m12.map(m=>payments.filter(p=>p.status==='paid'&&monthKey(p.due_date||p.created_at)===m.k).reduce((n,p)=>n+Number(p.amount||0),0));
+  $('revChart').innerHTML=revenueChart(m12,rev);
+
+  // request lines + legend
+  const recv=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k).length),wonM=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k&&['accepted','converted'].includes(r.status)).length),lostM=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k&&r.status==='declined').length);
+  $('reqChart').innerHTML=requestChart(m12,[{name:'Received',color:C_RECV,data:recv},{name:'Won',color:C_WON,data:wonM},{name:'Lost',color:C_LOST,data:lostM}]);
+  const tot=requests.filter(r=>r.status!=='spam').length,pc=n=>tot?Math.round(n/tot*100):0,open=Math.max(0,tot-won-lost);
+  $('reqLegend').innerHTML=[[C_WON,pc(won)+'% won',won+' accepted or converted'],[C_RECV,pc(open)+'% open',open+' still in progress'],[C_LOST,pc(lost)+'% lost',lost+' declined']].map(l=>`<div><b><i style="background:${l[0]}"></i>${l[1]}</b>${l[2]}</div>`).join('');
+
+  // invoice donut
+  const sum=f=>payments.filter(f).reduce((n,p)=>n+Number(p.amount||0),0),od=p=>isOverdue(p)&&!['paid','cancelled'].includes(p.status);
+  const ent=[{n:'Paid',v:sum(p=>p.status==='paid'),c:'var(--a)'},{n:'Partially paid',v:sum(p=>p.status==='partial'&&!od(p)),c:'color-mix(in srgb,var(--a2) 60%,#c084fc)'},{n:'Unpaid',v:sum(p=>p.status==='unpaid'&&!od(p)),c:'#fbbf24'},{n:'Overdue',v:sum(od),c:'#f87171'}];
+  const billed=ent.reduce((a,e)=>a+e.v,0),rate=billed?Math.round(ent[0].v/billed*100):0;
+  $('invDonut').innerHTML=`<div class="ls"><div><b>${moneyShort(outstanding)}</b><span>outstanding</span></div><div><b>${rate}%</b><span>collected</span></div><div><b>${overdue}</b><span>overdue invoices</span></div></div>${donut(ent,billed?moneyShort(billed):'No invoices',billed?'total billed':'yet')}<div class="dleg">${ent.map(e=>`<div><i style="background:${e.c}"></i><span>${esc(e.n)}<b>${moneyShort(e.v)}</b></span></div>`).join('')}</div>`;
+
+  // projects table + activity + lists
   const activeProj=projects.filter(p=>!['completed','cancelled'].includes(p.status)).length;
-  const k=[
-   ['Quote requests',num(rCur.length),delta(rCur.length,rPrev.length),ICON.inbox],
-   ['Revenue collected',money(pCur),delta(pCur,pPrev),ICON.wallet],
-   ['Active projects',num(activeProj),`<span class="dl flat">${projects.filter(p=>p.status==='completed').length} done</span>`,ICON.folder],
-   ['Page views',num(views),delta(views,viewsPrev),ICON.eye]];
-  $('kpiRow').innerHTML=k.map(c=>`<div class="gc kpi"><div><div class="kl">${esc(c[0])}</div><div class="kv">${esc(c[1])} ${c[2]}</div></div><div class="isq">${c[3]}</div></div>`).join('');
-
-  // hero
-  const newReq=requests.filter(r=>r.status==='new').length,needInfo=projects.filter(p=>p.status==='needs_info').length,overdue=payments.filter(isOverdue).length;
-  $('heroText').innerHTML=(newReq||overdue||needInfo)?`You have <b>${newReq}</b> new quote request${newReq===1?'':'s'}, <b>${overdue}</b> overdue invoice${overdue===1?'':'s'} and <b>${needInfo}</b> project${needInfo===1?'':'s'} waiting on customers.`:'You are all caught up. No pending requests, overdue invoices or blocked projects.';
-  $('heroChips').innerHTML=`<button class="chip" data-jump="requests">Review requests →</button>${overdue?`<button class="chip bad" data-jump="payments">${overdue} overdue</button>`:''}${needInfo?`<button class="chip" data-jump="projects">${needInfo} need input</button>`:''}`;
-
-  // gauges
-  const won=requests.filter(r=>['accepted','converted'].includes(r.status)).length,lost=requests.filter(r=>r.status==='declined').length,decided=won+lost,win=decided?won/decided*100:0;
-  $('winSub').textContent=decided?`From ${decided} decided request${decided===1?'':'s'}`:'No decided requests yet';
-  $('winGauge').innerHTML=semiGauge(win)+`<div class="gbox"><span>0%</span><div><b>${Math.round(win)}%</b>Accepted or converted</div><span>100%</span></div>`;
-  const billed=payments.filter(p=>p.status!=='cancelled').reduce((n,p)=>n+Number(p.amount||0),0),paid=paidSum(payments),rate=billed?paid/billed*100:0;
-  $('collectGauge').innerHTML=`<div class="cgrid"><div><div class="cbox"><span>Billed</span><b>${money(billed)}</b></div><div class="cbox" style="margin-bottom:0"><span>Collected</span><b>${money(paid)}</b></div></div>${ring(rate)}</div>`;
-
-  // traffic area chart
-  const nb=Math.min(range,30),lab=s=>new Date(s.t0).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  const sv=slices(events,range,nb,e=>e.event_name==='page_view'),se=slices(events,range,nb);
-  $('trafficSub').textContent='Last '+range+' days · '+num(eCur.length)+' tracked events';
-  $('trafficChart').innerHTML=events.length?areaChart(sv.map(s=>s.n),se.map(s=>s.n),sv.map(lab)):'<div class="empty">No analytics events yet. Add tracking to your public pages to see traffic here.</div>';
-
-  // visitors bars + stats
-  const bn=Math.min(range,18),bs=slices(events,range,bn,e=>e.event_name==='page_view');
-  $('barBox').innerHTML=events.length?barChart(bs.map(s=>s.n),bs.map(lab)):'<div class="empty" style="padding:50px 10px">No visitor data yet.</div>';
-  $('visSub').innerHTML=`${delta(views,viewsPrev)} than the previous ${range} days`;
-  const mobile=eCur.filter(e=>/mobile|phone|tablet/i.test(e.device_type||'')).length,refs=new Set(eCur.map(e=>e.referrer_host).filter(Boolean)).size;
-  const vs=[['Page views',views,ICON.eye],['Quote submits',quotes,ICON.send],['Mobile events',mobile,ICON.phone],['Referrers',refs,ICON.link]],vmax=Math.max(1,...vs.map(v=>v[1]));
-  $('visStats').innerHTML=vs.map(v=>`<div class="vs-item"><div class="vh"><span class="isq sm">${v[2]}</span>${v[0]}</div><b>${num(v[1])}</b><div class="track"><div class="fill" style="width:${v[1]/vmax*100}%"></div></div></div>`).join('');
-
-  // dashboard projects table
-  $('projSub').innerHTML=`<span class="good-t">${projects.filter(p=>p.status==='completed').length} completed</span> · ${activeProj} active`;
+  $('projSub').textContent=projects.filter(p=>p.status==='completed').length+' completed · '+activeProj+' active';
   $('dashProjects').innerHTML=projects.length?'<table><thead><tr><th>Project</th><th>Service</th><th>Status</th><th>Progress</th></tr></thead><tbody>'+projects.slice(0,6).map(p=>{const pr=progressOf[p.status]??0;return `<tr><td><b>${esc(p.title||'Untitled project')}</b><div class="small">${date(p.created_at)}</div></td><td>${esc(p.service_type||'—')}</td><td>${pill(p.status)}</td><td><div class="prog"><b>${pr}%</b><div class="track"><div class="fill" style="width:${pr}%"></div></div></div></td></tr>`}).join('')+'</tbody></table>':'<div class="empty">No projects found.</div>';
-
-  // activity timeline
   const feed=[...requests.map(r=>({t:r.created_at,i:'Q',m:`<b>${esc(r.name)}</b> requested ${esc(r.service)}`})),...projects.map(p=>({t:p.created_at,i:'P',m:`Project <b>${esc(p.title||'Untitled')}</b> created`})),...payments.map(p=>({t:p.created_at,i:'₹',m:`Invoice <b>${money(p.amount)}</b> · ${esc(p.client_name)}`}))].filter(x=>x.t).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,6);
   $('activityFeed').innerHTML=feed.map(f=>`<div class="ti"><div class="td">${esc(f.i)}</div><div class="tt">${f.m}<div class="small">${ago(f.t)}</div></div></div>`).join('')||'<div class="empty">No activity yet.</div>';
-
-  // recent requests + pipeline
   $('recentRequests').innerHTML=requests.slice(0,5).map(r=>`<div class="li"><div class="av">${esc(initials(r.name))}</div><div class="g"><b>${esc(r.name)}</b><div class="small">${esc(r.service)} · ${ago(r.created_at)}</div></div>${pill(r.status)}</div>`).join('')||'<div class="empty">No quote requests found.</div>';
-  $('pipeSub').textContent=rCur.length+' in last '+range+'d';
+  $('pipeSub').textContent=rCur.length+' in selected period';
   drawBars('pipeline',countBy(rCur,'status'));
 }
 
@@ -617,15 +603,18 @@ $('projectForm').onsubmit=async e=>{e.preventDefault();if(!selectedProject)retur
 function renderAnalytics(){
   const recent=inRange(events,range),prev=inRange(events,range,1);
   const views=recent.filter(e=>e.event_name==='page_view').length,pv=prev.filter(e=>e.event_name==='page_view').length,quotes=recent.filter(e=>e.event_name==='quote_submit').length;
-  $('analyticsSummary').innerHTML=[['Tracked events',num(recent.length)+' '+delta(recent.length,prev.length)],['Page views',num(views)+' '+delta(views,pv)],['Quote submissions',num(quotes)],['Period','Last '+range+' days']].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  $('analyticsSummary').innerHTML=[['Tracked events',num(recent.length)+' '+delta(recent.length,prev.length)],['Page views',num(views)+' '+delta(views,pv)],['Quote submissions',num(quotes)],['Period',range===365?'Last year':'Last '+range+' days']].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const nb=Math.min(range,30),lab=s=>new Date(s.t0).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  const sv=slices(events,range,nb,e=>e.event_name==='page_view'),se=slices(events,range,nb);
+  $('trafficChart').innerHTML=events.length?areaChart(sv.map(s=>s.n),se.map(s=>s.n),sv.map(lab)):'<div class="empty">No analytics events yet. Add tracking to your public pages to see traffic here.</div>';
   drawBars('eventBars',countBy(recent,'event_name'));drawBars('pathBars',countBy(recent,'page_path'),n=>n.length>26?n.slice(0,25)+'…':n);drawBars('deviceBars',countBy(recent,'device_type'));drawBars('refBars',countBy(recent.filter(e=>e.referrer_host),'referrer_host'));
   $('analyticsNote').textContent=events.length?'Showing events saved in the database; missing historical tracking cannot be reconstructed.':'No analytics events are stored yet. Add event tracking to the public pages to start collecting data.';
 }
 
 /* ---------- payments ---------- */
 function renderPayments(){
-  const active=payments.filter(p=>!['paid','cancelled'].includes(p.status));
-  $('paymentSummary').innerHTML=[['Outstanding',money(active.reduce((n,p)=>n+Number(p.amount||0),0))],['Marked paid',money(payments.filter(p=>p.status==='paid').reduce((n,p)=>n+Number(p.amount||0),0))],['Invoice records',payments.length],['Overdue',payments.filter(isOverdue).length]].map(x=>`<div class="sum"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
+  const act=payments.filter(p=>!['paid','cancelled'].includes(p.status));
+  $('paymentSummary').innerHTML=[['Outstanding',money(act.reduce((n,p)=>n+Number(p.amount||0),0))],['Marked paid',money(payments.filter(p=>p.status==='paid').reduce((n,p)=>n+Number(p.amount||0),0))],['Invoice records',payments.length],['Overdue',payments.filter(isOverdue).length]].map(x=>`<div class="sum"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
   const q=$('paymentSearch').value.toLowerCase(),f=$('paymentFilter').value;
   const list=payments.filter(p=>(f==='all'||p.status===f||(f==='overdue'&&isOverdue(p)))&&[p.client_name,p.project_title,p.client_email].join(' ').toLowerCase().includes(q));
   if(!list.length){$('paymentsTable').innerHTML='<div class="empty">'+(payments.length?'No invoices match this filter.':'No invoices yet. Add an invoice to start tracking amounts and status.')+'</div>';return}
@@ -651,7 +640,7 @@ function renderClients(){const q=$('clientSearch').value.toLowerCase();const lis
 function openDrawer(id){closeDrawers(true);$(id).classList.remove('hidden');$('scrim').classList.remove('hidden');document.body.style.overflow='hidden'}
 function closeDrawers(keep){['requestDetail','projectDetail','paymentDrawer'].forEach(i=>$(i).classList.add('hidden'));if(!keep){$('scrim').classList.add('hidden');document.body.style.overflow=''}}
 $('scrim').onclick=()=>closeDrawers();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDrawers());
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawers()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawers();$('bellPop').classList.add('hidden')}});
 
 /* ---------- wiring ---------- */
 $('refreshAll').onclick=loadAll;
