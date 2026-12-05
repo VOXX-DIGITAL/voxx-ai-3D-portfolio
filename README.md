@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/VOXX-DIGITAL.png" width="120" alt="VOXX DIGITAL" />
+<img src="./sv-logo-ring.svg" width="120" alt="SISIREY.VOX" />
 
 <h1>
 
@@ -125,7 +125,7 @@ https://portfoliovox.vercel.app
 
 <div align="center">
 
-<img src="https://github.com/VOXX-DIGITAL.png" width="100" alt="VOXX DIGITAL" />
+<img src="./sv-logo-ring.svg" width="100" alt="SISIREY.VOX" />
 
 <h2>
 
