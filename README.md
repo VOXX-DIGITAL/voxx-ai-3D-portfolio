@@ -125,7 +125,7 @@ https://portfoliovox.vercel.app
 
 <div align="center">
 
-<img src="./sv-logo-ring.svg" width="100" alt="SISIREY.VOX" />
+<img src="https://github.com/VOXX-DIGITAL.png" width="100" alt="VOXX DIGITAL" />
 
 <h2>
 
@@ -139,6 +139,11 @@ VOXX DIGITAL
 </p>
 
 <a href="https://github.com/VOXX-DIGITAL"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github" alt="GitHub" /></a>
+
+
+<a href="https://voxx.site"><img src="https://img.shields.io/badge/Website-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
+<a href="https://www.instagram.com/voxx_site/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+<a href="https://t.me/voxxsite"><img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
 
 <p>
 
