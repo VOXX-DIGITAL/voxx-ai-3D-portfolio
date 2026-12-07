@@ -1375,7 +1375,7 @@ body.thopen #vox-ai-launch,body.thopen #vox-ai-panel{opacity:0;pointer-events:no
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module" src="/assets/keyboard.js"></script><script defer src="/assets/github-dashboard.js"></script><script src="/assets/supabase-config.js"></script><script>(()=>{const $=id=>document.getElementById(id),c=window.VOX_SUPABASE_CONFIG||{};let sb=null;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script type="module" src="/assets/keyboard.js?v=keycap-labels"></script><script defer src="/assets/github-dashboard.js"></script><script src="/assets/supabase-config.js"></script><script>(()=>{const $=id=>document.getElementById(id),c=window.VOX_SUPABASE_CONFIG||{};let sb=null;
 if(window.supabase&&c.url&&c.anonKey&&!c.url.includes('YOUR_PROJECT_REF')&&!c.anonKey.includes('YOUR_SUPABASE'))try{sb=window.supabase.createClient(c.url,c.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])),A='<b><svg class="i"><use href="#ar"/></svg></b>';
 const render=u=>{const lg=$('lgn');if(!u){$('acAv').textContent='?';$('acName').textContent='Not signed in';$('acMail').textContent='Sign in to send a project brief and follow its progress.';$('acInfo').hidden=true;$('acBtns').innerHTML='<a class="pill dark" href="/portal.html">Log in'+A+'</a><a class="pill outline" href="/portal.html">Create account'+A+'</a>';lg&&(lg.querySelector('.mt').textContent='Login');return}
