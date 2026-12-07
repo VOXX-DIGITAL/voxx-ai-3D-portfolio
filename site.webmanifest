@@ -1,0 +1,13 @@
+{
+  "name": "VOXX DIGITAL",
+  "short_name": "VOXX",
+  "description": "Build. Automate. Scale. Beyond Code. Beyond Ordinary.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#100d1b",
+  "theme_color": "#100d1b",
+  "icons": [
+    {"src": "/favicon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

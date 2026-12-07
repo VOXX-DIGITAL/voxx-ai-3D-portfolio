@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<meta name="robots" content="noindex,nofollow">
+<title>Owner Console — VOXX DIGITAL</title><meta property="og:type" content="website"><meta property="og:site_name" content="VOXX DIGITAL"><meta property="og:title" content="Owner Console — VOXX DIGITAL"><meta property="og:description" content="VOXX DIGITAL — Build. Automate. Scale. Beyond Code. Beyond Ordinary."><meta property="og:image" content="https://voxx.in/images/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Owner Console — VOXX DIGITAL"><meta name="twitter:description" content="VOXX DIGITAL — Build. Automate. Scale."><meta name="twitter:image" content="https://voxx.in/images/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- First visit only: default to a dark Indigo theme. A theme you already saved (th3) is never overwritten. -->
+<script>try{if(!localStorage.getItem('th3'))localStorage.setItem('th3',JSON.stringify({f:6,h:244,d:1}))}catch(e){}</script>
+<link rel="stylesheet" href="/vox-site.css"><link rel="manifest" href="/site.webmanifest">
+<script src="/vox-site.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/sv-logo-ring.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* ===== VOXX DIGITAL · Owner Console =====
+   Colours come only from the vox-site theme tokens: --a --a2 --a3 --bg --sf --fg --ln --muted --good --bad --warn */
+*{box-sizing:border-box}
+body.nx{margin:0;min-height:100vh;font-family:Onest,system-ui,sans-serif;color:var(--fg);
+  background:radial-gradient(55rem 32rem at 90% -10%,color-mix(in srgb,var(--a) 16%,transparent),transparent 65%),radial-gradient(44rem 30rem at -8% 40%,color-mix(in srgb,var(--a3) 14%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
+.hidden{display:none!important}
+button,input,select,textarea{font:inherit}
+.mut{color:var(--muted);font-size:13px;line-height:1.55}
+.small{font-size:11px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+/* vox-site.js injects an AI launcher and a contact footer on every page; this console doesn't use them */
+#vox-ai-launch,#vox-ai-panel,footer.vx-foot{display:none!important}
+
+.gc{background:linear-gradient(180deg,color-mix(in srgb,var(--fg) 4%,transparent),transparent 55%),color-mix(in srgb,var(--sf) 74%,var(--bg));border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:18px;box-shadow:0 18px 40px -30px rgba(0,0,0,.7)}
+.ic{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nb{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--fg);border-radius:12px;padding:9px 14px;min-height:40px;font-size:13px;font-weight:500;text-decoration:none;transition:transform .18s,border-color .18s,background .18s}
+.nb:hover{transform:translateY(-1px);border-color:var(--a)}
+.nb.pri{background:linear-gradient(135deg,var(--a2),var(--a3));color:#fff;border-color:transparent;font-weight:700;border-radius:99px;padding:9px 18px;box-shadow:0 10px 26px -10px color-mix(in srgb,var(--a) 85%,transparent)}
+.nb.sm{min-height:32px;padding:5px 11px;font-size:12px;border-radius:10px}
+.nb.ico{width:40px;padding:0;border-radius:50%}
+.nb.dng:hover{border-color:var(--bad);color:var(--bad)}
+.nb:disabled{opacity:.55;cursor:wait;transform:none}
+
+/* Auth */
+.auth-top{width:min(1100px,calc(100% - 32px));margin:auto;padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+.nx-brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.06em;font-size:14px;text-decoration:none;color:var(--fg);white-space:nowrap}
+.nx-logo{width:38px;height:38px;border-radius:11px;object-fit:cover;display:block;flex:none;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--a) 70%,transparent)}
+.nx-brand small{display:block;font-weight:500;letter-spacing:.02em;color:var(--muted);font-size:11px;margin-top:2px}
+.authcard{max-width:460px;margin:clamp(24px,9vh,90px) auto;padding:clamp(24px,4vw,36px)}
+.authcard h1{font-size:clamp(28px,5vw,36px);letter-spacing:-.04em;margin:10px 0 8px;line-height:1.08}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--muted)}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:99px;background:var(--a);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 22%,transparent)}
+.notice{padding:12px 14px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:14px;margin:12px 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.notice.error{border-color:var(--bad);color:var(--bad)}.notice.good{border-color:var(--good)}
+.dbox{padding:13px 14px;border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);border-radius:14px;overflow-wrap:anywhere;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.dbox h3{font-size:11px;color:var(--muted);margin:0 0 7px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.dbox p{white-space:pre-wrap;line-height:1.6;font-size:13px;margin:0}
+
+/* App frame + top navigation */
+.app{width:min(1480px,calc(100% - 32px));margin:0 auto;padding:0 0 30px}
+.tnav{display:flex;align-items:center;gap:26px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 9%,transparent);flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{position:relative;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:500;padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:color .15s,background .15s}
+.tabs button:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:700}
+.tabs button[aria-selected=true]:after{content:"";position:absolute;left:50%;bottom:-17px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+.tabs .count{font-size:10.5px;font-weight:800;min-width:19px;text-align:center;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--a)}
+.tabs .count.warn{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.tr{display:flex;align-items:center;gap:8px;margin-left:auto}
+.bellwrap{position:relative}
+.bdot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--bad);border:2px solid var(--bg)}
+.pop{position:absolute;right:0;top:48px;width:290px;z-index:80;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--sf) 96%,#000);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pop b{display:block;font-size:12px;color:var(--muted);padding:8px 10px 6px;font-weight:600}
+.pop button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:transparent;color:var(--fg);padding:10px;border-radius:11px;cursor:pointer;font-size:13px;text-align:left}
+.pop button:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.pop button i{font-style:normal;font-weight:800;min-width:26px;color:var(--a)}.pop button.bad i{color:var(--bad)}
+.me{display:flex;align-items:center;gap:10px;padding-left:6px}
+.me .av2{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a3));display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.me div{line-height:1.2}.me b{display:block;font-size:13px}.me span{font-size:11px;color:var(--muted)}
+
+.phead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
+.phead h1{margin:0;font-size:clamp(28px,4vw,38px);letter-spacing:-.045em;font-weight:600;line-height:1.1}
+.pacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pacts .vs{width:auto;min-width:160px}
+.pacts .vs-btn{min-height:40px;border-radius:12px;padding:.55rem 2.2rem .55rem .9rem;font-size:13px;background:color-mix(in srgb,var(--fg) 5%,transparent)}
+
+/* Dashboard grid */
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.statgrid{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.span2{grid-column:1/3}
+.stat{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:150px}
+.stat .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.stat .sl{font-size:13px;font-weight:500;color:var(--fg)}
+.ibox{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:10px;display:grid;place-items:center;color:var(--muted);flex:none}
+.ibox .ic{width:16px;height:16px}
+.stat .sv{font-size:clamp(24px,2.6vw,32px);font-weight:600;letter-spacing:-.04em;overflow-wrap:anywhere;line-height:1.1}
+.stat .st{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tr-up{color:var(--good);font-weight:700}.tr-down{color:var(--bad);font-weight:700}.tr-flat{color:var(--muted);font-weight:700}
+.card{padding:20px;min-width:0;position:relative}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch h2,.ch h3{margin:0;font-size:15px;letter-spacing:-.01em;font-weight:600}
+.ch p{margin:3px 0 0}
+.arrow{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:50%;display:grid;place-items:center;color:var(--muted);cursor:pointer;background:transparent;transition:border-color .15s,color .15s}
+.arrow:hover{border-color:var(--a);color:var(--fg)}.arrow .ic{width:15px;height:15px}
+
+/* Charts */
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--muted);font-size:10px;font-family:Onest,system-ui,sans-serif}
+.chart .gl{stroke:color-mix(in srgb,var(--fg) 12%,transparent);stroke-width:1;stroke-dasharray:3 4}
+.chart .bar{transition:filter .15s}.chart .bar:hover{filter:brightness(1.25)}
+.col .hp,.col .vl{opacity:0;transition:opacity .12s}.col:hover .hp,.col:hover .vl{opacity:1}
+.col .hit{fill:transparent;cursor:crosshair}
+.col .vl{stroke:color-mix(in srgb,var(--fg) 55%,transparent);stroke-width:1;stroke-dasharray:3 3}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lc{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center}
+.lleg{display:grid;gap:18px}
+.lleg div{font-size:12px;color:var(--muted);line-height:1.3}
+.lleg b{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--fg);letter-spacing:-.02em;margin-bottom:2px}
+.lleg b i{width:9px;height:9px;border-radius:50%;flex:none}
+.dn{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;align-items:center}
+.dn .ls{display:grid;gap:16px}.dn .ls b{display:block;font-size:19px;letter-spacing:-.03em}.dn .ls span{font-size:12px;color:var(--muted)}
+.dn svg{width:100%;max-width:210px;margin:0 auto;display:block}
+.dleg{display:grid;gap:10px}
+.dleg div{display:grid;grid-template-columns:4px 1fr;gap:9px;align-items:stretch;font-size:12px;color:var(--muted)}
+.dleg div i{border-radius:3px;display:block}
+.dleg b{display:block;color:var(--fg);font-size:12px;margin-top:1px}
+.tip{position:fixed;z-index:200;pointer-events:none;background:color-mix(in srgb,var(--sf) 96%,#000);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;box-shadow:0 18px 44px rgba(0,0,0,.5);min-width:130px}
+.tip b{font-size:12px}.tip .r{display:flex;align-items:center;gap:7px}.tip .r i{width:8px;height:8px;border-radius:50%;flex:none}.tip .m{color:var(--muted);font-size:11px}
+
+/* Lists and tables */
+.list{display:grid}
+.li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent);font-size:13px}
+.li:last-child{border-bottom:0;padding-bottom:0}.li:first-child{padding-top:0}
+.li .g{flex:1;min-width:0}.li .g b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.av{width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.tl{display:grid}
+.tl .ti{display:grid;grid-template-columns:28px 1fr;gap:12px;padding-bottom:16px;position:relative}
+.tl .ti:last-child{padding-bottom:0}
+.tl .ti:not(:last-child):before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:1.5px;background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.tl .td{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a);z-index:1}
+.tl .tt{font-size:13px;line-height:1.45}.tl .tt b{font-weight:600}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.toolbar input{flex:1;min-width:180px;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:12px;padding:10px 13px;min-height:42px;outline:none}
+.toolbar .vs{width:auto;min-width:170px}.toolbar .vs-btn{min-height:42px;border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.toolbar input:focus,.fld input:focus,.fld textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+.tw{overflow:auto;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);border-radius:14px;background:color-mix(in srgb,var(--bg) 45%,transparent);max-height:68vh}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--fg) 8%,transparent);font-size:13px;vertical-align:middle}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:color-mix(in srgb,var(--sf) 92%,var(--bg));position:sticky;top:0;z-index:1;font-weight:600}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:color-mix(in srgb,var(--a) 6%,transparent)}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;white-space:nowrap;text-transform:capitalize}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.pill.ok:before{background:var(--good)}.pill.bad:before{background:var(--bad)}.pill.acc:before{background:var(--a)}.pill.warn:before{background:var(--warn)}
+.inl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:10px;min-width:120px}.prog .track{flex:1}.prog b{font-size:12px;min-width:32px}
+.track{height:5px;border-radius:99px;background:color-mix(in srgb,var(--fg) 12%,transparent);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--a3),var(--a2));transition:width .6s ease}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sum{padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--fg) 9%,transparent);background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.sum span{font-size:12px;color:var(--muted)}.sum b{display:block;font-size:clamp(18px,2vw,24px);letter-spacing:-.03em;margin-top:4px;overflow-wrap:anywhere}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bars{display:grid;gap:12px}
+.br{display:grid;grid-template-columns:minmax(80px,1fr) 2fr 34px;gap:10px;align-items:center;font-size:12px}
+.br span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br b{text-align:right}
+.dl{font-size:12px;font-weight:700}.dl.up{color:var(--good)}.dl.down{color:var(--bad)}.dl.flat{color:var(--muted)}
+
+/* Drawers */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;backdrop-filter:blur(3px)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);z-index:70;background:color-mix(in srgb,var(--bg) 92%,var(--sf));border-left:1px solid color-mix(in srgb,var(--fg) 12%,transparent);box-shadow:-24px 0 70px rgba(0,0,0,.4);padding:22px;overflow:auto}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.dh h3{margin:2px 0 0;font-size:20px;letter-spacing:-.04em}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fld{display:grid;gap:7px;margin:14px 0}
+.fld label{font-size:12px;font-weight:600;color:var(--muted)}
+.fld input,.fld textarea{width:100%;min-width:0;background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--fg);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);border-radius:12px;padding:11px 13px;min-height:44px;outline:none}
+.fld textarea{min-height:90px;resize:vertical}
+.fld .vs-btn{border-radius:12px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:100;max-width:calc(100% - 30px);font-size:13px;box-shadow:0 10px 34px #0004}
+.foot{margin-top:26px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:var(--a);text-decoration:none}
+
+/* Responsive */
+@media(max-width:1180px){
+  .dash{grid-template-columns:1fr 1fr}.statgrid,.span2,.c3{grid-column:1/-1}
+  .sumrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .app{width:calc(100% - 20px)}
+  .tnav{gap:10px}.tr{margin-left:auto}.me div{display:none}
+  .tabs{order:3;flex:1 0 100%;padding-bottom:6px}
+  .tabs button[aria-selected=true]:after{bottom:-4px}
+  .lc{grid-template-columns:1fr}.lleg{grid-template-columns:repeat(3,1fr);gap:8px}
+  .dn{grid-template-columns:1fr 1fr}.dn svg{grid-column:1/-1;grid-row:1}
+}
+@media(max-width:560px){.statgrid{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px;min-height:130px}.g2,.dgrid{grid-template-columns:1fr}.pacts .lbl{display:none}.pacts .vs{min-width:140px}.lleg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body class="nx">
+<!-- Placeholder so vox-site.js does not inject its AI assistant here -->
+<span id="vox-ai-launch" hidden aria-hidden="true"></span>
+
+<!-- ===== AUTH ===== -->
+<div id="authWrap">
+  <div class="auth-top">
+    <a class="nx-brand" href="/" aria-label="VOXX DIGITAL home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOXX DIGITAL" width="38" height="38" decoding="async"><span>VOXX DIGITAL<small>Owner console</small></span></a>
+    <button class="nb" type="button" data-theme-toggle>◐ Theme</button>
+  </div>
+  <section id="auth" class="gc authcard">
+    <span class="eyebrow">Restricted owner access</span><h1>Your command center.</h1>
+    <p class="mut">Sign in with a secure email link. No admin password to remember. Only the approved owner account with an admin role can access dashboard data.</p>
+    <div id="authNotice" class="notice hidden" role="status"></div>
+    <form id="loginForm">
+      <div class="dbox" style="margin:16px 0"><h3>Owner account</h3><p>v••••••••••••@gmail.com</p></div>
+      <button id="loginBtn" class="nb pri" type="submit" style="width:100%">Send secure sign-in link →</button>
+    </form>
+    <p class="mut" style="margin-bottom:0">The link expires according to your Supabase Auth settings. Check spam if it doesn't arrive.</p>
+  </section>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" class="app hidden">
+  <header class="tnav">
+    <a class="nx-brand" href="/" aria-label="VOXX DIGITAL home"><img class="nx-logo" src="/apple-touch-icon.png" alt="VOXX DIGITAL" width="38" height="38" decoding="async"><span>VOXX DIGITAL</span></a>
+    <nav class="tabs" id="nav" aria-label="Dashboard sections">
+      <button data-view="overview" aria-selected="true">Dashboard</button>
+      <button data-view="requests" aria-selected="false">Requests<span class="count hidden" id="navReq"></span></button>
+      <button data-view="projects" aria-selected="false">Projects<span class="count hidden" id="navPrj"></span></button>
+      <button data-view="analytics" aria-selected="false">Analytics</button>
+      <button data-view="payments" aria-selected="false">Payments<span class="count warn hidden" id="navPay"></span></button>
+      <button data-view="clients" aria-selected="false">Clients</button>
+    </nav>
+    <div class="tr">
+      <button class="nb ico" id="searchBtn" type="button" aria-label="Search requests"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <div class="bellwrap">
+        <button class="nb ico" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg><span class="bdot hidden" id="bellDot"></span></button>
+        <div class="pop hidden" id="bellPop"></div>
+      </div>
+      <a class="nb ico" href="/portal.html" aria-label="Client portal" title="Client portal"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></a>
+      <div class="me"><span class="av2">O</span><div><b>Owner</b><span id="ownerIdentity">Admin</span></div></div>
+      <button class="nb ico" id="signout" type="button" aria-label="Sign out" title="Sign out"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+    </div>
+  </header>
+
+  <div class="phead">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="pacts">
+      <select id="rangeSel" aria-label="Date range"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select>
+      <button class="nb ico" id="refreshAll" type="button" aria-label="Refresh data" title="Refresh"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button>
+      <button class="nb" type="button" data-theme-toggle>◐ <span class="lbl">Theme</span></button>
+      <button class="nb pri" id="quickInvoice" type="button">+ <span class="lbl">Add invoice</span></button>
+    </div>
+  </div>
+
+  <div id="globalNotice" class="notice hidden" role="status"></div>
+
+  <!-- DASHBOARD -->
+  <section id="view-overview" class="dash">
+    <div class="statgrid" id="statGrid"></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Revenue analytics</h3><p class="mut">Paid invoices · last 12 months</p></div><button class="arrow" data-jump="payments" aria-label="Open payments"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div id="revChart"></div></div>
+
+    <div class="gc card span2"><div class="ch"><div><h3>Request analysis</h3><p class="mut">Received, won and lost by month</p></div><button class="arrow" data-jump="requests" aria-label="Open requests"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div class="lc"><div class="lleg" id="reqLegend"></div><div id="reqChart"></div></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Invoice analytics</h3><p class="mut">Billed amount by status</p></div><button class="arrow" data-jump="payments" aria-label="Open payments"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div><div class="dn" id="invDonut"></div></div>
+
+    <div class="gc card span2"><div class="ch"><div><h3>Projects</h3><p class="mut" id="projSub"></p></div><button class="nb sm" data-jump="projects">View all</button></div><div class="tw" style="max-height:none" id="dashProjects"></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Recent activity</h3><p class="mut">Requests, projects and invoices</p></div></div><div class="tl" id="activityFeed"></div></div>
+
+    <div class="gc card span2"><div class="ch"><h3>Recent requests</h3><button class="nb sm" data-jump="requests">View all</button></div><div id="recentRequests" class="list"></div></div>
+    <div class="gc card c3"><div class="ch"><div><h3>Request pipeline</h3><p class="mut" id="pipeSub"></p></div></div><div id="pipeline" class="bars"></div></div>
+  </section>
+
+  <!-- REQUESTS -->
+  <section id="view-requests" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Requests inbox</h2><p class="mut">Review and update incoming custom quote requests.</p></div><button class="nb" id="exportRequests" type="button">Export CSV</button></div>
+      <div class="toolbar"><input id="requestSearch" placeholder="Search name, email, service…" aria-label="Search requests"><select id="requestFilter" aria-label="Filter request status"><option value="all">All statuses</option><option>new</option><option>reviewing</option><option>quoted</option><option>accepted</option><option>declined</option><option>converted</option><option>spam</option><option>closed</option></select></div>
+      <div id="requestsTable" class="tw"><div class="empty">Loading requests…</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="view-projects" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Project management</h2><p class="mut">Update status and add a customer-visible project update.</p></div><button class="nb" id="exportProjects" type="button">Export CSV</button></div>
+      <div class="sumrow" id="projectSummary"></div>
+      <div class="toolbar"><input id="projectSearch" placeholder="Search project title, service, client…" aria-label="Search projects"><select id="projectFilter" aria-label="Filter project status"><option value="all">All statuses</option><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="needs_info">Needs input</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+      <div id="projectsTable" class="tw"><div class="empty">Loading projects…</div></div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section id="view-analytics" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Website analytics</h2><p class="mut">Based on events in public.site_events. Tracking must be implemented on the site pages to collect future events.</p></div><button class="nb" id="exportEvents" type="button">Export CSV</button></div>
+      <div class="sumrow" id="analyticsSummary"></div>
+      <div class="dbox" style="margin-bottom:14px"><div class="ch" style="margin-bottom:6px"><h3 style="margin:0">Traffic</h3><div class="legend"><span><i style="background:var(--a)"></i>Page views</span><span><i style="background:color-mix(in srgb,var(--a2) 55%,#22d3ee)"></i>All events</span></div></div><div id="trafficChart"></div></div>
+      <div class="g2">
+        <div class="dbox"><h3>Events by type</h3><div id="eventBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Most visited paths</h3><div id="pathBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Devices</h3><div id="deviceBars" class="bars" style="margin-top:12px"></div></div>
+        <div class="dbox"><h3>Top referrers</h3><div id="refBars" class="bars" style="margin-top:12px"></div></div>
+      </div>
+      <p class="mut" id="analyticsNote" style="margin-bottom:0"></p>
+    </div>
+  </section>
+
+  <!-- PAYMENTS -->
+  <section id="view-payments" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Payments & invoices</h2><p class="mut">Owner-maintained invoice records. This is not a payment gateway and does not collect card details.</p></div><div class="inl"><button class="nb" id="exportPayments" type="button">Export CSV</button><button class="nb pri" id="newPayment" type="button">+ Add invoice</button></div></div>
+      <div class="sumrow" id="paymentSummary"></div>
+      <div class="toolbar"><input id="paymentSearch" placeholder="Search client or project…" aria-label="Search invoices"><select id="paymentFilter" aria-label="Filter invoice status"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partially paid</option><option value="overdue">Overdue</option><option value="paid">Paid</option><option value="cancelled">Cancelled</option></select></div>
+      <div id="paymentsTable" class="tw"><div class="empty">Loading invoices…</div></div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="view-clients" class="hidden">
+    <div class="gc card">
+      <div class="ch"><div><h2>Client directory</h2><p class="mut">Profiles available under your current Supabase access policies.</p></div><button class="nb" id="exportClients" type="button">Export CSV</button></div>
+      <div class="toolbar"><input id="clientSearch" placeholder="Search name or email…" aria-label="Search clients"></div>
+      <div id="clientsTable" class="tw"><div class="empty">Loading clients…</div></div>
+    </div>
+  </section>
+
+  <div class="foot"><span>VOXX DIGITAL · Private owner console · <span id="lastSync">Not synced yet</span></span><a href="/">Open portfolio</a></div>
+</div>
+
+<!-- ===== DRAWERS ===== -->
+<div id="scrim" class="scrim hidden"></div>
+
+<aside id="requestDetail" class="drawer hidden" aria-label="Request details">
+  <div class="dh"><div><span class="eyebrow">Quote request</span><h3 id="requestTitle">Request details</h3></div><button class="nb sm" type="button" data-close>Close ✕</button></div>
+  <div id="requestBody"></div>
+  <form id="requestForm">
+    <div class="fld"><label for="requestStatus">Status</label><select id="requestStatus"><option>new</option><option>reviewing</option><option>quoted</option><option>accepted</option><option>declined</option><option>converted</option><option>spam</option><option>closed</option></select></div>
+    <div class="fld"><label for="requestNotes">Private admin notes</label><textarea id="requestNotes" maxlength="5000"></textarea></div>
+    <div class="inl"><button class="nb pri" type="submit" id="saveRequest">Save request</button><a class="nb" id="replyBtn" href="#">Reply by email</a></div>
+  </form>
+</aside>
+
+<aside id="projectDetail" class="drawer hidden" aria-label="Project details">
+  <div class="dh"><div><span class="eyebrow">Project</span><h3 id="projectTitle">Project details</h3></div><button class="nb sm" type="button" data-close>Close ✕</button></div>
+  <div id="projectBody"></div>
+  <form id="projectForm">
+    <div class="fld"><label for="projectStatus">Project status</label><select id="projectStatus"><option value="submitted">Submitted</option><option value="reviewing">Under review</option><option value="needs_info">Needs customer input</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+    <div class="fld"><label for="projectNote">Customer-visible update (optional)</label><textarea id="projectNote" maxlength="3000" placeholder="Next step, progress, or what you need from the customer"></textarea></div>
+    <button class="nb pri" type="submit" id="saveProject">Save project update</button>
+  </form>
+</aside>
+
+<aside id="paymentDrawer" class="drawer hidden" aria-label="Invoice form">
+  <div class="dh"><div><span class="eyebrow">Invoice</span><h3 id="paymentFormTitle">New invoice</h3></div><button class="nb sm" type="button" data-close>Close ✕</button></div>
+  <form id="paymentForm">
+    <div class="fld"><label for="paymentClient">Client name</label><input id="paymentClient" required maxlength="120"></div>
+    <div class="fld"><label for="paymentEmail">Client email</label><input id="paymentEmail" type="email" maxlength="254"></div>
+    <div class="fld"><label for="paymentProject">Project / description</label><input id="paymentProject" required maxlength="180"></div>
+    <div class="dgrid" style="margin:0">
+      <div class="fld"><label for="paymentAmount">Amount (INR)</label><input id="paymentAmount" type="number" min="0.01" step="0.01" required></div>
+      <div class="fld"><label for="paymentDue">Due date</label><input id="paymentDue" type="date"></div>
+    </div>
+    <div class="fld"><label for="paymentStatus">Status</label><select id="paymentStatus"><option value="unpaid">Unpaid</option><option value="paid">Paid</option><option value="partial">Partially paid</option><option value="overdue">Overdue</option><option value="cancelled">Cancelled</option></select></div>
+    <div class="fld"><label for="paymentNotes">Private notes / reference</label><textarea id="paymentNotes" maxlength="2000"></textarea></div>
+    <div class="inl"><button class="nb pri" type="submit" id="savePayment">Save invoice</button><button class="nb" type="button" id="cancelPayment">Cancel</button></div>
+  </form>
+</aside>
+
+<div id="tip" class="tip hidden" role="tooltip"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{'use strict';
+const OWNER_EMAIL=['voxxsisirey','@gmail.com'].join('');
+const $=id=>document.getElementById(id);
+const DAY=864e5;
+let sb=null, requests=[], projects=[], events=[], clients=[], payments=[];
+let selectedRequest=null, selectedProject=null, editingPayment=null, range=30;
+const statusLabels={submitted:'Submitted',reviewing:'Under review',needs_info:'Needs input',approved:'Approved',in_progress:'In progress',completed:'Completed',cancelled:'Cancelled'};
+const progressOf={submitted:10,reviewing:25,needs_info:40,approved:55,in_progress:75,completed:100,cancelled:0};
+const titles={overview:'Dashboard',requests:'Requests',projects:'Projects',analytics:'Analytics',payments:'Payments',clients:'Clients'};
+const IC={
+ wallet:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v3"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-1z"/><circle cx="16.5" cy="14" r="1.2"/></svg>',
+ hourglass:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>',
+ inbox:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg>',
+ target:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>'};
+const C_RECV='var(--a2)',C_WON='#fbbf24',C_LOST='#f87171';
+const C_VIEWS='var(--a)',C_EVT='color-mix(in srgb,var(--a2) 55%,#22d3ee)';
+
+/* ---------- helpers ---------- */
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(v){return v?new Date(v).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—'}
+function money(v){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(v)||0)}
+function moneyShort(v){v=Number(v)||0;if(v>=1e7)return '₹'+(v/1e7).toFixed(1).replace('.0','')+'Cr';if(v>=1e5)return '₹'+(v/1e5).toFixed(1).replace('.0','')+'L';if(v>=1e3)return '₹'+(v/1e3).toFixed(1).replace('.0','')+'k';return '₹'+Math.round(v)}
+function num(v){return new Intl.NumberFormat('en-IN').format(v)}
+function initials(s){return String(s||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?'}
+function ago(v){const s=(Date.now()-new Date(v).getTime())/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<604800)return Math.floor(s/86400)+'d ago';return date(v)}
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function showNotice(msg,id='globalNotice',type=''){const el=$(id);el.textContent=msg;el.className='notice'+(type?' '+type:'')}
+function hideNotice(id){$(id).classList.add('hidden')}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.label=btn.textContent;btn.disabled=true;btn.textContent=label||'Working…'}else{btn.disabled=false;btn.textContent=btn.dataset.label||btn.textContent}}
+function csv(rows,fields,name){const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const out=[fields.map(f=>cell(f[1])).join(','),...rows.map(r=>fields.map(f=>cell(r[f[0]]??'')).join(','))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+out],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function inRange(rows,days,back=0){const end=Date.now()-back*days*DAY,start=end-days*DAY;return rows.filter(r=>{const t=new Date(r.created_at).getTime();return t>start&&t<=end})}
+function trend(cur,prev,suffix){let t;if(!prev&&!cur)t='<span class="tr-flat">→ 0%</span>';else if(!prev)t='<span class="tr-up">↗ new</span>';else{const p=Math.round((cur-prev)/prev*100);t=p>0?`<span class="tr-up">↗ +${p}%</span>`:p<0?`<span class="tr-down">↘ ${p}%</span>`:'<span class="tr-flat">→ 0%</span>'}return t+' '+suffix}
+function delta(cur,prev){if(!prev&&!cur)return '<span class="dl flat">0%</span>';if(!prev)return '<span class="dl up">new</span>';const p=Math.round((cur-prev)/prev*100);if(p===0)return '<span class="dl flat">0%</span>';return p>0?`<span class="dl up">+${p}%</span>`:`<span class="dl down">${p}%</span>`}
+function isOverdue(p){return p.status==='overdue'||(!['paid','cancelled'].includes(p.status)&&p.due_date&&p.due_date<dkey(new Date()))}
+function pillClass(s){return ({paid:'ok',completed:'ok',accepted:'ok',converted:'ok',approved:'ok',overdue:'bad',declined:'bad',spam:'bad',cancelled:'bad',needs_info:'warn',partial:'warn',reviewing:'warn',unpaid:'warn',quoted:'acc',in_progress:'acc',new:'acc',submitted:'acc'})[s]||''}
+function pill(s,label){return `<span class="pill ${pillClass(s)}">${esc(label||statusLabels[s]||String(s||'—').replace('_',' '))}</span>`}
+const countBy=(arr,key)=>arr.reduce((o,x)=>{const k=x[key]||'unknown';o[k]=(o[k]||0)+1;return o},{});
+function monthList(n){const out=[],now=new Date();for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);out.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),short:d.toLocaleDateString(undefined,{month:'short'}),long:d.toLocaleDateString(undefined,{month:'long',year:'numeric'})})}return out}
+function monthKey(v){if(!v)return '';if(/^\d{4}-\d{2}/.test(String(v))&&String(v).length===10)return String(v).slice(0,7);const d=new Date(v);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function niceTop(max,min=4){return Math.max(min,Math.ceil(max/4)*4)}
+
+/* ---------- tooltips (event delegation) ---------- */
+const tipEl=()=>$('tip');
+function showTip(e){const el=e.target.closest&&e.target.closest('[data-tip]');const t=tipEl();if(!el){t.classList.add('hidden');return}
+  t.innerHTML=el.getAttribute('data-tip');t.classList.remove('hidden');const r=t.getBoundingClientRect();let l=e.clientX+14,y=e.clientY-r.height-12;if(l+r.width>innerWidth-8)l=e.clientX-r.width-14;if(y<8)y=e.clientY+18;t.style.left=Math.max(8,l)+'px';t.style.top=y+'px'}
+document.addEventListener('pointermove',showTip);document.addEventListener('pointerdown',showTip);
+document.addEventListener('scroll',()=>tipEl().classList.add('hidden'),true);
+const trow=(c,label,val)=>`<div class="r"><i style="background:${c}"></i><span>${label}</span><b style="margin-left:auto;padding-left:12px">${val}</b></div>`;
+
+/* ---------- charts (pure SVG, theme tokens only) ---------- */
+function smooth(pts){if(pts.length<2)return '';let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=`C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d}
+function revenueChart(months,vals){
+  const W=520,H=300,pl=44,pr=6,pt=14,pb=26,n=vals.length,bw=(W-pl-pr)/n,max=Math.max(0,...vals),top=max?niceTop(max):1000,hi=max?vals.indexOf(max):-1;
+  const y=v=>pt+(H-pt-pb)*(1-v/top);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+3}" text-anchor="end">${v?moneyShort(v):'0'}</text>`}
+  const bars=vals.map((v,i)=>{const w=Math.min(26,bw*.62),x=pl+i*bw+(bw-w)/2,h=Math.max((H-pt-pb)*v/top,v?4:0),yy=H-pb-Math.max(h,3);const prev=i?vals[i-1]:0,d=prev?Math.round((v-prev)/prev*100):null;
+    const tip=`<b>Revenue</b><div class="m">${esc(months[i].long)}</div>${trow('var(--a2)','Paid',money(v))}${d!==null?`<div class="m">${d>=0?'+':''}${d}% vs previous month</div>`:''}`;
+    const fill=i===hi?'url(#rbg)':'url(#hatch)';
+    return `<rect class="bar" x="${x}" y="${yy}" width="${w}" height="${Math.max(h,3)}" rx="5" fill="${fill}" data-tip="${esc(tip)}"/><rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-tip="${esc(tip)}"/><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${esc(months[i].short)}</text>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue analytics"><defs><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a3)"/></linearGradient><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:color-mix(in srgb,var(--fg) 6%,transparent)"/><line x1="0" y1="0" x2="0" y2="6" style="stroke:color-mix(in srgb,var(--fg) 15%,transparent)" stroke-width="2.4"/></pattern></defs>${g}${bars}${max?'':`<text x="${(W+pl)/2}" y="${H/2}" text-anchor="middle" style="fill:var(--muted);font-size:12px">No paid invoices yet</text>`}</svg>`;
+}
+function requestChart(months,series){
+  const W=560,H=240,pl=26,pr=8,pt=12,pb=24,n=months.length,max=Math.max(0,...series.flatMap(s=>s.data)),top=niceTop(max);
+  const x=i=>pl+i*(W-pl-pr)/Math.max(1,n-1),y=v=>pt+(H-pt-pb)*(1-v/top),cw=(W-pl-pr)/Math.max(1,n-1);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-7}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const xl=months.map((m,i)=>`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${esc(m.short)}</text>`).join('');
+  const lines=series.map(s=>`<path d="${smooth(s.data.map((v,i)=>[x(i),y(v)]))}" fill="none" style="stroke:${s.color}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  const cols=months.map((m,i)=>{const tip=`<b>Requests</b><div class="m">${esc(m.long)}</div>${series.map(s=>trow(s.color,s.name,s.data[i])).join('')}`;
+    return `<g class="col"><line class="vl" x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}"/>${series.map(s=>`<circle class="hp" cx="${x(i)}" cy="${y(s.data[i])}" r="4.5" style="fill:${s.color};stroke:var(--bg)" stroke-width="2"/>`).join('')}<rect class="hit" x="${x(i)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" data-tip="${esc(tip)}"/></g>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Request analysis">${g}${lines}${xl}${cols}</svg>`;
+}
+function donut(entries,centerTop,centerSub){
+  const total=entries.reduce((a,e)=>a+e.v,0),r=62,C=2*Math.PI*r,sw=26,gap=9;let off=0,arcs='';
+  if(total){entries.filter(e=>e.v>0).forEach(e=>{const len=e.v/total*C,dash=Math.max(1,len-gap-sw);const tip=`<b>${esc(e.n)}</b>${trow(e.c,'Amount',money(e.v))}<div class="m">${Math.round(e.v/total*100)}% of billed</div>`;arcs+=`<circle r="${r}" cx="100" cy="100" fill="none" style="stroke:${e.c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-(off+sw/2+gap/2)}" transform="rotate(-90 100 100)" data-tip="${esc(tip)}"/>`;off+=len})}
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Invoices by status"><circle r="${r}" cx="100" cy="100" fill="none" style="stroke:color-mix(in srgb,var(--fg) 8%,transparent)" stroke-width="${sw}"/>${arcs}<text x="100" y="${total?102:104}" text-anchor="middle" font-size="${total?19:14}" font-weight="700" style="fill:var(--fg)">${esc(centerTop)}</text><text x="100" y="122" text-anchor="middle" font-size="10" style="fill:var(--muted)">${esc(centerSub)}</text></svg>`;
+}
+function slices(rows,days,nb,pred){const end=Date.now(),start=end-days*DAY,step=(end-start)/nb;const out=Array.from({length:nb},(_,i)=>({t0:start+i*step,n:0}));rows.forEach(r=>{if(pred&&!pred(r))return;const t=new Date(r.created_at).getTime();if(t<=start||t>end)return;out[Math.min(nb-1,Math.floor((t-start)/step))].n++});return out}
+function areaChart(a,b,labels){
+  const W=720,H=270,pl=36,pr=8,pt=12,pb=26,n=labels.length,max=Math.max(1,...a,...b),top=niceTop(max);
+  const x=i=>pl+i*(W-pl-pr)/Math.max(1,n-1),y=v=>pt+(H-pt-pb)*(1-v/top),cw=(W-pl-pr)/Math.max(1,n-1);
+  let g='';for(let i=0;i<=4;i++){const v=top/4*i;g+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-8}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const idx=[0,Math.floor((n-1)/3),Math.floor((n-1)*2/3),n-1].filter((v,i,s)=>s.indexOf(v)===i);
+  const xl=idx.map(i=>`<text x="${x(i)}" y="${H-7}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${esc(labels[i])}</text>`).join('');
+  const mk=(data,id,col,w)=>{const l=smooth(data.map((v,i)=>[x(i),y(v)]));return `<path d="${l}L${x(n-1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id})"/><path d="${l}" fill="none" style="stroke:${col}" stroke-width="${w}" stroke-linecap="round"/>`};
+  const cols=labels.map((lb,i)=>{const tip=`<b>${esc(lb)}</b>${trow(C_VIEWS,'Page views',a[i])}${trow(C_EVT,'All events',b[i])}`;return `<g class="col"><line class="vl" x1="${x(i)}" x2="${x(i)}" y1="${pt}" y2="${H-pb}"/><circle class="hp" cx="${x(i)}" cy="${y(a[i])}" r="4.5" style="fill:${C_VIEWS};stroke:var(--bg)" stroke-width="2"/><rect class="hit" x="${x(i)-cw/2}" y="${pt}" width="${cw}" height="${H-pt-pb}" data-tip="${esc(tip)}"/></g>`}).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Traffic chart"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${C_EVT};stop-opacity:.28"/><stop offset="1" style="stop-color:${C_EVT};stop-opacity:0"/></linearGradient></defs>${g}${mk(b,'gb',C_EVT,2)}${mk(a,'ga',C_VIEWS,2.6)}${xl}${cols}</svg>`;
+}
+function drawBars(id,obj,fmt){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,8),max=Math.max(1,...e.map(x=>x[1]));$(id).innerHTML=e.length?e.map(([name,n])=>`<div class="br"><span title="${esc(name)}">${esc(fmt?fmt(name):name)}</span><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div><b>${n}</b></div>`).join(''):'<p class="mut" style="margin:0">No data yet.</p>'}
+
+/* ---------- auth & init ---------- */
+async function init(){
+  try{
+    const cfgRes=await fetch('/api/admin-config',{headers:{'Accept':'application/json'},cache:'no-store'});
+    if(!cfgRes.ok)throw new Error('Vercel configuration endpoint missing. Add api/admin-config.js and the required environment variables, then redeploy.');
+    const cfg=await cfgRes.json();
+    if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)throw new Error('Set SUPABASE_URL and SUPABASE_ANON_KEY in Vercel Environment Variables.');
+    sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const {data,error}=await sb.auth.getSession();if(error)throw error;
+    if(data.session)await verifyOwner(data.session.user);
+    sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){showAuth()}else if(session&&event==='SIGNED_IN')setTimeout(()=>verifyOwner(session.user),0)});
+    const params=new URLSearchParams(location.search);
+    if(params.get('login')==='sent')showNotice('If that email belongs to an existing Supabase Auth user, a sign-in link has been sent. Check your inbox and spam folder.','authNotice','good');
+  }catch(e){showNotice(e.message||'Could not initialize login.','authNotice','error');$('loginBtn').disabled=true}
+}
+function showAuth(){$('authWrap').classList.remove('hidden');$('app').classList.add('hidden')}
+function showApp(){$('authWrap').classList.add('hidden');$('app').classList.remove('hidden');$('ownerIdentity').textContent='v••••••••••••@gmail.com'}
+let verifying=false;
+async function verifyOwner(user){
+  if(!sb||!user||verifying)return;verifying=true;
+  try{
+    if((user.email||'').toLowerCase()!==OWNER_EMAIL){showNotice('Access denied: this is not the configured owner Gmail.','authNotice','error');await sb.auth.signOut();return}
+    const {data:profile,error}=await sb.from('profiles').select('role,full_name').eq('id',user.id).maybeSingle();
+    if(error){showNotice('Could not verify admin role: '+error.message,'authNotice','error');await sb.auth.signOut();return}
+    if(!profile||profile.role!=='admin'){showNotice('Your account is signed in, but its public.profiles role is not admin. Grant the role using the one-time SQL in the included setup guide.','authNotice','error');await sb.auth.signOut();return}
+    showApp();setView((location.hash||'').slice(1)||'overview');await loadAll();
+  }finally{verifying=false}
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const btn=$('loginBtn');
+  busy(btn,true,'Sending secure link…');try{const {error}=await sb.auth.signInWithOtp({email:OWNER_EMAIL,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/admin.html'}});if(error)throw error;showNotice('If this email is registered in Supabase Auth, a magic link has been sent. Open it on this device/browser.','authNotice','good')}catch(err){showNotice(err.message||'Could not send sign-in link.','authNotice','error')}finally{busy(btn,false)}
+});
+$('signout').addEventListener('click',async()=>{if(sb)await sb.auth.signOut()});
+
+/* ---------- navigation ---------- */
+function setView(v){
+  if(!titles[v])v='overview';
+  document.querySelectorAll('#nav [data-view]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.view===v)));
+  Object.keys(titles).forEach(k=>$('view-'+k).classList.toggle('hidden',k!==v));
+  $('pageTitle').textContent=titles[v];
+  const rs=$('rangeSel'),box=rs.closest('.vs')||rs;box.style.display=(v==='overview'||v==='analytics')?'':'none';
+  $('bellPop').classList.add('hidden');history.replaceState(null,'','#'+v);window.scrollTo({top:0});
+}
+document.querySelectorAll('#nav [data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');if(j){setView(j.dataset.jump);return}if(!e.target.closest('.bellwrap'))$('bellPop').classList.add('hidden')});
+$('rangeSel').addEventListener('change',e=>{range=Number(e.target.value)||30;renderOverview();renderAnalytics()});
+$('searchBtn').onclick=()=>{setView('requests');setTimeout(()=>$('requestSearch').focus(),50)};
+$('bellBtn').onclick=e=>{e.stopPropagation();$('bellPop').classList.toggle('hidden')};
+$('quickInvoice').onclick=()=>openPayment(null);
+
+/* ---------- data ---------- */
+async function safeQuery(label,query){const {data,error}=await query;if(error){console.warn(label,error.message);showNotice(label+': '+error.message);return null}return data||[]}
+async function loadAll(){
+  showNotice('Refreshing dashboard…');
+  const [rq,pj,ev,cl,pa]=await Promise.all([
+    safeQuery('Requests could not be loaded',sb.from('quote_requests').select('*').order('created_at',{ascending:false}).limit(500)),
+    safeQuery('Projects could not be loaded',sb.from('projects').select('*').order('created_at',{ascending:false}).limit(500)),
+    safeQuery('Analytics could not be loaded',sb.from('site_events').select('*').order('created_at',{ascending:false}).limit(5000)),
+    safeQuery('Client profiles could not be loaded',sb.from('profiles').select('id,full_name,email,role').order('full_name',{ascending:true}).limit(1000)),
+    safeQuery('Payments table unavailable. Run the included SQL migration',sb.from('vox_payments').select('*').order('created_at',{ascending:false}).limit(1000))
+  ]);
+  if(rq)requests=rq;if(pj)projects=pj;if(ev)events=ev;if(cl)clients=cl;if(pa)payments=pa;
+  renderAll();
+  if(rq&&pj&&ev&&cl&&pa)hideNotice('globalNotice');
+  $('lastSync').textContent='Synced '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+function renderAll(){renderNav();renderOverview();renderRequests();renderProjects();renderAnalytics();renderPayments();renderClients()}
+function setBadge(id,n){const el=$(id);el.textContent=n;el.classList.toggle('hidden',!n)}
+function renderNav(){
+  const newReq=requests.filter(r=>r.status==='new').length,need=projects.filter(p=>['submitted','needs_info'].includes(p.status)).length,od=payments.filter(isOverdue).length;
+  setBadge('navReq',newReq);setBadge('navPrj',need);setBadge('navPay',od);
+  const items=[[newReq,'new quote requests','requests',false],[projects.filter(p=>p.status==='needs_info').length,'projects waiting on customers','projects',false],[od,'overdue invoices','payments',true],[projects.filter(p=>p.status==='submitted').length,'projects awaiting review','projects',false]].filter(i=>i[0]);
+  $('bellDot').classList.toggle('hidden',!items.length);
+  $('bellPop').innerHTML='<b>Needs attention</b>'+(items.length?items.map(i=>`<button class="${i[3]?'bad':''}" data-jump="${i[2]}"><i>${i[0]}</i>${esc(i[1])}</button>`).join(''):'<div class="empty" style="padding:18px">You are all caught up.</div>');
+}
+
+/* ---------- dashboard ---------- */
+function renderOverview(){
+  const rCur=inRange(requests,range),rPrev=inRange(requests,range,1);
+  const paidSum=rows=>rows.filter(p=>p.status==='paid').reduce((n,p)=>n+Number(p.amount||0),0);
+  const pCur=paidSum(inRange(payments,range)),pPrev=paidSum(inRange(payments,range,1));
+  const active=payments.filter(p=>!['paid','cancelled'].includes(p.status)),outstanding=active.reduce((n,p)=>n+Number(p.amount||0),0),overdue=payments.filter(isOverdue).length;
+  const won=requests.filter(r=>['accepted','converted'].includes(r.status)).length,lost=requests.filter(r=>r.status==='declined').length,decided=won+lost,winRate=decided?Math.round(won/decided*100):0;
+  const label=range===365?'previous year':'previous '+range+' days';
+  const stats=[
+   ['Revenue collected',money(pCur),trend(pCur,pPrev,'to '+label),IC.wallet],
+   ['Outstanding',money(outstanding),overdue?`<span class="tr-down">${overdue} overdue invoice${overdue===1?'':'s'}</span>`:'<span class="tr-up">No overdue invoices</span>',IC.hourglass],
+   ['Quote requests',num(rCur.length),trend(rCur.length,rPrev.length,'to '+label),IC.inbox],
+   ['Win rate',winRate+'%',decided?`<span class="tr-flat">${won} won · ${lost} lost</span>`:'<span class="tr-flat">No decided requests yet</span>',IC.target]];
+  $('statGrid').innerHTML=stats.map(s=>`<div class="gc stat"><div class="sh"><span class="sl">${esc(s[0])}</span><span class="ibox">${s[3]}</span></div><div><div class="sv">${esc(s[1])}</div><div class="st">${s[2]}</div></div></div>`).join('');
+
+  // revenue bars: paid per month, last 12 months
+  const m12=monthList(12),rev=m12.map(m=>payments.filter(p=>p.status==='paid'&&monthKey(p.due_date||p.created_at)===m.k).reduce((n,p)=>n+Number(p.amount||0),0));
+  $('revChart').innerHTML=revenueChart(m12,rev);
+
+  // request lines + legend
+  const recv=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k).length),wonM=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k&&['accepted','converted'].includes(r.status)).length),lostM=m12.map(m=>requests.filter(r=>monthKey(r.created_at)===m.k&&r.status==='declined').length);
+  $('reqChart').innerHTML=requestChart(m12,[{name:'Received',color:C_RECV,data:recv},{name:'Won',color:C_WON,data:wonM},{name:'Lost',color:C_LOST,data:lostM}]);
+  const tot=requests.filter(r=>r.status!=='spam').length,pc=n=>tot?Math.round(n/tot*100):0,open=Math.max(0,tot-won-lost);
+  $('reqLegend').innerHTML=[[C_WON,pc(won)+'% won',won+' accepted or converted'],[C_RECV,pc(open)+'% open',open+' still in progress'],[C_LOST,pc(lost)+'% lost',lost+' declined']].map(l=>`<div><b><i style="background:${l[0]}"></i>${l[1]}</b>${l[2]}</div>`).join('');
+
+  // invoice donut
+  const sum=f=>payments.filter(f).reduce((n,p)=>n+Number(p.amount||0),0),od=p=>isOverdue(p)&&!['paid','cancelled'].includes(p.status);
+  const ent=[{n:'Paid',v:sum(p=>p.status==='paid'),c:'var(--a)'},{n:'Partially paid',v:sum(p=>p.status==='partial'&&!od(p)),c:'color-mix(in srgb,var(--a2) 60%,#c084fc)'},{n:'Unpaid',v:sum(p=>p.status==='unpaid'&&!od(p)),c:'#fbbf24'},{n:'Overdue',v:sum(od),c:'#f87171'}];
+  const billed=ent.reduce((a,e)=>a+e.v,0),rate=billed?Math.round(ent[0].v/billed*100):0;
+  $('invDonut').innerHTML=`<div class="ls"><div><b>${moneyShort(outstanding)}</b><span>outstanding</span></div><div><b>${rate}%</b><span>collected</span></div><div><b>${overdue}</b><span>overdue invoices</span></div></div>${donut(ent,billed?moneyShort(billed):'No invoices',billed?'total billed':'yet')}<div class="dleg">${ent.map(e=>`<div><i style="background:${e.c}"></i><span>${esc(e.n)}<b>${moneyShort(e.v)}</b></span></div>`).join('')}</div>`;
+
+  // projects table + activity + lists
+  const activeProj=projects.filter(p=>!['completed','cancelled'].includes(p.status)).length;
+  $('projSub').textContent=projects.filter(p=>p.status==='completed').length+' completed · '+activeProj+' active';
+  $('dashProjects').innerHTML=projects.length?'<table><thead><tr><th>Project</th><th>Service</th><th>Status</th><th>Progress</th></tr></thead><tbody>'+projects.slice(0,6).map(p=>{const pr=progressOf[p.status]??0;return `<tr><td><b>${esc(p.title||'Untitled project')}</b><div class="small">${date(p.created_at)}</div></td><td>${esc(p.service_type||'—')}</td><td>${pill(p.status)}</td><td><div class="prog"><b>${pr}%</b><div class="track"><div class="fill" style="width:${pr}%"></div></div></div></td></tr>`}).join('')+'</tbody></table>':'<div class="empty">No projects found.</div>';
+  const feed=[...requests.map(r=>({t:r.created_at,i:'Q',m:`<b>${esc(r.name)}</b> requested ${esc(r.service)}`})),...projects.map(p=>({t:p.created_at,i:'P',m:`Project <b>${esc(p.title||'Untitled')}</b> created`})),...payments.map(p=>({t:p.created_at,i:'₹',m:`Invoice <b>${money(p.amount)}</b> · ${esc(p.client_name)}`}))].filter(x=>x.t).sort((a,b)=>new Date(b.t)-new Date(a.t)).slice(0,6);
+  $('activityFeed').innerHTML=feed.map(f=>`<div class="ti"><div class="td">${esc(f.i)}</div><div class="tt">${f.m}<div class="small">${ago(f.t)}</div></div></div>`).join('')||'<div class="empty">No activity yet.</div>';
+  $('recentRequests').innerHTML=requests.slice(0,5).map(r=>`<div class="li"><div class="av">${esc(initials(r.name))}</div><div class="g"><b>${esc(r.name)}</b><div class="small">${esc(r.service)} · ${ago(r.created_at)}</div></div>${pill(r.status)}</div>`).join('')||'<div class="empty">No quote requests found.</div>';
+  $('pipeSub').textContent=rCur.length+' in selected period';
+  drawBars('pipeline',countBy(rCur,'status'));
+}
+
+/* ---------- requests ---------- */
+function renderRequests(){const q=$('requestSearch').value.toLowerCase(),f=$('requestFilter').value;const list=requests.filter(r=>(f==='all'||r.status===f)&&[r.name,r.email,r.service,r.details,r.package].join(' ').toLowerCase().includes(q));if(!list.length){$('requestsTable').innerHTML='<div class="empty">No requests match this filter.</div>';return}
+  $('requestsTable').innerHTML='<table><thead><tr><th>Request</th><th>Contact</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>'+list.map(r=>`<tr><td><b>${esc(r.service)}</b><div class="small">${esc(r.package||'Custom request')} · ${money(r.budget)}</div></td><td>${esc(r.name)}<div class="small">${esc(r.email)}</div></td><td>${date(r.created_at)}<div class="small">${ago(r.created_at)}</div></td><td>${pill(r.status)}</td><td><button class="nb sm" data-request="${esc(r.id)}">Review</button></td></tr>`).join('')+'</tbody></table>';
+  $('requestsTable').querySelectorAll('[data-request]').forEach(b=>b.onclick=()=>openRequest(b.dataset.request));
+}
+function openRequest(id){selectedRequest=requests.find(r=>String(r.id)===String(id));if(!selectedRequest)return;const r=selectedRequest;$('requestTitle').textContent=r.service||'Request';
+  $('requestBody').innerHTML=`<div class="dgrid"><div class="dbox"><h3>Customer</h3><p>${esc(r.name)}\n${esc(r.email)}</p></div><div class="dbox"><h3>Budget / package</h3><p>${esc(r.currency||'INR')} ${esc(r.budget??'Not specified')}\n${esc(r.package||'Not specified')}</p></div></div><div class="dbox"><h3>Brief · ${date(r.created_at)}</h3><p>${esc(r.details)}</p></div>`;
+  $('requestStatus').value=r.status;$('requestNotes').value=r.admin_notes||'';
+  $('replyBtn').href='mailto:'+encodeURIComponent(r.email||'')+'?subject='+encodeURIComponent('Re: '+(r.service||'Your request')+' — VOXX DIGITAL');
+  openDrawer('requestDetail')}
+$('requestForm').onsubmit=async e=>{e.preventDefault();if(!selectedRequest)return;const b=$('saveRequest');busy(b,true);try{const {error}=await sb.from('quote_requests').update({status:$('requestStatus').value,admin_notes:$('requestNotes').value.trim()}).eq('id',selectedRequest.id);if(error)throw error;toast('Request saved');closeDrawers();await loadAll()}catch(err){toast('Could not save request: '+err.message)}finally{busy(b,false)}};
+
+/* ---------- projects ---------- */
+function renderProjects(){
+  const c=s=>projects.filter(p=>s.includes(p.status)).length;
+  $('projectSummary').innerHTML=[['Total',projects.length],['In review',c(['submitted','reviewing','needs_info'])],['In progress',c(['approved','in_progress'])],['Completed',c(['completed'])]].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const q=$('projectSearch').value.toLowerCase(),f=$('projectFilter').value;const list=projects.filter(p=>(f==='all'||p.status===f)&&[p.title,p.description,p.service_type,p.user_id].join(' ').toLowerCase().includes(q));if(!list.length){$('projectsTable').innerHTML='<div class="empty">No projects match this filter.</div>';return}
+  $('projectsTable').innerHTML='<table><thead><tr><th>Project</th><th>Service</th><th>Created</th><th>Status</th><th>Progress</th><th></th></tr></thead><tbody>'+list.map(p=>{const pr=progressOf[p.status]??0;return `<tr><td><b>${esc(p.title||'Untitled project')}</b><div class="small">${esc((p.description||'').slice(0,110))}</div></td><td>${esc(p.service_type||'—')}</td><td>${date(p.created_at)}</td><td>${pill(p.status)}</td><td><div class="prog"><b>${pr}%</b><div class="track"><div class="fill" style="width:${pr}%"></div></div></div></td><td><button class="nb sm" data-project="${esc(p.id)}">Manage</button></td></tr>`}).join('')+'</tbody></table>';
+  $('projectsTable').querySelectorAll('[data-project]').forEach(b=>b.onclick=()=>openProject(b.dataset.project));
+}
+function openProject(id){selectedProject=projects.find(p=>String(p.id)===String(id));if(!selectedProject)return;const p=selectedProject;$('projectTitle').textContent=p.title||'Project details';
+  $('projectBody').innerHTML=`<div class="dbox" style="margin-bottom:10px"><h3>Project brief</h3><p>${esc(p.description||'No description')}</p></div><div class="dbox"><h3>Details</h3><p>Service: ${esc(p.service_type||'—')}\nBudget: ${esc(p.budget_range||'—')}\nTimeline: ${esc(p.preferred_timeline||'—')}\nCustomer ID: ${esc(p.user_id||'—')}</p></div>`;
+  $('projectStatus').value=p.status||'submitted';$('projectNote').value='';openDrawer('projectDetail')}
+$('projectForm').onsubmit=async e=>{e.preventDefault();if(!selectedProject)return;const b=$('saveProject');busy(b,true);try{const status=$('projectStatus').value;const {error}=await sb.from('projects').update({status,updated_at:new Date().toISOString()}).eq('id',selectedProject.id);if(error)throw error;const note=$('projectNote').value.trim();if(note){const {error:ue}=await sb.from('project_updates').insert({project_id:selectedProject.id,body:note,visibility:'customer'});if(ue)throw ue}toast('Project updated');closeDrawers();await loadAll()}catch(err){toast('Project update failed: '+err.message)}finally{busy(b,false)}};
+
+/* ---------- analytics ---------- */
+function renderAnalytics(){
+  const recent=inRange(events,range),prev=inRange(events,range,1);
+  const views=recent.filter(e=>e.event_name==='page_view').length,pv=prev.filter(e=>e.event_name==='page_view').length,quotes=recent.filter(e=>e.event_name==='quote_submit').length;
+  $('analyticsSummary').innerHTML=[['Tracked events',num(recent.length)+' '+delta(recent.length,prev.length)],['Page views',num(views)+' '+delta(views,pv)],['Quote submissions',num(quotes)],['Period',range===365?'Last year':'Last '+range+' days']].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const nb=Math.min(range,30),lab=s=>new Date(s.t0).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  const sv=slices(events,range,nb,e=>e.event_name==='page_view'),se=slices(events,range,nb);
+  $('trafficChart').innerHTML=events.length?areaChart(sv.map(s=>s.n),se.map(s=>s.n),sv.map(lab)):'<div class="empty">No analytics events yet. Add tracking to your public pages to see traffic here.</div>';
+  drawBars('eventBars',countBy(recent,'event_name'));drawBars('pathBars',countBy(recent,'page_path'),n=>n.length>26?n.slice(0,25)+'…':n);drawBars('deviceBars',countBy(recent,'device_type'));drawBars('refBars',countBy(recent.filter(e=>e.referrer_host),'referrer_host'));
+  $('analyticsNote').textContent=events.length?'Showing events saved in the database; missing historical tracking cannot be reconstructed.':'No analytics events are stored yet. Add event tracking to the public pages to start collecting data.';
+}
+
+/* ---------- payments ---------- */
+function renderPayments(){
+  const act=payments.filter(p=>!['paid','cancelled'].includes(p.status));
+  $('paymentSummary').innerHTML=[['Outstanding',money(act.reduce((n,p)=>n+Number(p.amount||0),0))],['Marked paid',money(payments.filter(p=>p.status==='paid').reduce((n,p)=>n+Number(p.amount||0),0))],['Invoice records',payments.length],['Overdue',payments.filter(isOverdue).length]].map(x=>`<div class="sum"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
+  const q=$('paymentSearch').value.toLowerCase(),f=$('paymentFilter').value;
+  const list=payments.filter(p=>(f==='all'||p.status===f||(f==='overdue'&&isOverdue(p)))&&[p.client_name,p.project_title,p.client_email].join(' ').toLowerCase().includes(q));
+  if(!list.length){$('paymentsTable').innerHTML='<div class="empty">'+(payments.length?'No invoices match this filter.':'No invoices yet. Add an invoice to start tracking amounts and status.')+'</div>';return}
+  $('paymentsTable').innerHTML='<table><thead><tr><th>Invoice / client</th><th>Amount</th><th>Due</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+list.map(p=>{const od=isOverdue(p)&&p.status!=='overdue';return `<tr><td><b>${esc(p.project_title)}</b><div class="small">${esc(p.client_name)} · ${esc(p.client_email||'')}</div></td><td><b>${money(p.amount)}</b></td><td>${date(p.due_date)}</td><td>${pill(od?'overdue':p.status)}</td><td><div class="inl"><button class="nb sm" data-payedit="${esc(p.id)}">Edit</button><button class="nb sm" data-paystatus="${esc(p.id)}" data-next="${p.status==='paid'?'unpaid':'paid'}">${p.status==='paid'?'Mark unpaid':'Mark paid'}</button><button class="nb sm dng" data-paydelete="${esc(p.id)}">Delete</button></div></td></tr>`}).join('')+'</tbody></table>';
+  $('paymentsTable').querySelectorAll('[data-payedit]').forEach(b=>b.onclick=()=>openPayment(b.dataset.payedit));
+  $('paymentsTable').querySelectorAll('[data-paystatus]').forEach(b=>b.onclick=async()=>{try{const {error}=await sb.from('vox_payments').update({status:b.dataset.next}).eq('id',b.dataset.paystatus);if(error)throw error;await loadAll();toast('Invoice status updated')}catch(e){toast(e.message)}});
+  $('paymentsTable').querySelectorAll('[data-paydelete]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this invoice record?'))return;try{const {error}=await sb.from('vox_payments').delete().eq('id',b.dataset.paydelete);if(error)throw error;await loadAll();toast('Invoice deleted')}catch(e){toast(e.message)}});
+}
+function openPayment(id){editingPayment=id?payments.find(p=>String(p.id)===String(id)):null;const p=editingPayment;$('paymentForm').reset();$('paymentFormTitle').textContent=p?'Edit invoice':'New invoice';
+  if(p){$('paymentClient').value=p.client_name||'';$('paymentEmail').value=p.client_email||'';$('paymentProject').value=p.project_title||'';$('paymentAmount').value=p.amount??'';$('paymentDue').value=p.due_date||'';$('paymentStatus').value=p.status||'unpaid';$('paymentNotes').value=p.notes||''}
+  else $('paymentStatus').value='unpaid';
+  openDrawer('paymentDrawer')}
+$('newPayment').onclick=()=>openPayment(null);$('cancelPayment').onclick=()=>closeDrawers();
+$('paymentForm').onsubmit=async e=>{e.preventDefault();const b=$('savePayment');busy(b,true);try{const record={client_name:$('paymentClient').value.trim(),client_email:$('paymentEmail').value.trim()||null,project_title:$('paymentProject').value.trim(),amount:Number($('paymentAmount').value),due_date:$('paymentDue').value||null,status:$('paymentStatus').value,notes:$('paymentNotes').value.trim()||null,currency:'INR'};
+  const {error}=editingPayment?await sb.from('vox_payments').update(record).eq('id',editingPayment.id):await sb.from('vox_payments').insert(record);if(error)throw error;const was=!!editingPayment;closeDrawers();await loadAll();toast(was?'Invoice updated':'Invoice record saved')}catch(err){toast('Could not save invoice: '+err.message)}finally{busy(b,false)}};
+
+/* ---------- clients ---------- */
+function renderClients(){const q=$('clientSearch').value.toLowerCase();const list=clients.filter(c=>[c.full_name,c.email,c.role].join(' ').toLowerCase().includes(q));
+  const pc=Object.fromEntries(clients.map(c=>[c.id,projects.filter(p=>p.user_id===c.id).length]));
+  $('clientsTable').innerHTML=list.length?'<table><thead><tr><th>Client</th><th>Email</th><th>Projects</th><th>Role</th></tr></thead><tbody>'+list.map(c=>`<tr><td><div class="inl"><div class="av">${esc(initials(c.full_name||c.email))}</div><div><b>${esc(c.full_name||'Unnamed profile')}</b><div class="small">${esc(c.id)}</div></div></div></td><td>${esc(c.email||'—')}</td><td>${pc[c.id]||0}</td><td>${pill(c.role==='admin'?'approved':'new',c.role||'customer')}</td></tr>`).join('')+'</tbody></table>':'<div class="empty">No client profiles match this search.</div>'}
+
+/* ---------- drawers ---------- */
+function openDrawer(id){closeDrawers(true);$(id).classList.remove('hidden');$('scrim').classList.remove('hidden');document.body.style.overflow='hidden'}
+function closeDrawers(keep){['requestDetail','projectDetail','paymentDrawer'].forEach(i=>$(i).classList.add('hidden'));if(!keep){$('scrim').classList.add('hidden');document.body.style.overflow=''}}
+$('scrim').onclick=()=>closeDrawers();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeDrawers());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawers();$('bellPop').classList.add('hidden')}});
+
+/* ---------- wiring ---------- */
+$('refreshAll').onclick=loadAll;
+$('requestSearch').oninput=renderRequests;$('requestFilter').onchange=renderRequests;$('projectSearch').oninput=renderProjects;$('projectFilter').onchange=renderProjects;$('clientSearch').oninput=renderClients;$('paymentSearch').oninput=renderPayments;$('paymentFilter').onchange=renderPayments;
+$('exportRequests').onclick=()=>csv(requests,[['name','Name'],['email','Email'],['service','Service'],['budget','Budget'],['status','Status'],['created_at','Created'],['details','Details']],'vox-requests.csv');
+$('exportProjects').onclick=()=>csv(projects,[['title','Title'],['service_type','Service'],['status','Status'],['created_at','Created'],['description','Description'],['user_id','User ID']],'vox-projects.csv');
+$('exportEvents').onclick=()=>csv(events,[['event_name','Event'],['page_path','Path'],['referrer_host','Referrer host'],['device_type','Device'],['created_at','Created']],'vox-analytics.csv');
+$('exportClients').onclick=()=>csv(clients,[['full_name','Name'],['email','Email'],['role','Role'],['id','User ID']],'vox-clients.csv');
+$('exportPayments').onclick=()=>csv(payments,[['client_name','Client'],['client_email','Email'],['project_title','Project'],['amount','Amount'],['status','Status'],['due_date','Due'],['created_at','Created']],'vox-invoices.csv');
+window.addEventListener('hashchange',()=>{if(!$('app').classList.contains('hidden'))setView((location.hash||'').slice(1))});
+init();
+})();
+</script>
+</body>
+</html>

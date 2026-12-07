@@ -1,0 +1,19 @@
+{
+  "name": "voxx-digital-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VOXX DIGITAL studio website, client portal and Supabase-backed project workflow",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/chat.js && node --check api/portal/health.js"
+  },
+  "dependencies": {
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "vercel": "^41.7.8"
+  }
+}
