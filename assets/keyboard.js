@@ -1,65 +1,48 @@
-/* Interactive 3D keyboard: a lightweight Three.js scene with an accessible HTML fallback. */
-const host = document.querySelector('.keyboard-stage');
-const canvas = document.getElementById('keyboard3d');
-const title = document.getElementById('key-title');
-const description = document.getElementById('key-description');
-const fallback = host?.querySelector('.keyboard-fallback');
-const keyInfo = [
-  ['HTML','Structure','Semantic pages and accessible content.'],['CSS','Style','Responsive layouts and visual systems.'],['JS','JavaScript','Interactive browser experiences.'],['API','APIs','Connect services through dependable interfaces.'],['AI','AI integration','Compatible models connected through server-side APIs.'],['Node','Node.js','Server-side JavaScript and APIs.'],
-  ['GH','GitHub','Source control and public project work.'],['DB','Supabase','Database and authentication integration.'],['UI','Web UI','Interfaces designed around real workflows.'],['V','Vercel','Deployment for web projects.'],['↗','Automation','Practical flows that remove repeat work.'],['<>','Build','From brief to a working release.']
+/* VOXX 3D keyboard: one selectable key per studio capability, with pointer, keyboard and scroll input. */
+const host=document.querySelector('.keyboard-stage');
+const canvas=document.getElementById('keyboard3d');
+const title=document.getElementById('key-title');
+const description=document.getElementById('key-description');
+const fallback=host?.querySelector('.keyboard-fallback');
+const skills=[
+ ['HTML','HTML & semantics','Accessible page structure and semantic HTML.','h'],['CSS','CSS & visual systems','Responsive layouts, motion and visual design systems.','c'],['JS','JavaScript','Interactive browser experiences built with plain JavaScript.','j'],['TS','TypeScript','Typed application code for larger frontends and APIs.','t'],
+ ['RE','React','Component-based interfaces used across VOXX product demos.','r'],['TW','Tailwind CSS','Utility-first styling in selected application projects.','w'],['API','APIs & Node.js','Server-side routes and API integrations, including this site’s existing backend.','a'],['AI','AI integrations','AI features connected through protected server-side API routes.','i'],
+ ['DB','Supabase','Database and authentication integrations in selected projects.','s'],['GH','GitHub','Versioned source and public project repositories.','g'],['V','Vercel','Hosting and deployment for live web projects.','v'],['UX','Product design','Interfaces shaped around the needs of each project.','d'],
+ ['AUTO','Automation','Useful workflows that reduce repetitive work.','o'],['SHIP','Delivery','From brief and implementation to a deployed experience.','e'],['VT','Vite','Fast development and build tooling used by selected React projects.','b'],['DK','Docker','Container tooling listed by the VOX SMM campaign platform.','k'],['GR','Groq','The AI provider used by VOXX DIGITAL server-side chat integrations.','q'],['FM','Framer Motion','Animation tooling used in the Lovora experience.','m']
 ];
-let keyMeshes = [];
-function selectKey(i){
-  const item=keyInfo[i]; if(!item)return;
-  title.textContent=item[0]==='JS'?'JavaScript':item[0];
-  description.textContent=item[2];
-  keyMeshes.forEach((k,n)=>{if(k.userData.index===i){k.userData.down=true;k.userData.downAt=performance.now();}});
-}
-function makeFallback(){
-  if(!fallback)return;
-  fallback.hidden=false; canvas.hidden=true;
-  const rack=fallback.querySelector('.fallback-keys');
-  keyInfo.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.textContent=item[0];b.setAttribute('aria-label',`${item[1]}: ${item[2]}`);b.addEventListener('click',()=>selectKey(i));rack.append(b);});
-  host.classList.add('keyboard-fallback-mode');
-}
-if(host && canvas){
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  (async()=>{
-    try{
-      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js');
-      if(!('WebGLRenderingContext' in window)) throw new Error('WebGL unavailable');
-      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
-      renderer.setClearColor(0x000000,0);
-      const scene=new THREE.Scene();
-      const camera=new THREE.PerspectiveCamera(28,1,.1,100); camera.position.set(0,5.1,9.4); camera.lookAt(0,0,0);
-      scene.add(new THREE.HemisphereLight(0xe8dcff,0x21192d,2.15));
-      const keyLight=new THREE.DirectionalLight(0xffffff,3); keyLight.position.set(-3,7,5);scene.add(keyLight);
-      const purple=new THREE.PointLight(0x9200ff,30,13);purple.position.set(2,2,1);scene.add(purple);
-      const board=new THREE.Group(); scene.add(board);
-      const base=new THREE.Mesh(new THREE.BoxGeometry(7.1,.42,3.45),new THREE.MeshStandardMaterial({color:0x201a29,metalness:.62,roughness:.34}));base.position.y=-.18;board.add(base);
-      const rows=[['HTML','CSS','JS','API','AI','Node','GH','DB','UI','V','↗','<>'],['HTML','CSS','JS','API','AI','Node','GH','DB','UI','V','↗','<>'],['HTML','CSS','JS','API','AI','Node','GH','DB','UI','V','↗','<>'],['HTML','CSS','JS','API','AI','Node','GH','DB','UI','V','↗','<>']];
-      const tech=['HTML','CSS','JS','API','AI','Node','GH','DB','UI','V','↗','<>'];
-      const palette=[0xc0c0c0,0x9200ff,0x7042ad,0x45404f,0x312b3d,0x4b3d61];
-      const geo=new THREE.BoxGeometry(.48,.28,.52);
-      rows.forEach((row,r)=>row.forEach((label,c)=>{
-        const i=c%keyInfo.length;
-        const accent=(r===1&&c>=2&&c<=8)||(r===2&&c>=2&&c<=8);
-        const mat=new THREE.MeshStandardMaterial({color:accent?palette[(c+r)%palette.length]:0x393342,metalness:.18,roughness:.42,emissive:accent?0x270842:0x08060a,emissiveIntensity:.35});
-        const key=new THREE.Mesh(geo,mat);key.position.set((c-5.5)*.55,.18,(r-1.5)*.62);key.userData={index:i,label,home:key.position.clone(),phase:Math.random()*6};
-        const badge=new THREE.Mesh(new THREE.BoxGeometry(.22,.012,.035),new THREE.MeshBasicMaterial({color:accent?0xf0e8ff:0xc0c0c0}));badge.position.set(0,.15,.12);key.add(badge);
-        const labelCanvas=document.createElement('canvas');labelCanvas.width=128;labelCanvas.height=64;const labelCtx=labelCanvas.getContext('2d');labelCtx.font='700 25px Arial';labelCtx.textAlign='center';labelCtx.textBaseline='middle';labelCtx.fillStyle=accent?'#efe4ff':'#dad6df';labelCtx.fillText(label,64,30,118);const labelTexture=new THREE.CanvasTexture(labelCanvas);const labelPlane=new THREE.Mesh(new THREE.PlaneGeometry(.4,.2),new THREE.MeshBasicMaterial({map:labelTexture,transparent:true,depthWrite:false}));labelPlane.rotation.x=-Math.PI/2;labelPlane.position.set(0,.148,-.01);key.add(labelPlane);
-        board.add(key);keyMeshes.push(key);
-      }));
-      const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
-      canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(keyMeshes)[0];if(hit)selectKey(hit.object.userData.index);});
-      const resize=()=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};
-      new ResizeObserver(resize).observe(host);resize();
-      let frame=0,active=true; const visibility=new IntersectionObserver(es=>{active=es.some(e=>e.isIntersecting);if(active&&!reduced)animate();},{threshold:.01});visibility.observe(host);
-      const animate=()=>{if(!active||reduced)return;frame=requestAnimationFrame(animate);const t=performance.now()*.001;board.rotation.y=Math.sin(t*.22)*.1;board.rotation.x=-.13+Math.sin(t*.18)*.025;keyMeshes.forEach(k=>{const pressed=k.userData.down?1:0;k.position.y=k.userData.home.y-pressed*.11+(reduced?0:Math.sin(t*1.2+k.userData.phase)*.012);if(k.userData.down&&performance.now()-k.userData.downAt>170)k.userData.down=false;});renderer.render(scene,camera);};
-      if(!reduced)animate();else{board.rotation.x=-.13;renderer.render(scene,camera);}
-      addEventListener('keydown',e=>{if(e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const idx=keyInfo.findIndex(x=>x[0].toLowerCase()===e.key.toLowerCase()||x[1].toLowerCase()===e.key.toLowerCase());if(idx>=0)selectKey(idx);});
-      document.addEventListener('visibilitychange',()=>{if(document.hidden){active=false;cancelAnimationFrame(frame);}else{active=true;if(!reduced)animate();}});
-    }catch(_){makeFallback();}
-  })();
+const keyMeshes=[];
+let current=2,scene,camera,renderer,board,ray,pointer=new (window.THREE?.Vector2||class{})(),scrollProgress=0,pointerX=0,frame=0,active=false;
+function selectKey(i){const item=skills[i];if(!item)return;current=i;title.textContent=item[1];description.textContent=item[2];keyMeshes.forEach(k=>{const chosen=k.userData.index===i;k.material.emissive.setHex(chosen?0x5924a0:(k.userData.accent?0x1d0d2b:0x08070a));k.material.emissiveIntensity=chosen?.95:(k.userData.accent?.3:.16);if(chosen){k.userData.down=true;k.userData.downAt=performance.now();}});}
+function fallbackMode(){if(!fallback)return;fallback.hidden=false;canvas.hidden=true;const rack=fallback.querySelector('.fallback-keys');skills.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[0];b.setAttribute('aria-label',`${s[1]}: ${s[2]}`);b.addEventListener('click',()=>selectKey(i));rack.append(b);});host.classList.add('keyboard-fallback-mode');}
+function updateScroll(){if(!host)return;const p=Math.max(0,Math.min(1,(Math.max(0,-host.getBoundingClientRect().top+innerHeight*.28))/(innerHeight*.94)));scrollProgress=p;host.style.setProperty('--keyboard-scroll',p.toFixed(3));}
+if(host&&canvas){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ addEventListener('scroll',updateScroll,{passive:true});updateScroll();
+ (async()=>{try{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js');
+  if(!window.WebGLRenderingContext)throw new Error('WebGL unavailable');
+  pointer=new THREE.Vector2();renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,5.35,10);camera.lookAt(0,0,0);
+  scene.add(new THREE.HemisphereLight(0xf4efff,0x201a2a,2));const keyLight=new THREE.DirectionalLight(0xffffff,3.2);keyLight.position.set(-4,8,5);scene.add(keyLight);const rim=new THREE.PointLight(0x9e4cff,42,15);rim.position.set(3,2,1);scene.add(rim);const fill=new THREE.PointLight(0x91d8ff,15,12);fill.position.set(-4,1,-3);scene.add(fill);
+  board=new THREE.Group();scene.add(board);
+  const baseMat=new THREE.MeshPhysicalMaterial({color:0x24202e,metalness:.62,roughness:.25,clearcoat:.72,clearcoatRoughness:.2});const base=new THREE.Mesh(new THREE.BoxGeometry(8.25,.38,3.55),baseMat);base.position.y=-.19;board.add(base);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(8.3,.055,3.6),new THREE.MeshStandardMaterial({color:0x7755a0,metalness:.7,roughness:.22,emissive:0x211137}));trim.position.y=-.12;board.add(trim);
+  const capGeo=new THREE.BoxGeometry(.49,.31,.54),plateGeo=new THREE.BoxGeometry(.36,.012,.022),keysPerRow=[14,14,13,12];
+  keysPerRow.forEach((count,row)=>{for(let col=0;col<count;col++){
+   const index=(row*count+col)%skills.length,item=skills[index];
+   const highlight=index===current||[0,2,4,6,8,10,12].includes(index);
+   const mat=new THREE.MeshPhysicalMaterial({color:highlight?0x413251:0x2b2732,metalness:.24,roughness:.28,clearcoat:.8,clearcoatRoughness:.2,emissive:highlight?0x1d0d2b:0x08070a,emissiveIntensity:.42});
+   const key=new THREE.Mesh(capGeo,mat);key.position.set((col-(count-1)/2)*.555,.13,(row-1.5)*.66);key.userData={index,home:key.position.clone(),phase:(row*count+col)*.41,down:false,accent:highlight};board.add(key);keyMeshes.push(key);
+   const top=new THREE.Mesh(plateGeo,new THREE.MeshBasicMaterial({color:highlight?0xc5a6ff:0x938c9d}));top.position.set(0,.16,.17);key.add(top);
+   const lc=document.createElement('canvas');lc.width=256;lc.height=128;const ctx=lc.getContext('2d');ctx.clearRect(0,0,256,128);ctx.font='700 44px system-ui,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=highlight?'#f1e9ff':'#d6d1db';ctx.shadowColor=highlight?'#a266ff':'transparent';ctx.shadowBlur=highlight?10:0;ctx.fillText(item[0],128,59,224);
+   const map=new THREE.CanvasTexture(lc);map.colorSpace=THREE.SRGBColorSpace;const face=new THREE.Mesh(new THREE.PlaneGeometry(.35,.18),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));face.rotation.x=-Math.PI/2;face.position.set(0,.157,-.035);key.add(face);
+  }});
+  ray=new THREE.Raycaster();const cast=e=>{const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(keyMeshes,false)[0]?.object;};
+  canvas.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;const hit=cast(e);canvas.style.cursor=hit?'pointer':'grab';if(hit)selectKey(hit.userData.index);});canvas.addEventListener('pointerleave',()=>{pointerX=0;canvas.style.cursor='grab';});canvas.addEventListener('pointerdown',e=>{const hit=cast(e);if(hit)selectKey(hit.userData.index);});
+  const resize=()=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);resize();
+  const visibility=new IntersectionObserver(es=>{active=es.some(e=>e.isIntersecting);if(active&&!reduced)animate();else if(!active)cancelAnimationFrame(frame);},{threshold:.01});visibility.observe(host);
+  selectKey(current);const render=()=>{const t=performance.now()*.001;board.rotation.y=.08+scrollProgress*.82+pointerX*.1+(reduced?0:Math.sin(t*.28)*.025);board.rotation.x=-.16+scrollProgress*.16;board.position.y=-scrollProgress*.16;board.scale.setScalar(1+scrollProgress*.035);keyMeshes.forEach(k=>{const pressed=k.userData.down?1:0;k.position.y=k.userData.home.y-pressed*.12+(reduced?0:Math.sin(t*1.25+k.userData.phase)*.009);if(pressed&&performance.now()-k.userData.downAt>190)k.userData.down=false;});renderer.render(scene,camera);};
+  const animate=()=>{if(!active||reduced)return;frame=requestAnimationFrame(animate);render();};if(!reduced)animate();else render();
+  addEventListener('keydown',e=>{if(e.target instanceof HTMLElement&&e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const i=skills.findIndex(s=>s[3]===e.key.toLowerCase());if(i>=0)selectKey(i);});document.addEventListener('visibilitychange',()=>{if(document.hidden){active=false;cancelAnimationFrame(frame);}else{active=true;if(!reduced)animate();}});
+ }catch(_){fallbackMode();}})();
 }
