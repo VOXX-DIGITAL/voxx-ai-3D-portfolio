@@ -4,7 +4,7 @@
 
 Beyond Code. Beyond Ordinary.
 
-A responsive VOXX DIGITAL studio website with an interactive technology keyboard, portfolio, public GitHub dashboard, enquiry flows, AI assistant, client portal and admin interface.
+A responsive VOXX DIGITAL studio website with an scroll-responsive 3D technology keyboard, portfolio, highlighted GitHub profile, enquiry flows, AI assistant, client portal and admin interface.
 
 ## Existing integrations
 
@@ -12,7 +12,7 @@ The existing Vercel API routes, Groq chat integration, Supabase authentication a
 
 ## Keyboard attribution
 
-The interactive VOXX keyboard uses the keycap model from [Naresh Khatri’s 3D portfolio](https://github.com/Naresh-Khatri/3d-portfolio), distributed under the MIT License. The notice and license are kept beside the model in `assets/keyboard/`. Its scene, colors and interaction logic are adapted for this static HTML/CSS/JavaScript project. The existing Vercel and Supabase backend remains in place.
+The scroll-responsive VOXX keyboard uses the keycap model from [Naresh Khatri’s 3D portfolio](https://github.com/Naresh-Khatri/3d-portfolio), distributed under the MIT License. The notice and license are kept beside the model in `assets/keyboard/`. Its scroll-driven orientation follows page movement and settles between scroll input; demand rendering keeps idle work off mobile devices. The existing Vercel and Supabase backend remains in place.
 
 ## Verified project reference
 
