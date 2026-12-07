@@ -438,3 +438,4 @@ body:has(#home.hero-brand) header .brand,body:has(#home.hero-brand) header .bran
 @media(prefers-reduced-motion:reduce){.tool-stack-card{animation:none}.tool-stack-card,.stack-tool{transition:none}}
 
 .stack-tool-icon--invert img{filter:invert(1)}
+.tool-stack-card>header{position:relative;z-index:1;inset:auto;width:auto;transform:none;background:none;box-shadow:none;backdrop-filter:none}
