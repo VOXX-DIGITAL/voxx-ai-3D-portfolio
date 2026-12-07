@@ -436,3 +436,5 @@ body:has(#home.hero-brand) header .brand,body:has(#home.hero-brand) header .bran
 @media(max-width:760px){.readme-tool-groups{grid-template-columns:1fr}.stack-tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:430px){.tool-stack-card{padding:.85rem}.stack-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stack-tool-icon{width:1.9rem;height:1.9rem}}
 @media(prefers-reduced-motion:reduce){.tool-stack-card{animation:none}.tool-stack-card,.stack-tool{transition:none}}
+
+.stack-tool-icon--invert img{filter:invert(1)}
