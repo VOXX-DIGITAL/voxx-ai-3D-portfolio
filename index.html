@@ -1015,7 +1015,7 @@ tp.innerHTML='<div class="th-h"><b>Theme</b><button class="th-x" aria-label="Clo
 let st={f:0,h:24,d:0};try{Object.assign(st,JSON.parse(localStorage.getItem('th3')||'{}'))}catch(e){}
 const paint=()=>{const dark=st.d===2?MQ.matches:st.d===1;Object.entries(mk(st.h,dark)).forEach(([k,x])=>H.style.setProperty(k,x));{const m=mk(st.h,dark);TH.a2=m['--a2'];TH.a3=m['--a3']}liqRedraw&&liqRedraw();
  $$('.sw button').forEach((b,j)=>b.classList.toggle('on',j===st.f));$$('.md button').forEach((b,j)=>b.classList.toggle('on',j===st.d));$('#hue').value=st.h;
- try{localStorage.setItem('th3',JSON.stringify(st))}catch(e){}bd();clearTimeout(paint.t);paint.t=setTimeout(()=>{const m=document.querySelector('meta[name=theme-color]');m&&(m.content=getComputedStyle(document.body).backgroundColor)},2000)};
+ try{localStorage.setItem('th3',JSON.stringify(st))}catch(e){}clearTimeout(paint.t);paint.t=setTimeout(()=>{const m=document.querySelector('meta[name=theme-color]');m&&(m.content=getComputedStyle(document.body).backgroundColor)},2000)};
 const setT=pt=>{
  if(!document.startViewTransition||!pt||matchMedia('(prefers-reduced-motion:reduce)').matches){paint();return}
  const x=pt.clientX,y=pt.clientY,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
