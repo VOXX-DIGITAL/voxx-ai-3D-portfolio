@@ -1,7 +1,7 @@
 /* Shared theme for all sub pages. Reads the same "th3" setting the main page saves, so the colour you pick on index.html follows you everywhere. */
 (()=>{const H=document.documentElement,MQ=matchMedia('(prefers-color-scheme: dark)');
 const mk=(h,d)=>d?{'--a':`hsl(${h} 85% 58%)`,'--a2':`hsl(${h} 90% 68%)`,'--a3':`hsl(${h} 80% 38%)`,'--sf':`hsl(${h} 28% 12%)`,'--bg':`hsl(${h} 35% 6%)`,'--fg':`hsl(${h} 30% 94%)`,'--ln':`hsl(${h} 22% 18%)`,'--ink':`hsl(${h} 32% 11%)`,'--btn':`hsl(${h} 30% 94%)`,'--btnfg':`hsl(${h} 35% 6%)`}:{'--a':`hsl(${h} 78% 46%)`,'--a2':`hsl(${h} 85% 60%)`,'--a3':`hsl(${h} 80% 32%)`,'--sf':`hsl(${h} 38% 94%)`,'--bg':`hsl(${h} 45% 98%)`,'--fg':`hsl(${h} 30% 9%)`,'--ln':`hsl(${h} 25% 88%)`,'--ink':`hsl(${h} 45% 8%)`,'--btn':`hsl(${h} 45% 8%)`,'--btnfg':'hsl(0 0% 100%)'};
-const get=()=>{let s={f:0,h:24,d:0};try{Object.assign(s,JSON.parse(localStorage.getItem('th3')||'{}'))}catch(e){}return s};
+const get=()=>{let s={f:0,h:24,d:1};try{const saved=JSON.parse(localStorage.getItem('th3')||'{}');if(!localStorage.getItem('th3-dark-default-v1')){if(saved.d===0){saved.d=1;localStorage.setItem('th3',JSON.stringify(saved))}localStorage.setItem('th3-dark-default-v1','1')}Object.assign(s,saved)}catch(e){}return s};
 const apply=()=>{const s=get(),dark=s.d===2?MQ.matches:s.d===1,m=mk(Number.isFinite(Number(s.h))?Number(s.h):24,dark);for(const k in m)H.style.setProperty(k,m[k]);H.dataset.mode=dark?'dark':'light';const t=document.querySelector('meta[name=theme-color]');t&&(t.content=m['--bg'])};
 window.voxTheme={apply,cycle(){const s=get();s.d=((s.d||0)+1)%3;try{localStorage.setItem('th3',JSON.stringify(s))}catch(e){}apply()}};
 apply();MQ.addEventListener('change',apply);addEventListener('storage',e=>e.key==='th3'&&apply());
@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded',()=>{run();new MutationObserver(run
 
 /* Theme picker (same colour families and modes as index.html) + contact footer */
 (()=>{const FAM=[["Ember",24],["Amber",42],["Lime",92],["Forest",148],["Teal",178],["Ocean",212],["Indigo",242],["Violet",268],["Pink",320],["Rose",350]];
-const get=()=>{let s={f:0,h:24,d:0};try{Object.assign(s,JSON.parse(localStorage.getItem('th3')||'{}'))}catch(e){}return s};
+const get=()=>{let s={f:0,h:24,d:1};try{const saved=JSON.parse(localStorage.getItem('th3')||'{}');if(!localStorage.getItem('th3-dark-default-v1')){if(saved.d===0){saved.d=1;localStorage.setItem('th3',JSON.stringify(saved))}localStorage.setItem('th3-dark-default-v1','1')}Object.assign(s,saved)}catch(e){}return s};
 const save=s=>{try{localStorage.setItem('th3',JSON.stringify(s))}catch(e){}voxTheme.apply();sync()};
 let P;const sync=()=>{if(!P)return;const s=get();P.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===s.f));P.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',+b.dataset.m===s.d));P.querySelector('#vx-hue').value=s.h};
 const build=()=>{P=document.createElement('div');P.className='vx-tp';P.hidden=true;P.setAttribute('role','dialog');P.setAttribute('aria-label','Theme');

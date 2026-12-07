@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-type="software"><head><meta name="page-type" content="software"><meta name="site-kind" content="software">
+<html lang="en" data-type="software" data-mode="dark"><head><meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>VOXX DIGITAL — Build. Automate. Scale.</title>
 <meta name="description" content="VOXX DIGITAL builds websites, AI integrations and digital automation. Build • Automate • Scale. Beyond Code. Beyond Ordinary.">
@@ -227,6 +227,7 @@ footer .wm{bottom:-1.5rem;z-index:0;color:rgba(255,255,255,.05)}
 .qrc{display:flex;align-items:center;gap:1.25rem;margin-top:2rem;border-radius:1.25rem;background:var(--sf);padding:1rem;max-width:26rem}
 .qrc img{width:7rem;height:7rem;border-radius:.875rem;background:#fff}.qrc p{font-size:.875rem;color:color-mix(in srgb,var(--fg) 55%,transparent)}.qrc strong{font-size:1.125rem;font-weight:600}
 html{--a:#9200ff;--a2:#c0c0c0;--a3:#6e42ff;--sf:#f4f1f8;--bg:#ffffff;--fg:#14111b;--ln:#e6e2ec;--ink:#100d1b;--ring:transparent;--btn:#100d1b;--btnfg:#fff}
+html[data-mode=dark]{--a:hsl(24 85% 58%);--a2:hsl(24 90% 68%);--a3:hsl(24 80% 38%);--sf:hsl(24 28% 12%);--bg:hsl(24 35% 6%);--fg:hsl(24 30% 94%);--ln:hsl(24 22% 18%);--ink:hsl(24 32% 11%);--ring:rgba(255,255,255,.08);--btn:hsl(24 30% 94%);--btnfg:hsl(24 35% 6%)}
 #home,header{--fg:#111;--ln:#e6e5e2;--sf:#f1f0ee;--btn:#0a0a0a;--btnfg:#fff;--ink:#0a0a0a}
 .tw{position:relative}.dotc{width:.875rem;height:.875rem;border-radius:9999px;background:linear-gradient(135deg,var(--a2),var(--a3));box-shadow:0 0 0 2px #fff}
 
@@ -293,19 +294,19 @@ html{--a:#9200ff;--a2:#c0c0c0;--a3:#6e42ff;--sf:#f4f1f8;--bg:#ffffff;--fg:#14111
 footer{background:radial-gradient(circle at 8% 0%,color-mix(in srgb,var(--a) 32%,transparent),transparent 50%),var(--ink)}
 .pc{background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--a) 34%,transparent),transparent 55%),var(--ink)}
 html{--td:1.8s;transition:--a var(--td) ease,--a2 var(--td) ease,--a3 var(--td) ease,--sf var(--td) ease,--bg var(--td) ease,--fg var(--td) ease,--ln var(--td) ease,--ink var(--td) ease,--ring var(--td) ease,--btn var(--td) ease,--btnfg var(--td) ease}
-.tp{position:absolute;right:0;top:calc(100% + .5rem);display:none;padding:1.25rem;border-radius:1.75rem;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.22),0 0 0 1px #e6e5e2;z-index:60;width:21rem;max-width:calc(100vw - 1.5rem)}
+.tp{position:absolute;right:0;top:calc(100% + .5rem);display:none;padding:1.25rem;border:1px solid var(--ln);border-radius:1.75rem;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--fg);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.28);z-index:60;width:21rem;max-width:calc(100vw - 1.5rem)}
 .tp.open{display:block;animation:pop .35s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
-.tp b{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(17,17,17,.45);margin:0 0 .625rem}
+.tp b{display:block;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:color-mix(in srgb,var(--fg) 55%,transparent);margin:0 0 .625rem}
 .th-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}.th-h b{margin:0;font-size:.875rem;color:#111;text-transform:none;letter-spacing:-.01em}
 .th-x{width:2rem;height:2rem;display:grid;place-items:center;border-radius:9999px;background:#f1f0ee;color:rgba(17,17,17,.6);font-size:.875rem}
 .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem .25rem;margin-bottom:1.25rem}
-.sw button{display:flex;flex-direction:column;align-items:center;gap:.375rem;padding:.25rem;border-radius:.875rem;font-size:.65rem;font-weight:500;color:rgba(17,17,17,.65)}
-.sw i{width:2.25rem;height:2.25rem;border-radius:9999px;box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.18);transition:transform .3s}.sw button:hover i{transform:scale(1.12)}.sw button.on i{box-shadow:0 0 0 2px #fff,0 0 0 4px #111}
+.tp .sw button{display:flex;flex-direction:column;align-items:center;gap:.375rem;padding:.25rem;border-radius:.875rem;font-size:.65rem;font-weight:500;color:color-mix(in srgb,var(--fg) 70%,transparent)}
+.tp .sw i{width:2.25rem;height:2.25rem;border-radius:9999px;box-shadow:0 0 0 2px var(--bg),0 4px 10px rgba(0,0,0,.24);transition:transform .3s}.tp .sw button:hover i{transform:scale(1.12)}.tp .sw button.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
 .hue{display:block;margin-bottom:1.25rem}
 .hue input{-webkit-appearance:none;appearance:none;width:100%;height:.75rem;border-radius:9999px;background:linear-gradient(90deg,hsl(0 90% 60%),hsl(60 90% 55%),hsl(120 80% 50%),hsl(180 85% 50%),hsl(240 85% 62%),hsl(300 85% 60%),hsl(360 90% 60%));outline:none;margin-top:.25rem}
 .hue input::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #111,0 2px 8px rgba(0,0,0,.3);cursor:pointer}
 .hue input::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:3px solid #111;cursor:pointer}
-.md{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;padding:.25rem;border-radius:9999px;background:#f1f0ee}.md button{padding:.5rem;border-radius:9999px;font-size:.75rem;font-weight:500;color:rgba(17,17,17,.6);transition:all .3s}.md button.on{background:#0a0a0a;color:#fff}
+.tp .md{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;padding:.25rem;border-radius:9999px;background:var(--sf)}.tp .md button{padding:.5rem;border-radius:9999px;font-size:.75rem;font-weight:500;color:color-mix(in srgb,var(--fg) 65%,transparent);transition:all .3s}.tp .md button.on{background:var(--btn);color:var(--btnfg)}
 @media(max-width:639px){.tp{position:fixed;left:.75rem;right:.75rem;bottom:.75rem;top:auto;width:auto;max-width:none}}
 body.thopen .btt{opacity:0!important;pointer-events:none}
 .skip{position:fixed;left:1rem;top:-5rem;z-index:200;background:#0a0a0a;color:#fff;padding:.5rem 1rem;border-radius:.875rem;font-size:.875rem}.skip:focus{top:1rem}
@@ -722,7 +723,7 @@ footer.cp .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.
 .pc:after,.sp:after,.cd2.dk:after{content:none!important;display:none!important}
 .card,.pc .wl>span,.craft-demo,.craft-browser{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .card{background:#f1f0ee;box-shadow:0 0 0 1px rgba(230,229,226,.9)}
-:root{--a:#9200ff!important;--a2:#c0c0c0!important;--a3:#6e42ff!important}.tw{display:none!important}
+
 </style><style id="contact-logos">
 /* contact logo rows */
 .lgb{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;color:color-mix(in srgb,var(--fg) 65%,transparent);transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
@@ -968,7 +969,7 @@ if (readmeMount) readmeMount.innerHTML = README_STACKS.map(([title, subtitle, to
 const SERVICES=[["AI Chatbots","Custom AI chatbot interfaces for your website or business."],["AI & API Integration","Connect compatible AI providers and APIs to your application."],["Website Development","Responsive websites, from layout to launch."],["Frontend & Backend","Clean, organized code and API integration, end to end."],["AI Features & Automation","AI-powered website features and useful automation."]];
 const SLIDES=[["AI chatbots","Smarter websites."],["AI integration","Compatible AI providers."],["Web & API","Built end to end."]];
 /* ================================== */
-let lenis=null;try{const m=await import('lenis');lenis=new m.default({smoothWheel:true});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}catch(e){}
+let lenis=null;try{const m=await import('lenis'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;lenis=new m.default({smoothWheel:!reduce,anchors:!reduce,lerp:.1,wheelMultiplier:.9});const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}catch(e){}
 scrollTo(0,0);
 const stop=()=>{lenis&&lenis.stop();H.style.cssText+='position:relative;overflow:hidden;height:100%'},start=()=>{lenis&&lenis.start();['position','overflow','height'].forEach(p=>H.style[p]='')};
 /* adaptive grid scale-up */
@@ -1047,8 +1048,8 @@ const FAM=[["Ember",24],["Amber",42],["Lime",92],["Forest",148],["Teal",178],["O
 const mk=(h,d)=>d?{'--a':`hsl(${h} 85% 58%)`,'--a2':`hsl(${h} 90% 68%)`,'--a3':`hsl(${h} 80% 38%)`,'--sf':`hsl(${h} 28% 12%)`,'--bg':`hsl(${h} 35% 6%)`,'--fg':`hsl(${h} 30% 94%)`,'--ln':`hsl(${h} 22% 18%)`,'--ink':`hsl(${h} 32% 11%)`,'--ring':'rgba(255,255,255,.08)','--btn':`hsl(${h} 30% 94%)`,'--btnfg':`hsl(${h} 35% 6%)`}:{'--a':`hsl(${h} 78% 46%)`,'--a2':`hsl(${h} 85% 60%)`,'--a3':`hsl(${h} 80% 32%)`,'--sf':`hsl(${h} 38% 94%)`,'--bg':`hsl(${h} 45% 98%)`,'--fg':`hsl(${h} 30% 9%)`,'--ln':`hsl(${h} 25% 88%)`,'--ink':`hsl(${h} 45% 8%)`,'--ring':'rgba(255,255,255,0)','--btn':`hsl(${h} 45% 8%)`,'--btnfg':'hsl(0 0% 100%)'};
 const tp=$('#tp'),MQ=matchMedia('(prefers-color-scheme: dark)');
 tp.innerHTML='<div class="th-h"><b>Theme</b><button class="th-x" aria-label="Close theme picker">✕</button></div><b>Color family</b><div class="sw">'+FAM.map((f,i)=>`<button data-f="${i}"><i style="background:linear-gradient(135deg,hsl(${f[1]} 95% 68%),hsl(${f[1]} 85% 42%))"></i>${f[0]}</button>`).join('')+'</div><label class="hue"><b>Fine-tune hue</b><input type="range" id="hue" min="0" max="360" aria-label="Hue"></label><b>Mode</b><div class="md"><button data-m="0">Light</button><button data-m="1">Dark</button><button data-m="2">Auto</button></div>';
-let st={f:0,h:24,d:0};try{Object.assign(st,JSON.parse(localStorage.getItem('th3')||'{}'))}catch(e){}
-const paint=()=>{const dark=st.d===2?MQ.matches:st.d===1;Object.entries(mk(st.h,dark)).forEach(([k,x])=>H.style.setProperty(k,x));{const m=mk(st.h,dark);TH.a2=m['--a2'];TH.a3=m['--a3']}liqRedraw&&liqRedraw();
+let st={f:0,h:24,d:1};try{const saved=JSON.parse(localStorage.getItem('th3')||'{}');if(!localStorage.getItem('th3-dark-default-v1')){if(saved.d===0){saved.d=1;localStorage.setItem('th3',JSON.stringify(saved))}localStorage.setItem('th3-dark-default-v1','1')}Object.assign(st,saved)}catch(e){}
+const paint=()=>{const dark=st.d===2?MQ.matches:st.d===1;H.dataset.mode=dark?'dark':'light';Object.entries(mk(st.h,dark)).forEach(([k,x])=>H.style.setProperty(k,x));{const m=mk(st.h,dark);TH.a2=m['--a2'];TH.a3=m['--a3']}liqRedraw&&liqRedraw();
  $$('.sw button').forEach((b,j)=>b.classList.toggle('on',j===st.f));$$('.md button').forEach((b,j)=>b.classList.toggle('on',j===st.d));$('#hue').value=st.h;
  try{localStorage.setItem('th3',JSON.stringify(st))}catch(e){}clearTimeout(paint.t);paint.t=setTimeout(()=>{const m=document.querySelector('meta[name=theme-color]');m&&(m.content=getComputedStyle(document.body).backgroundColor)},2000)};
 const setT=pt=>{
