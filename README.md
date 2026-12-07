@@ -12,7 +12,7 @@ The existing Vercel API routes, Groq chat integration, Supabase authentication a
 
 ## Keyboard attribution
 
-The interactive keyboard follows the skill-keycap interaction concept in [Naresh Khatri’s 3D portfolio](https://github.com/Naresh-Khatri/3d-portfolio), which is distributed under the MIT License. The local Three.js scene is a lightweight adaptation for this static HTML/CSS/JavaScript and Vercel API project; the source project’s Next.js/React component and @chibi3d/runtime are not framework-compatible with this site.
+The interactive VOXX keyboard uses the keycap model from [Naresh Khatri’s 3D portfolio](https://github.com/Naresh-Khatri/3d-portfolio), distributed under the MIT License. The notice and license are kept beside the model in `assets/keyboard/`. Its scene, colors and interaction logic are adapted for this static HTML/CSS/JavaScript project. The existing Vercel and Supabase backend remains in place.
 
 ## Verified project reference
 

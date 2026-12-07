@@ -20,22 +20,24 @@ if(host&&canvas){
  addEventListener('scroll',updateScroll,{passive:true});updateScroll();
  (async()=>{try{
   const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.js');
+  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/loaders/GLTFLoader.js');
   if(!window.WebGLRenderingContext)throw new Error('WebGL unavailable');
   pointer=new THREE.Vector2();renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0,0);
   scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,5.35,10);camera.lookAt(0,0,0);
   scene.add(new THREE.HemisphereLight(0xf4efff,0x201a2a,2));const keyLight=new THREE.DirectionalLight(0xffffff,3.2);keyLight.position.set(-4,8,5);scene.add(keyLight);const rim=new THREE.PointLight(0x9e4cff,42,15);rim.position.set(3,2,1);scene.add(rim);const fill=new THREE.PointLight(0x91d8ff,15,12);fill.position.set(-4,1,-3);scene.add(fill);
+  const keyboardGLB=await new GLTFLoader().loadAsync('/assets/keyboard/keycaps.glb');const capSource=keyboardGLB.scene.getObjectByName('keycap');if(!capSource?.geometry)throw new Error('Reference keycap model unavailable');
   board=new THREE.Group();scene.add(board);
-  const baseMat=new THREE.MeshPhysicalMaterial({color:0x24202e,metalness:.62,roughness:.25,clearcoat:.72,clearcoatRoughness:.2});const base=new THREE.Mesh(new THREE.BoxGeometry(8.25,.38,3.55),baseMat);base.position.y=-.19;board.add(base);
-  const trim=new THREE.Mesh(new THREE.BoxGeometry(8.3,.055,3.6),new THREE.MeshStandardMaterial({color:0x7755a0,metalness:.7,roughness:.22,emissive:0x211137}));trim.position.y=-.12;board.add(trim);
-  const capGeo=new THREE.BoxGeometry(.49,.31,.54),plateGeo=new THREE.BoxGeometry(.36,.012,.022),keysPerRow=[14,14,13,12];
+  const baseMat=new THREE.MeshPhysicalMaterial({color:0x24202e,metalness:.62,roughness:.25,clearcoat:.72,clearcoatRoughness:.2});const base=new THREE.Mesh(new THREE.BoxGeometry(6.55,.38,3.28),baseMat);base.position.y=-.19;board.add(base);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(6.6,.055,3.33),new THREE.MeshStandardMaterial({color:0x7755a0,metalness:.7,roughness:.22,emissive:0x211137}));trim.position.y=-.12;board.add(trim);
+  const capGeo=capSource.geometry,plateGeo=new THREE.BoxGeometry(.36,.012,.022),keysPerRow=[6,6,6];
   keysPerRow.forEach((count,row)=>{for(let col=0;col<count;col++){
-   const index=(row*count+col)%skills.length,item=skills[index];
+   const index=row*count+col,item=skills[index];if(!item)return;
    const highlight=index===current||[0,2,4,6,8,10,12].includes(index);
    const mat=new THREE.MeshPhysicalMaterial({color:highlight?0x413251:0x2b2732,metalness:.24,roughness:.28,clearcoat:.8,clearcoatRoughness:.2,emissive:highlight?0x1d0d2b:0x08070a,emissiveIntensity:.42});
-   const key=new THREE.Mesh(capGeo,mat);key.position.set((col-(count-1)/2)*.555,.13,(row-1.5)*.66);key.userData={index,home:key.position.clone(),phase:(row*count+col)*.41,down:false,accent:highlight};board.add(key);keyMeshes.push(key);
-   const top=new THREE.Mesh(plateGeo,new THREE.MeshBasicMaterial({color:highlight?0xc5a6ff:0x938c9d}));top.position.set(0,.16,.17);key.add(top);
+   const key=new THREE.Mesh(capGeo,mat);key.scale.setScalar(.86);key.position.set((col-(count-1)/2)*.96,.543,(row-1)*.96);key.userData={index,home:key.position.clone(),phase:(row*count+col)*.41,down:false,accent:highlight};board.add(key);keyMeshes.push(key);
+   const top=new THREE.Mesh(plateGeo,new THREE.MeshBasicMaterial({color:highlight?0xc5a6ff:0x938c9d}));top.position.set(0,.118,.25);key.add(top);
    const lc=document.createElement('canvas');lc.width=256;lc.height=128;const ctx=lc.getContext('2d');ctx.clearRect(0,0,256,128);ctx.font='700 44px system-ui,Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=highlight?'#f1e9ff':'#d6d1db';ctx.shadowColor=highlight?'#a266ff':'transparent';ctx.shadowBlur=highlight?10:0;ctx.fillText(item[0],128,59,224);
-   const map=new THREE.CanvasTexture(lc);map.colorSpace=THREE.SRGBColorSpace;const face=new THREE.Mesh(new THREE.PlaneGeometry(.35,.18),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));face.rotation.x=-Math.PI/2;face.position.set(0,.157,-.035);key.add(face);
+   const map=new THREE.CanvasTexture(lc);map.colorSpace=THREE.SRGBColorSpace;const face=new THREE.Mesh(new THREE.PlaneGeometry(.35,.18),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));face.rotation.x=-Math.PI/2;face.position.set(0,.118,-.02);key.add(face);
   }});
   ray=new THREE.Raycaster();const cast=e=>{const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);return ray.intersectObjects(keyMeshes,false)[0]?.object;};
   canvas.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;const hit=cast(e);canvas.style.cursor=hit?'pointer':'grab';if(hit)selectKey(hit.userData.index);});canvas.addEventListener('pointerleave',()=>{pointerX=0;canvas.style.cursor='grab';});canvas.addEventListener('pointerdown',e=>{const hit=cast(e);if(hit)selectKey(hit.userData.index);});

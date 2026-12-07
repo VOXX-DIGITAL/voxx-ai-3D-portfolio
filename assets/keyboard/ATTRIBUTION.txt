@@ -1,0 +1,7 @@
+Keyboard asset attribution
+
+The keycap model at keycaps.glb is adapted from Naresh Khatri's 3D portfolio keyboard assets:
+https://github.com/Naresh-Khatri/3d-portfolio
+
+It is distributed under the MIT License; see LICENSE in this directory. The VOXX DIGITAL scene
+and interaction code remain project-specific.
