@@ -318,3 +318,4 @@ body:has(#home.hero-brand) header .brand,body:has(#home.hero-brand) header .menu
 body:has(#home.hero-brand) header .glass{border-color:rgba(255,255,255,.16);background:rgba(20,16,28,.72);color:#f7f5fa}
 body:has(#home.hero-brand) header .clock em{color:rgba(247,245,250,.65)}
 body:has(#home.hero-brand) header .clock b{color:#f7f5fa}
+body:has(#home.hero-brand) header .brand,body:has(#home.hero-brand) header .brand *,body:has(#home.hero-brand) header .menu,body:has(#home.hero-brand) header .menu *,body:has(#home.hero-brand) header nav a,body:has(#home.hero-brand) header nav a *,body:has(#home.hero-brand) header .clock,body:has(#home.hero-brand) header .clock *{color:#f7f5fa!important}
