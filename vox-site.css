@@ -277,3 +277,44 @@ body.thopen #vox-ai-launch,body.thopen #vox-ai-panel{opacity:0;pointer-events:no
 @media(max-width:760px){.orbit-layout{grid-template-columns:1fr;padding:1.25rem}.tech-orbits{width:min(100%,23rem)}.technology-section,.github-section{padding-block:4rem}.github-stats{grid-template-columns:repeat(2,1fr)}.github-stats>div:nth-child(2){border-right:0}.github-stats>div:nth-child(n+3){border-top:1px solid #e6e2ec}.github-stats>div:nth-child(3){padding-left:0}.language-bars{grid-template-columns:repeat(2,1fr)}}
 
 :root{--a:#9200ff!important;--a2:#c0c0c0!important;--a3:#6e42ff!important}.tw,.theme{display:none!important}.vxai-brand-mark{display:block;width:100%;height:100%;object-fit:contain}
+/* Bounded hero scene: the canvas stays inside its aspect-ratio frame. */
+.hero-brand{position:relative;isolation:isolate;display:flex;min-height:100svh;min-height:100dvh;flex-direction:column;justify-content:space-between;overflow:hidden;border-radius:0 0 2rem 2rem;background:radial-gradient(ellipse at 72% 48%,#2d2239 0%,#191520 48%,#100d1b 100%);color:#f7f5fa}
+.hero-grid{position:relative;z-index:2;display:grid;width:100%;flex:1;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(2rem,5vw,5rem);padding-block:clamp(7rem,11vh,9rem) clamp(2.5rem,6vh,5rem)}
+.hero-copy{position:relative;z-index:2;max-width:42rem}
+.hero-copy .eyebrow{color:rgba(255,255,255,.68)}
+.hero-overline{margin-top:1.1rem;color:#c0c0c0;font-size:.78rem;font-weight:600;letter-spacing:.16em}
+.hero-copy h1{max-width:12ch;margin-top:1rem;font-size:clamp(3.3rem,7vw,7rem);font-weight:600;line-height:.92;letter-spacing:-.065em}
+.hero-copy h1 span{color:#c6c2cc}
+.hero-description{max-width:34rem;margin-top:1.5rem;color:rgba(247,245,250,.68);font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.65}
+.hero-actions{margin-top:1.8rem}
+.hero-github{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.2rem;color:rgba(247,245,250,.68);font-size:.88rem;transition:color .2s,transform .2s}
+.hero-github:hover{color:#fff;transform:translateX(3px)}
+.keyboard-stage{position:relative;width:100%;min-width:0;max-height:70vh;aspect-ratio:1.35;overflow:hidden;contain:layout paint;border:1px solid rgba(255,255,255,.1);border-radius:1.5rem;background:radial-gradient(ellipse at 50% 40%,rgba(146,0,255,.18),transparent 60%),linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.01));box-shadow:0 30px 100px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06)}
+#keyboard3d{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y}
+.keyboard-detail{position:absolute;z-index:2;left:1.25rem;bottom:2.8rem;max-width:min(28rem,70%);pointer-events:none}
+.keyboard-detail-label{display:block;color:#c0c0c0;font-size:.65rem;font-weight:600;letter-spacing:.14em}
+.keyboard-detail strong{display:block;margin-top:.35rem;color:#fff;font-size:1.35rem}
+.keyboard-detail p{margin-top:.35rem;color:rgba(255,255,255,.58);font-size:.85rem;line-height:1.5}
+.keyboard-help{position:absolute;z-index:2;right:1.25rem;bottom:1.1rem;color:rgba(255,255,255,.45);font-size:.68rem}
+.keyboard-fallback[hidden]{display:none}
+.keyboard-fallback:not([hidden]){position:absolute;inset:.75rem;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1rem;border-radius:1rem;background:rgba(16,13,27,.88)}
+.fallback-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
+.fallback-keys button{min-height:2.75rem;border:1px solid rgba(255,255,255,.15);border-radius:.65rem;background:#24202d;color:#eee;font-size:.8rem;transition:transform .18s,border-color .18s}
+.fallback-keys button:hover{transform:translateY(-2px);border-color:#9200ff}
+.fallback-note{color:rgba(255,255,255,.55);font-size:.75rem}
+.hero-rule{position:relative;z-index:2;display:flex;width:100%;justify-content:space-between;gap:1rem;padding-block:1.1rem 1.35rem;border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.56);font-size:.72rem;letter-spacing:.045em}
+.hero-rule a{color:rgba(255,255,255,.78);transition:color .2s}.hero-rule a:hover{color:#fff}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:1.75rem;padding-block:7rem 2rem}.hero-copy h1{font-size:clamp(3.2rem,10vw,5.4rem)}.keyboard-stage{max-height:46vh;min-height:16rem;aspect-ratio:1.5}.hero-rule span:nth-child(2){display:none}}
+@media(max-width:520px){.hero-brand{min-height:100svh}.hero-grid{gap:1.25rem;padding-block:6.5rem 1.5rem}.hero-copy h1{font-size:clamp(2.85rem,13vw,4rem)}.hero-description{font-size:.95rem}.keyboard-stage{min-height:14rem;max-height:40vh;aspect-ratio:1.12}.keyboard-detail{left:.85rem;bottom:2.4rem;max-width:78%}.keyboard-detail strong{font-size:1.1rem}.keyboard-help{right:.85rem;bottom:.85rem;font-size:.6rem}.hero-rule{font-size:.62rem}}
+#home.hero-brand{background:radial-gradient(ellipse at 72% 48%,#2d2239 0%,#191520 48%,#100d1b 100%);color:#f7f5fa}
+#home.hero-brand .hero-copy h1{max-width:16ch;font-size:clamp(3.3rem,5.4vw,5.5rem)}
+#home.hero-brand .hero-copy h1 span{color:#c6c2cc}
+#home.hero-brand .hero-copy .pill.outline{border-color:rgba(255,255,255,.35);color:#fff}
+body:has(#home.hero-brand) header{color:#f7f5fa}
+body:has(#home.hero-brand) header .clock b{color:#f7f5fa}
+@media(min-width:851px){#home.hero-brand .hero-grid{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(1.5rem,3vw,3rem)}#home.hero-brand .hero-copy h1{font-size:clamp(3rem,4.6vw,5.25rem)}}
+#home.hero-brand>.hero-rule.shell{width:100%;max-width:88rem;margin-inline:auto}
+body:has(#home.hero-brand) header .brand,body:has(#home.hero-brand) header .menu{color:#f7f5fa}
+body:has(#home.hero-brand) header .glass{border-color:rgba(255,255,255,.16);background:rgba(20,16,28,.72);color:#f7f5fa}
+body:has(#home.hero-brand) header .clock em{color:rgba(247,245,250,.65)}
+body:has(#home.hero-brand) header .clock b{color:#f7f5fa}
